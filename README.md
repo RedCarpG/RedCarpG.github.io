@@ -8,9 +8,9 @@
 
 This is my personally designed Portfolio website.
 
-![img](https://github.com/RedCarpG/DOCS/blob/main/website_portfolio/WebsitePortfolio.png?raw=true)
-![img](https://github.com/RedCarpG/DOCS/blob/main/website_portfolio/WebsitePortfolio2.png?raw=true)
-![img](https://github.com/RedCarpG/DOCS/blob/main/website_portfolio/WebsitePortfolio3.png?raw=true)
+![img](https://raw.githubusercontent.com/RedCarpG/assets/main/website_portfolio/WebsitePortfolio.png)
+![img](https://raw.githubusercontent.com/RedCarpG/assets/main/website_portfolio/WebsitePortfolio2.png)
+![img](https://raw.githubusercontent.com/RedCarpG/assets/main/website_portfolio/WebsitePortfolio3.png)
 
 ### Compatability
 
@@ -59,7 +59,7 @@ SVGs are designed using the tools from website **[Figma](https://www.figma.com/)
 
 |     |     |
 | --  | --  |
-| ![svg design](https://github.com/RedCarpG/DOCS/blob/main/website_portfolio/SVGDesign.jpg?raw=true) | ![svg design](https://github.com/RedCarpG/DOCS/blob/main/website_portfolio/BGDesign.png?raw=true) |
+| ![svg design](https://raw.githubusercontent.com/RedCarpG/assets/main/website_portfolio/SVGDesign.jpg) | ![svg design](https://raw.githubusercontent.com/RedCarpG/assets/main/website_portfolio/BGDesign.png) |
 |     |     |
 
 ### ✒ **Font**
