@@ -1,6 +1,6 @@
-# Website-Portfolio
+# RedCarpG.github.io
 
-> Preview the project on the webpage: [Portfolio Website](https://redcarpg.github.io/Website-Portfolio/)
+> The source of my portfolio website: [redcarpg.github.io](https://redcarpg.github.io/)
 
 ## Overview
 
@@ -32,7 +32,7 @@ npm run build    # type-check, then build into `build`
 npm run preview  # serve the built files
 ```
 
-Every push to `master` builds the site and publishes it to GitHub Pages
+Every push to `master` builds the site and publishes it to <https://redcarpg.github.io/>
 (`.github/workflows/pages.yml`).
 
 ## 🔮 Overview of the files
