@@ -59,7 +59,7 @@ Every push to `master` builds the site and publishes it to GitHub Pages
 |               |           |           |                           |
 | -----         | -----     | -----     | -----                     |
 | **Total**     | JS        | CSS       | Media(Images/SVGs/etc.)   |
-| **7.8 MB**    | 396 KB    | 24 KB     | 7.4 MB                    |
+| **2.1 MB**    | 396 KB    | 24 KB     | 1.7 MB                    |
 
 
 ## 💡 Design

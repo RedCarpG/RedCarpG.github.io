@@ -22,7 +22,7 @@ const ClickImage: React.FC<ClickImageProps> = (
 
     return (
     <>
-        <img ref={imgRef} className={'clickImage'} src={src} alt={alt} onClick={onToggleFullImage}/>
+        <img ref={imgRef} className={'clickImage'} src={src} alt={alt} loading='lazy' decoding='async' onClick={onToggleFullImage}/>
         { full && 
             <div className='fullImage' onClick={onToggleFullImage}>
                 <img src={src} alt={alt}/>

@@ -104,7 +104,7 @@ const Experience: React.FC = () => {
                 
                 <ScrollItem id='resume' ref={resume} className={'resume tw-scroll-mb-[-20vh]'}>
                     <div className=' tw-relative tw-flex tw-justify-center tw-items-center tw-flex-col tw-mt-[-15vh]'>
-                        <div className='tw-text-xl tw-px-56 tw-text-center tw-leading-relaxed'> 
+                        <div className='tw-text-xl tw-px-6 md:tw-px-56 tw-text-center tw-leading-relaxed'> 
                             Currently graduated from my <b> Master/Engineer </b> Degree, 
                             <br/>I am looking for a job opportunity as
                             <b> Front-end developer & Software developer </b>

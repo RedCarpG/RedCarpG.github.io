@@ -3,22 +3,22 @@ import ScrollWindow, { ScrollItem } from "../components/ScrollWindow";
 import SlideWindow, { SlideItem } from "../components/SlideWindow";
 import ClickImage from "../components/ClickImage";
 import { FaGithub } from "react-icons/fa";
-import imgChatroom from "../assets/img/projects/chatroom.png";
-import imgTictactoe from "../assets/img/projects/tictactoe.png";
+import imgChatroom from "../assets/img/projects/chatroom.webp";
+import imgTictactoe from "../assets/img/projects/tictactoe.webp";
 import imgLostviking from "../assets/img/projects/lostviking.webp";
 import imgChroniq from "../assets/img/projects/chroniq.webp";
 import imgDiscordBot from "../assets/img/projects/discord-bot.webp";
-import imgBebarball from "../assets/img/projects/BeBarBall.png";
-import imgPost0 from "../assets/img/projects/post0.jpg";
-import imgPost1 from "../assets/img/projects/post1.jpg";
-import imgPost2 from "../assets/img/projects/post2.jpg";
-import imgPost3 from "../assets/img/projects/post3.jpg";
-import imgArt0 from "../assets/img/projects/art0.jpg";
-import imgBanner0 from "../assets/img/projects/banner0.jpg";
-import imgBanner1 from "../assets/img/projects/banner1.jpg";
-import imgBanner2 from "../assets/img/projects/banner2.jpg";
-import imgBanner3 from "../assets/img/projects/banner3.jpg";
-import imgBanner4 from "../assets/img/projects/banner4.jpg";
+import imgBebarball from "../assets/img/projects/BeBarBall.webp";
+import imgPost0 from "../assets/img/projects/post0.webp";
+import imgPost1 from "../assets/img/projects/post1.webp";
+import imgPost2 from "../assets/img/projects/post2.webp";
+import imgPost3 from "../assets/img/projects/post3.webp";
+import imgArt0 from "../assets/img/projects/art0.webp";
+import imgBanner0 from "../assets/img/projects/banner0.webp";
+import imgBanner1 from "../assets/img/projects/banner1.webp";
+import imgBanner2 from "../assets/img/projects/banner2.webp";
+import imgBanner3 from "../assets/img/projects/banner3.webp";
+import imgBanner4 from "../assets/img/projects/banner4.webp";
 import "./Project.scss";
 
 type PageContentProps = {
@@ -70,7 +70,7 @@ const Project: React.FC = () => {
         scrollItemOutCb={scrollItemOutCb}
       >
         <ScrollItem className={"web tw-bg-opacity-80 tw-text-zinc-300"}>
-          <PageContent title={"Web Demo Project"}>
+          <PageContent title={"Web Projects"}>
             <SlideWindow slideInCb={slideInCb} slideOutCb={slideOutCb}>
               <SlideItem className="chroniq">
                 <section className="">

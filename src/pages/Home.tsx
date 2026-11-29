@@ -400,7 +400,7 @@ const Footer: React.FC = () => {
             </div>
             <div>
                 <h1 className='tw-mb-5'> About this project </h1>
-                <div> I will keep on updating this project before it's fully finished </div>
+                <div> Designed and built by me, and still being updated </div>
                     
                 <div className='tw-flex tw-justify-center tw-gap-2 tw-items-center'> 
                     Visit Github repository of this project: 
