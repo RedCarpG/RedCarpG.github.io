@@ -11,9 +11,10 @@ import Bird from "../assets/svg/Bird.svg?react"
 import Cloud from "../assets/svg/Cloud.svg?react"
 import { FaGithub, FaLinkedin, FaRegEnvelope, FaAngleDown, FaArrowRight } from "react-icons/fa"
 import { featuredWorks, posters, CHRONIQ_URL, LOST_VIKING_URL } from "../data/works"
+import { TypedLines, StarSphere, GameClip, PosterFan } from "../components/demos"
+import lostVikingClip from "../assets/video/lost-viking.mp4"
 
-const [chroniqWork, lostVikingWork, skillsWork] = featuredWorks
-const chroniqImage = chroniqWork.image
+const [, lostVikingWork, skillsWork] = featuredWorks
 const lostVikingImage = lostVikingWork.image
 const skillNames = skillsWork.coverLines ?? []
 import { NavLink } from "react-router-dom"
@@ -93,9 +94,7 @@ const Home: React.FC = () => {
                 <div ref={s1} className='show'>
                     <div className='art'>
                         <NavLink className='frame' to="/works" tabIndex={-1} aria-hidden="true">
-                            <ul className='lines'>
-                                {skillNames.map((name) => <li key={name}>{name}</li>)}
-                            </ul>
+                            <TypedLines lines={skillNames} />
                         </NavLink>
                     </div>
                     <div className='words'>
@@ -108,7 +107,7 @@ const Home: React.FC = () => {
                 <div ref={s2} className='show flip'>
                     <div className='art'>
                         <a className='frame' href={CHRONIQ_URL} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-                            <img src={chroniqImage} alt="" />
+                            <StarSphere />
                         </a>
                     </div>
                     <div className='words'>
@@ -120,8 +119,8 @@ const Home: React.FC = () => {
                 </div>
                 <div ref={s3} className='show'>
                     <div className='art'>
-                        <a className='frame' href={LOST_VIKING_URL} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-                            <img src={lostVikingImage} alt="" />
+                        <a className='frame square' href={LOST_VIKING_URL} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+                            <GameClip src={lostVikingClip} poster={lostVikingImage} />
                         </a>
                         <span className='viking' aria-hidden="true" />
                     </div>
@@ -133,13 +132,9 @@ const Home: React.FC = () => {
                     </div>
                 </div>
                 <div ref={s4} className='show flip'>
-                    <div className='art fan'>
-                        {posters.slice(0, 3).map((image) => (
-                            <NavLink className='frame' key={image.src} to="/works?section=design" tabIndex={-1} aria-hidden="true">
-                                <img src={image.src} alt="" />
-                            </NavLink>
-                        ))}
-                    </div>
+                    <NavLink className='art' to="/works?section=design" tabIndex={-1} aria-hidden="true">
+                        <PosterFan images={posters} />
+                    </NavLink>
                     <div className='words'>
                         <p className='kind'> <span className='seal'>4</span> Graphic design </p>
                         <h2> Posters and banners </h2>
