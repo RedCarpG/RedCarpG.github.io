@@ -64,6 +64,15 @@ body {
             bottom: 0;
             transform-origin: bottom;
         }
+        /* Four screens of foreground, panned one screen per work. */
+        .svg-journey {
+            width: 400%;
+            height: auto;
+            top: auto;
+            right: auto;
+            bottom: 0;
+            overflow: visible;
+        }
         .svg-sun {
             transform-origin: bottom;
             width: 15rem;

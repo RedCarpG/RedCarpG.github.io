@@ -7,6 +7,7 @@ import Mountain4 from "../assets/svg/Mountain4.svg?react"
 import Mountain3 from "../assets/svg/Mountain3.svg?react"
 import Mountain2 from "../assets/svg/Mountain2.svg?react"
 import Mountain1 from "../assets/svg/Mountain1.svg?react"
+import Journey from "../assets/svg/Journey.svg?react"
 import Bird from "../assets/svg/Bird.svg?react"
 import Cloud from "../assets/svg/Cloud.svg?react"
 import { FaGithub, FaLinkedin, FaRegEnvelope, FaAngleDown, FaArrowRight } from "react-icons/fa"
@@ -34,6 +35,7 @@ const Home: React.FC = () => {
         const bird3 = useRef(null);
         const bird4 = useRef(null);
         const mount1 = useRef(null);
+        const journey = useRef(null);
         const mount2 = useRef(null);
         const mount3 = useRef(null);
         const mount4 = useRef(null);
@@ -58,6 +60,7 @@ const Home: React.FC = () => {
             bird3,
             bird4,
             mount1,
+            journey,
             mount2,
             mount3,
             mount4,
@@ -89,6 +92,8 @@ const Home: React.FC = () => {
                 <Bird ref={bird3} className={"svg-bird"}/>
                 <Bird ref={bird4} className={"svg-bird"}/>
                 <Mountain1 ref={mount1} className={"svg-mount1"}/>
+                {/* The foreground the works travel along: a pavilion, a river, a moon bridge, a boat. */}
+                <Journey ref={journey} className={"svg-journey"} aria-hidden="true"/>
 
                 {/* The works, shown one at a time in the sky while the scene holds still. */}
                 <div ref={s1} className='show'>
@@ -204,35 +209,17 @@ const Home: React.FC = () => {
                             duration={20}
                             position={"name"}
                         />
-                        <Tween target="sun" ease="power2.inOut"
-                            from={{ y: "-37vh", x: "0vw", scale: .4}}
-                            to={{ y: "-30vh", x: "30vw", scale: .7}}
-                            duration={16}
+                        {/* The foreground comes home: the journey leaves to the left as Mountain1 returns from the right. */}
+                        <Tween target="mount1" ease="power1.inOut"
+                            from={{ x: "100vw" }}
+                            to={{ x: "0vw" }}
+                            duration={14}
                             position={"name"}
                         />
-                        {/* The mountains rise back to where stage 4 left them. */}
-                        <Tween target="mount4" ease="power2.inOut"
-                            from={{ y: "22vh" }}
-                            to={{ y: "-20vh" }}
-                            duration={16}
-                            position={"name"}
-                        />
-                        <Tween target="mount3" ease="power2.inOut"
-                            from={{ y: "22vh" }}
-                            to={{ y: "-10vh" }}
-                            duration={16}
-                            position={"name"}
-                        />
-                        <Tween target="mount2" ease="power2.inOut"
-                            from={{ y: "26vh" }}
-                            to={{ y: "5vh" }}
-                            duration={16}
-                            position={"name"}
-                        />
-                        <Tween target="mount1" ease="power2.inOut"
-                            from={{ y: "38vh" }}
-                            to={{ y: "30vh" }}
-                            duration={16}
+                        <Tween target="journey" ease="power1.inOut"
+                            from={{ x: "-300vw" }}
+                            to={{ x: "-400vw" }}
+                            duration={14}
                             position={"name"}
                         />
 
@@ -256,39 +243,30 @@ const Home: React.FC = () => {
                                 </React.Fragment>
                             )
                         })}
-                        <Tween target="sun" ease="power2.inOut"
-                            from={{ y: "-30vh", x: "30vw", scale: .7}}
-                            to={{ y: "-37vh", x: "0vw", scale: .4}}
+                        {/* The landscape travels with the works. The sky, the sun and the far mountains stay;
+                            in front, Mountain1 slides out to the left and the journey slides in behind it,
+                            one screen per work: a pavilion, a river, a moon bridge, a boat. */}
+                        {[4, 3, 2].map((k) => (
+                            <Tween key={k} target="journey" ease="power1.inOut"
+                                from={{ x: `${-(k - 2) * 100}vw` }}
+                                to={{ x: `${-(k - 1) * 100}vw` }}
+                                duration={9}
+                                position={`show${k}-=4`}
+                            />
+                        ))}
+                        <Tween target="journey" ease="power1.inOut"
+                            from={{ x: "100vw", y: "30vh" }}
+                            to={{ x: "0vw", y: "30vh" }}
                             duration={10}
-                            position={"show1-=4"}
+                            position={"show1-=6"}
                         />
-                        {/* The mountains sink a little to open the sky for the works. */}
-                        <Tween target="mount4" ease="power2.inOut"
-                            from={{ y: "-20vh" }}
-                            to={{ y: "22vh" }}
+                        <Tween target="mount1" ease="power1.inOut"
+                            from={{ x: "0vw" }}
+                            to={{ x: "-100vw" }}
                             duration={10}
-                            position={"show1-=4"}
-                        />
-                        <Tween target="mount3" ease="power2.inOut"
-                            from={{ y: "-10vh" }}
-                            to={{ y: "22vh" }}
-                            duration={10}
-                            position={"show1-=4"}
-                        />
-                        <Tween target="mount2" ease="power2.inOut"
-                            from={{ y: "5vh" }}
-                            to={{ y: "26vh" }}
-                            duration={10}
-                            position={"show1-=4"}
-                        />
-                        <Tween target="mount1" ease="power2.inOut"
-                            from={{ y: "30vh" }}
-                            to={{ y: "38vh" }}
-                            duration={10}
-                            position={"show1-=4"}
+                            position={"show1-=6"}
                         />
 
-                        {/* Stage 4 */}
                         {/* Stage 4 */}
                         <Tween target="bg" ease="power2.inOut"
                             from={{ "background-color": "rgb(225 225 225)" }}
