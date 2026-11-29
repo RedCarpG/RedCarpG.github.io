@@ -552,7 +552,7 @@ const Home: React.FC = () => {
             </div>
             <p>
                 Drawn in Figma, built with React and GSAP.
-                {' '}<a href="https://github.com/RedCarpG/Website-Portfolio" target="_blank" rel="noreferrer">Source on GitHub</a>
+                {' '}<a href="https://github.com/RedCarpG/RedCarpG.github.io" target="_blank" rel="noreferrer">Source on GitHub</a>
             </p>
         </footer>
         </div>
