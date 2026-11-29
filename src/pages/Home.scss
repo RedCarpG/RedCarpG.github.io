@@ -157,6 +157,106 @@ body {
         }
     }
 
+    .practice, .background {
+        margin-top: 112px;
+
+        h2 {
+            font-size: 15px;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: var(--secondaryColor);
+        }
+    }
+
+    .practice {
+        .columns {
+            margin-top: 28px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 40px;
+
+            > div {
+                padding-top: 20px;
+                border-top: 1px solid rgba(255, 255, 255, 0.18);
+            }
+        }
+
+        .number {
+            font-family: 'Supermercado One', cursive;
+            font-size: 22px;
+            color: rgb(113 113 122);
+        }
+
+        h3 {
+            margin-top: 4px;
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: white;
+        }
+
+        p {
+            margin-top: 12px;
+            font-size: 18px;
+            line-height: 1.5;
+            color: rgb(228 228 231);
+        }
+
+        ul {
+            margin-top: 16px;
+            font-size: 16px;
+            line-height: 1.5;
+            color: rgb(161 161 170);
+
+            li {
+                position: relative;
+                padding-left: 18px;
+                margin-top: 8px;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    top: .62em;
+                    width: 6px;
+                    height: 6px;
+                    background-color: var(--secondaryColor);
+                }
+            }
+        }
+    }
+
+    .background {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+        gap: 24px 40px;
+
+        p {
+            max-width: 38em;
+            font-size: clamp(17px, 2vw, 20px);
+            line-height: 1.65;
+            color: rgb(212 212 216);
+
+            + p { margin-top: 18px; }
+        }
+
+        .more {
+            margin-top: 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 17px;
+            color: var(--secondaryColor);
+
+            &:hover { text-decoration: underline; }
+            > svg:hover { transform: none; }
+        }
+    }
+
+    @media (max-width: 767px) {
+        .background { grid-template-columns: minmax(0, 1fr); }
+    }
+
     footer {
         margin-top: 96px;
         padding: 32px 0 48px;

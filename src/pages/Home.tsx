@@ -379,6 +379,36 @@ const Home: React.FC = () => {
     )
 }
 
+const practice = [
+    {
+        title: "AI tools",
+        lead: "Skills that teach coding agents how to do a job properly, published for Claude Code, Cursor and Codex.",
+        points: [
+            "Checking interface changes with screenshots across screen sizes and themes",
+            "Recording animations frame by frame, identical from one run to the next",
+            "Giving an assistant tools safely: permissions, prompt injection, plugin isolation",
+        ],
+    },
+    {
+        title: "Web apps",
+        lead: "ChroniQ puts a calendar, the real night sky and three chart traditions in one app.",
+        points: [
+            "Nine pages, in Chinese and English, with light and dark themes",
+            "No server: every calculation runs in the browser, and it works offline",
+            "React and TypeScript, tested and deployed on every push",
+        ],
+    },
+    {
+        title: "Games and pixel art",
+        lead: "Lost Viking is a shooter I draw, program and tune myself.",
+        points: [
+            "One Python codebase for the desktop and, through WebAssembly, the browser",
+            "Explosions, beams and planets drawn in code on the same pixel grid as the sprites",
+            "Tests that play the real game: the menus, every stage, both bosses",
+        ],
+    },
+]
+
 const HomeIntro: React.FC = () => {
     return (
         <div className='home-intro'>
@@ -396,6 +426,40 @@ const HomeIntro: React.FC = () => {
                     {featuredWorks.map((work) => <WorkCard key={work.id} work={work} />)}
                 </div>
                 <NavLink className='more' to="/works"> See all works <FaArrowRight /> </NavLink>
+            </section>
+
+            <section className='practice'>
+                <h2> What I do </h2>
+                <div className='columns'>
+                    {practice.map((item, index) => (
+                        <div key={item.title}>
+                            <span className='number'> 0{index + 1} </span>
+                            <h3> {item.title} </h3>
+                            <p> {item.lead} </p>
+                            <ul>
+                                {item.points.map((point) => <li key={point}> {point} </li>)}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <section className='background'>
+                <h2> Background </h2>
+                <div>
+                    <p>
+                        I trained as an engineer at Ocean University of China and at Polytech Nantes in
+                        France, where my work turned to machine learning: scoring the visual quality of
+                        mobile game images, then detecting human movement on small embedded sensors
+                        during my internship at Intellinium.
+                    </p>
+                    <p>
+                        Alongside the code I do graphic design, from posters to
+                        e-commerce banners, and I draw pixel art in Aseprite. The games and apps here
+                        are where the two meet.
+                    </p>
+                    <NavLink className='more' to="/experience"> Studies and experience <FaArrowRight /> </NavLink>
+                </div>
             </section>
 
             <footer>
