@@ -9,7 +9,9 @@ import Mountain2 from "../assets/svg/Mountain2.svg?react"
 import Mountain1 from "../assets/svg/Mountain1.svg?react"
 import Bird from "../assets/svg/Bird.svg?react"
 import Cloud from "../assets/svg/Cloud.svg?react"
-import { FaGithub, FaLinkedin, FaRegEnvelope, FaAngleDown } from "react-icons/fa"
+import { FaGithub, FaLinkedin, FaRegEnvelope, FaAngleDown, FaArrowRight } from "react-icons/fa"
+import WorkCard from "../components/WorkCard"
+import { featuredWorks } from "../data/works"
 import { NavLink } from "react-router-dom"
 
 const Home: React.FC = () => {
@@ -83,7 +85,7 @@ const Home: React.FC = () => {
             <Scene
                 triggerElement={"#trigger"}
                 triggerHook={"onLeave"}
-                duration={"1500%"}
+                duration={"400%"}
             >
                 <Timeline >
                     <Timeline
@@ -256,7 +258,7 @@ const Home: React.FC = () => {
                         <Timeline 
                             target={ <> 
                                 <h1 className=' tw-text-zinc-800 tw-text-[4vmin] tw-pl-[64vw] tw-pr-[5vw] tw-pt-[15vh] tw-pb-[60vh] tw-flex tw-justify-center tw-items-center'> 
-                                    Feel free to contact me. 
+                                    Scroll on to see my work. 
                                 </h1>
                             </>}
                             position={"stage3"}
@@ -303,7 +305,7 @@ const Home: React.FC = () => {
                         />  
                         <Timeline 
                             target={ <> 
-                                <h1 className='tw-text-zinc-800 tw-text-[7vmin] tw-pt-[70vh] '> Welcome to my Portfolio Website </h1>
+                                <h1 className='tw-text-zinc-800 tw-text-[7vmin] tw-pt-[70vh] '> Developer and designer </h1>
                             </>}
                             position={"stage2"}
                         >
@@ -326,7 +328,7 @@ const Home: React.FC = () => {
                         <Timeline 
                             target={<> 
                                 <h1 className='tw-text-zinc-200 tw-text-[15rem] tw-pt-[50vh]'> HI </h1>
-                                <h1 className='tw-text-zinc-200 tw-text-[7rem] tw-pt-[10vh]'> I'm Peng </h1>
+                                <h1 className='tw-text-zinc-200 tw-text-[min(7rem,18vw)] tw-pt-[10vh]'> I'm Peng </h1>
                                 <div className='arrow tw-text-zinc-100'>
                                     <FaAngleDown className=' tw-translate-y-[30vh]'/> 
                                     <FaAngleDown className=' tw-translate-y-[35vh]'/> 
@@ -369,64 +371,45 @@ const Home: React.FC = () => {
                         </Timeline>
                     
                     </Timeline>
-
-                    <Timeline 
-                        target={ 
-                            <footer className="footer">
-                                <Footer/>
-                            </footer>
-                        }
-                        duration={200}
-                    >
-                        <Tween target={0} ease="power2.inOut"
-                            from={{ opacity: 0}}
-                            to={{ opacity: 1, y: '-100%'}}
-                            duration={10}
-                        />
-                    </Timeline>
                 </Timeline>
             </Scene>
         </Controller>
-        <section className='tw-h-screen' />
+        <HomeIntro />
         </div>
     )
 }
 
-const Footer: React.FC = () => {
-    return (    
-        <>
-            <div> 
-                Go to the <NavLink to="/experience">Experience</NavLink> page and <NavLink to="/project"> Project </NavLink> page to know me more.
-            </div>
-            <div>
-                <h1 className='tw-mb-5'> About this project </h1>
-                <div> Designed and built by me, and still being updated </div>
-                    
-                <div className='tw-flex tw-justify-center tw-gap-2 tw-items-center'> 
-                    Visit Github repository of this project: 
-                    <a className=' tw-items-center tw-content-center' href="https://github.com/RedCarpG/Website-Portfolio" target="_blank" rel="noreferrer"> <FaGithub /> </a>
+const HomeIntro: React.FC = () => {
+    return (
+        <div className='home-intro'>
+            <section className='about'>
+                <p className='eyebrow'> Peng Gao </p>
+                <h2> I make AI tools, games and pixel art. </h2>
+                <p>
+                    I design and build things end to end: the idea, the interface, the code and the art.
+                    Below are three I am working on now.
+                </p>
+            </section>
+
+            <section className='featured'>
+                <div className='grid'>
+                    {featuredWorks.map((work) => <WorkCard key={work.id} work={work} />)}
                 </div>
-                <div className='tools tw-flex tw-flex-col tw-justify-center tw-mt-5'>
-                    <h2 className='tw-mb-2'> Tools used: </h2>
-                    <ul> 
-                        <li> JavaScript/ TypeScript / HTML / CSS </li>
-                        <li> React JS / Vite </li>
-                        <li> Tailwind CSS / PostCss </li>
-                        <li> Scroll Magic </li>
-                        <li> GSAP </li>
-                        <li> Figma </li>
-                    </ul>
-                </div>
-            </div>
-            <div>
-                <p className='tw-mb-5'> Feel free to contact me </p>
+                <NavLink className='more' to="/works"> See all works <FaArrowRight /> </NavLink>
+            </section>
+
+            <footer>
                 <div className="icon">
-                    <a href="https://github.com/RedCarpG" target="_blank" rel="noreferrer"> <FaGithub /> </a>
-                    <a href="https://www.linkedin.com/in/peng-gao-fr/" target="_blank" rel="noreferrer"> <FaLinkedin /> </a>
-                    <a href="mailto: peng.gao1102@gmail.com"> <FaRegEnvelope /> </a>
+                    <a href="https://github.com/RedCarpG" target="_blank" rel="noreferrer" aria-label="GitHub"> <FaGithub /> </a>
+                    <a href="https://www.linkedin.com/in/peng-gao-fr/" target="_blank" rel="noreferrer" aria-label="LinkedIn"> <FaLinkedin /> </a>
+                    <a href="mailto:peng.gao1102@gmail.com" aria-label="Email"> <FaRegEnvelope /> </a>
                 </div>
-            </div>
-        </>
+                <p>
+                    Designed and built by me with React, GSAP and Figma.
+                    {' '}<a href="https://github.com/RedCarpG/Website-Portfolio" target="_blank" rel="noreferrer">Source on GitHub</a>
+                </p>
+            </footer>
+        </div>
     )
 }
 

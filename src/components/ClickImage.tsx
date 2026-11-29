@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './ClickImage.scss'
 
 type ClickImageProps = {
@@ -6,25 +6,34 @@ type ClickImageProps = {
     alt: string
 }
 
+/** An image that opens larger in an overlay. Click, Enter or Space opens it; click or Escape closes it. */
 const ClickImage: React.FC<ClickImageProps> = (
     { src, alt }
 ) => {
     const [full, setFull] = useState(false)
-    const imgRef = useRef<HTMLImageElement>(null)
 
-    const onToggleFullImage: React.MouseEventHandler<HTMLDivElement> = (el) => {
-        
-        if (imgRef.current && !imgRef.current.classList.contains('active')) {
-            return
+    useEffect(() => {
+        if (!full) return
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setFull(false)
         }
-        setFull(current => !current)
-    }
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
+    }, [full])
 
     return (
     <>
-        <img ref={imgRef} className={'clickImage'} src={src} alt={alt} loading='lazy' decoding='async' onClick={onToggleFullImage}/>
+        <img className='clickImage' src={src} alt={alt} loading='lazy' decoding='async'
+            tabIndex={0} role='button'
+            onClick={() => setFull(true)}
+            onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault()
+                    setFull(true)
+                }
+            }}/>
         { full && 
-            <div className='fullImage' onClick={onToggleFullImage}>
+            <div className='fullImage' onClick={() => setFull(false)}>
                 <img src={src} alt={alt}/>
             </div>
         }

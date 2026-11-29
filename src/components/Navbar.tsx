@@ -28,10 +28,10 @@ const Navbar: React.FC<NavBarProps> = (
                         <NavLink to="/" onClick={onClickLink}> Home </NavLink>
                     </li>
                     <li>
-                        <NavLink to="/experience" onClick={onClickLink}> Experience </NavLink>
+                        <NavLink to="/works" onClick={onClickLink}> Works </NavLink>
                     </li>
                     <li>
-                        <NavLink to="/project" onClick={onClickLink}> Project </NavLink>
+                        <NavLink to="/experience" onClick={onClickLink}> Experience </NavLink>
                     </li>
                     <li>
                         <button 

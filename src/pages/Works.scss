@@ -1,0 +1,151 @@
+#works-page {
+    min-height: 100vh;
+    padding: 96px 5vw 96px;
+    background-color: rgba(0, 0, 0, 0.82);
+    color: rgb(228 228 231);
+
+    > * {
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .intro {
+        padding: 48px 0 24px;
+
+        h1 {
+            font-size: clamp(48px, 8vw, 88px);
+            line-height: 1;
+            color: var(--secondaryColor);
+        }
+
+        p {
+            margin-top: 20px;
+            max-width: 34em;
+            font-size: clamp(17px, 2vw, 22px);
+            line-height: 1.5;
+        }
+
+        nav {
+            margin-top: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 15px;
+
+            a {
+                padding: 4px 16px;
+                border-radius: 999px;
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                transition: border-color .2s, color .2s;
+
+                &:hover {
+                    border-color: var(--secondaryColor);
+                    color: var(--secondaryColor);
+                }
+            }
+        }
+    }
+
+    .group {
+        padding-top: 72px;
+        scroll-margin-top: 24px;
+    }
+
+    .group-head {
+        position: relative;
+        margin-bottom: 28px;
+        padding-left: 18px;
+        border-left: 3px solid var(--secondaryColor);
+
+        h2 {
+            font-weight: 600;
+            font-size: clamp(28px, 4vw, 40px);
+            line-height: 1.1;
+            color: white;
+        }
+
+        p {
+            margin-top: 6px;
+            font-size: 17px;
+            color: rgb(161 161 170);
+        }
+    }
+
+    /* The player ship from Lost Viking: 6 frames of 48x51, shown at 2x. */
+    .viking {
+        position: absolute;
+        right: 8px;
+        bottom: 0;
+        width: 96px;
+        height: 102px;
+        background: url("../assets/img/sprites/viking.png") 0 0 / 576px 102px no-repeat;
+        image-rendering: pixelated;
+        animation: viking-frames .6s steps(6) infinite, viking-hover 3s ease-in-out infinite alternate;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+        gap: 24px;
+    }
+
+    .design {
+        .clickImage {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .posters {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(45%, 200px), 1fr));
+            gap: 16px;
+
+            .clickImage { aspect-ratio: 3 / 4; }
+        }
+
+        .banners {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+            gap: 16px;
+
+            .clickImage { aspect-ratio: 1920 / 700; }
+            .clickImage:first-child { grid-column: 1 / -1; }
+        }
+    }
+}
+
+@keyframes viking-frames {
+    to { background-position-x: -576px; }
+}
+
+@keyframes viking-hover {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #works-page .viking { animation: none; }
+}
+
+@media (max-width: 599px) {
+    #works-page {
+        padding-top: 64px;
+
+        .viking {
+            bottom: auto;
+            top: -6px;
+            width: 48px;
+            height: 51px;
+            background-size: 288px 51px;
+            animation-name: viking-frames-small, viking-hover;
+        }
+    }
+}
+
+@keyframes viking-frames-small {
+    to { background-position-x: -288px; }
+}
