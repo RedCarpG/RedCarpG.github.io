@@ -64,11 +64,30 @@ body {
             bottom: 0;
             transform-origin: bottom;
         }
+        /* Four screens of foreground, panned one screen per work. */
+        .svg-journey {
+            width: 400%;
+            height: auto;
+            top: auto;
+            right: auto;
+            bottom: 0;
+            overflow: visible;
+        }
+        /* The near bank, along the bottom edge. Its tweens park it off screen until the works
+           (a CSS transform here would add to theirs). */
+        .svg-near {
+            width: 400%;
+            height: auto;
+            top: auto;
+            right: auto;
+            bottom: 0;
+        }
         .svg-sun {
             transform-origin: bottom;
             width: 15rem;
             height: 15rem;
-            filter: drop-shadow(0 0 5rem var(--secondaryColor));
+            /* The glow is part of Sun.svg and reaches past its box. */
+            overflow: visible;
         }
         .svg-cloud {
             width: 10rem;
@@ -115,7 +134,8 @@ body {
     .show {
         position: fixed;
         inset: 0;
-        padding: 12vh 8vw 26vh;
+        /* The lower 40% is left to the foreground, which rises while the works are on show. */
+        padding: 9vh 8vw 40vh;
         display: grid;
         grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
         align-items: center;
@@ -135,7 +155,7 @@ body {
 
     .frame {
         display: block;
-        width: min(100%, 86vh);
+        width: min(100%, 72vh);
         aspect-ratio: 16 / 10;
         overflow: hidden;
         border-radius: 4px;
@@ -174,7 +194,7 @@ body {
     }
 
     .frame.square {
-        width: min(74%, 62vh);
+        width: min(74%, 48vh);
         aspect-ratio: 1;
 
         video {
@@ -210,7 +230,7 @@ body {
     /* Posters: three on show, the others waiting behind. One is dealt off the left every few seconds. */
     .fan {
         position: relative;
-        width: min(100%, 78vh);
+        width: min(100%, 66vh);
         aspect-ratio: 16 / 10;
 
         img {
@@ -247,9 +267,22 @@ body {
     }
 
     .words {
+        position: relative;
         text-align: left;
         /* A soft paper halo, so the words stay clear where a ridge passes behind them. */
         text-shadow: 0 0 6px #fff, 0 0 18px #fff, 0 0 30px #fff;
+
+        /* A patch of mist behind the words: opaque enough to quiet the mountains and clouds
+           behind them, fading out with no edge. A gradient, not a blur, so it costs nothing
+           while the scene moves. */
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: -14% -18% -16% -14%;
+            background: radial-gradient(closest-side, rgba(255, 255, 255, .9) 55%, rgba(255, 255, 255, .6) 78%, rgba(255, 255, 255, 0));
+            pointer-events: none;
+        }
 
         .kind {
             display: flex;
@@ -265,17 +298,19 @@ body {
         h2 {
             margin-top: 2vh;
             font-family: 'Cairo', sans-serif;
-            font-weight: 300;
+            font-weight: 400;
             font-size: clamp(36px, 6vw, 88px);
             line-height: 1.05;
+            color: rgb(24 24 27);
         }
 
         p:not(.kind) {
             margin-top: 2vh;
             max-width: 22em;
             font-size: clamp(16px, 1.7vw, 22px);
+            font-weight: 400;
             line-height: 1.55;
-            color: rgb(63 63 70);
+            color: rgb(39 39 42);
         }
     }
 

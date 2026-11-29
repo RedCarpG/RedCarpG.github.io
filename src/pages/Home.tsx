@@ -1,12 +1,14 @@
 import './Home.scss'
-import React, { useRef, forwardRef, useImperativeHandle } from 'react'
-import { Controller, Scene } from 'react-scrollmagic'
-import { Tween, Timeline } from 'react-gsap'
+import React, { useRef, useCallback, forwardRef, useImperativeHandle } from 'react'
+import { Tween, Timeline, PlayState } from 'react-gsap'
+import { useScrollScene } from '../lib/scrollScene'
 import Sun from "../assets/svg/Sun.svg?react"
 import Mountain4 from "../assets/svg/Mountain4.svg?react"
 import Mountain3 from "../assets/svg/Mountain3.svg?react"
 import Mountain2 from "../assets/svg/Mountain2.svg?react"
 import Mountain1 from "../assets/svg/Mountain1.svg?react"
+import Journey from "../assets/svg/Journey.svg?react"
+import NearBank from "../assets/svg/NearBank.svg?react"
 import Bird from "../assets/svg/Bird.svg?react"
 import Cloud from "../assets/svg/Cloud.svg?react"
 import { FaGithub, FaLinkedin, FaRegEnvelope, FaAngleDown, FaArrowRight } from "react-icons/fa"
@@ -34,6 +36,8 @@ const Home: React.FC = () => {
         const bird3 = useRef(null);
         const bird4 = useRef(null);
         const mount1 = useRef(null);
+        const journey = useRef(null);
+        const nearBank = useRef(null);
         const mount2 = useRef(null);
         const mount3 = useRef(null);
         const mount4 = useRef(null);
@@ -58,6 +62,8 @@ const Home: React.FC = () => {
             bird3,
             bird4,
             mount1,
+            journey,
+            nearBank,
             mount2,
             mount3,
             mount4,
@@ -89,12 +95,16 @@ const Home: React.FC = () => {
                 <Bird ref={bird3} className={"svg-bird"}/>
                 <Bird ref={bird4} className={"svg-bird"}/>
                 <Mountain1 ref={mount1} className={"svg-mount1"}/>
+                {/* The foreground the works travel along: a pavilion, a river, a moon bridge, a boat. */}
+                <Journey ref={journey} className={"svg-journey"} aria-hidden="true"/>
+                {/* The near bank, on our side of the lake: the closest layer, at the bottom of the screen. */}
+                <NearBank ref={nearBank} className={"svg-near"} aria-hidden="true"/>
 
                 {/* The works, shown one at a time in the sky while the scene holds still. */}
                 <div ref={s1} className='show'>
                     <div className='art'>
                         <NavLink className='frame' to="/works" tabIndex={-1} aria-hidden="true">
-                            <TypedLines lines={skillNames} />
+                            <TypedLines lines={skillNames} stage={1} />
                         </NavLink>
                     </div>
                     <div className='words'>
@@ -107,7 +117,7 @@ const Home: React.FC = () => {
                 <div ref={s2} className='show flip'>
                     <div className='art'>
                         <a className='frame' href={CHRONIQ_URL} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-                            <StarSphere />
+                            <StarSphere stage={2} />
                         </a>
                     </div>
                     <div className='words'>
@@ -120,7 +130,7 @@ const Home: React.FC = () => {
                 <div ref={s3} className='show'>
                     <div className='art'>
                         <a className='frame square' href={LOST_VIKING_URL} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-                            <GameClip src={lostVikingClip} poster={lostVikingImage} />
+                            <GameClip src={lostVikingClip} poster={lostVikingImage} stage={3} />
                         </a>
                         <span className='viking' aria-hidden="true" />
                     </div>
@@ -133,7 +143,7 @@ const Home: React.FC = () => {
                 </div>
                 <div ref={s4} className='show flip'>
                     <NavLink className='art' to="/works?section=design" tabIndex={-1} aria-hidden="true">
-                        <PosterFan images={posters} />
+                        <PosterFan images={posters} stage={4} />
                     </NavLink>
                     <div className='words'>
                         <p className='kind'> <span className='seal'>4</span> Graphic design </p>
@@ -150,16 +160,16 @@ const Home: React.FC = () => {
         );
     });
 
+    // The scene runs over the first 650vh of the 775vh track; the rest holds the last frame.
+    const timeline = useRef<any>(null)
+    const track = useRef<HTMLElement>(null)
+    const stages = useCallback(() => Array.from(document.querySelectorAll<HTMLElement>('#home-page .animation .show')), [])
+    useScrollScene(timeline, track, 650 / 775, stages)
+
     return (
         <div id="home-page" className='home'>
-        <section id='trigger' />
-        <Controller> 
-            <Scene
-                triggerElement={"#trigger"}
-                triggerHook={"onLeave"}
-                duration={"650%"}
-            >
-                <Timeline >
+        <section id='trigger' ref={track} />
+                <Timeline ref={timeline} playState={PlayState.pause}>
                     <Timeline
                         wrapper={
                             <div className='animation'>
@@ -204,36 +214,31 @@ const Home: React.FC = () => {
                             duration={20}
                             position={"name"}
                         />
-                        <Tween target="sun" ease="power2.inOut"
-                            from={{ y: "-37vh", x: "0vw", scale: .4}}
-                            to={{ y: "-30vh", x: "30vw", scale: .7}}
-                            duration={16}
+                        {/* The foreground comes home: the journey leaves to the left as Mountain1 returns from the right. */}
+                        <Tween target="mount1" ease="power1.inOut"
+                            from={{ xPercent: 100, y: "16vh" }}
+                            to={{ xPercent: 0, y: "30vh" }}
+                            duration={14}
                             position={"name"}
                         />
-                        {/* The mountains rise back to where stage 4 left them. */}
-                        <Tween target="mount4" ease="power2.inOut"
-                            from={{ y: "22vh" }}
-                            to={{ y: "-20vh" }}
-                            duration={16}
+                        <Tween target="journey" ease="power1.inOut"
+                            from={{ xPercent: -75, y: "16vh" }}
+                            to={{ xPercent: -100, y: "30vh" }}
+                            duration={14}
                             position={"name"}
                         />
-                        <Tween target="mount3" ease="power2.inOut"
-                            from={{ y: "22vh" }}
-                            to={{ y: "-10vh" }}
-                            duration={16}
+                        <Tween target="nearBank" ease="power1.inOut"
+                            from={{ xPercent: -75 }}
+                            to={{ xPercent: -100 }}
+                            duration={14}
                             position={"name"}
                         />
-                        <Tween target="mount2" ease="power2.inOut"
-                            from={{ y: "26vh" }}
-                            to={{ y: "5vh" }}
-                            duration={16}
-                            position={"name"}
-                        />
-                        <Tween target="mount1" ease="power2.inOut"
-                            from={{ y: "38vh" }}
-                            to={{ y: "30vh" }}
-                            duration={16}
-                            position={"name"}
+                        {/* Off screen, the journey's overlap with Mountain1 would show at the edge. */}
+                        <Tween target="journey"
+                            from={{ autoAlpha: 1 }}
+                            to={{ autoAlpha: 0 }}
+                            duration={0}
+                            position={"name+=14"}
                         />
 
                         {/* The works: each rises into the sky, holds, and leaves as the next arrives */}
@@ -256,39 +261,59 @@ const Home: React.FC = () => {
                                 </React.Fragment>
                             )
                         })}
-                        <Tween target="sun" ease="power2.inOut"
-                            from={{ y: "-30vh", x: "30vw", scale: .7}}
-                            to={{ y: "-37vh", x: "0vw", scale: .4}}
+                        {/* The landscape travels with the works. The sky, the sun and the far mountains stay;
+                            in front, Mountain1 slides out to the left and the journey slides in behind it,
+                            one screen per work: a pavilion, a river, a moon bridge, a boat.
+                            The two slide by percentages of their own widths, not by vw: vw includes the
+                            scrollbar and their widths do not, so steps in vw left a gap of one scrollbar
+                            per screen between them. The journey is four screens wide, so 25% is one.
+                            Both also rise from 30vh to 16vh while the works are on show, so the lake
+                            along their bottom edge, at Mountain1's height, comes into view.
+                            The entry starts at show1, when stage 4's tween on mount1 has ended: while
+                            the two overlapped, both set mount1's y and it fell out of step with the
+                            journey. */}
+                        {[4, 3, 2].map((k) => (
+                            <React.Fragment key={k}>
+                                <Tween target="journey" ease="power1.inOut"
+                                    from={{ xPercent: -(k - 2) * 25 }}
+                                    to={{ xPercent: -(k - 1) * 25 }}
+                                    duration={9}
+                                    position={`show${k}-=4`}
+                                />
+                                <Tween target="nearBank" ease="power1.inOut"
+                                    from={{ xPercent: -(k - 2) * 25 }}
+                                    to={{ xPercent: -(k - 1) * 25 }}
+                                    duration={9}
+                                    position={`show${k}-=4`}
+                                />
+                            </React.Fragment>
+                        ))}
+                        <Tween target="journey" ease="power1.inOut"
+                            from={{ xPercent: 25, y: "30vh" }}
+                            to={{ xPercent: 0, y: "16vh" }}
                             duration={10}
-                            position={"show1-=4"}
+                            position={"show1"}
                         />
-                        {/* The mountains sink a little to open the sky for the works. */}
-                        <Tween target="mount4" ease="power2.inOut"
-                            from={{ y: "-20vh" }}
-                            to={{ y: "22vh" }}
+                        <Tween target="nearBank" ease="power1.inOut"
+                            from={{ xPercent: 25 }}
+                            to={{ xPercent: 0 }}
                             duration={10}
-                            position={"show1-=4"}
+                            position={"show1"}
                         />
-                        <Tween target="mount3" ease="power2.inOut"
-                            from={{ y: "-10vh" }}
-                            to={{ y: "22vh" }}
-                            duration={10}
-                            position={"show1-=4"}
+                        {/* Hidden until the works: parked off screen, its overlap with Mountain1 showed at the edge. */}
+                        <Tween target="journey"
+                            from={{ autoAlpha: 0 }}
+                            to={{ autoAlpha: 1 }}
+                            duration={0}
+                            position={"show1"}
                         />
-                        <Tween target="mount2" ease="power2.inOut"
-                            from={{ y: "5vh" }}
-                            to={{ y: "26vh" }}
+                        <Tween target="mount1" ease="power1.inOut"
+                            from={{ xPercent: 0, y: "30vh" }}
+                            to={{ xPercent: -100, y: "16vh" }}
                             duration={10}
-                            position={"show1-=4"}
-                        />
-                        <Tween target="mount1" ease="power2.inOut"
-                            from={{ y: "30vh" }}
-                            to={{ y: "38vh" }}
-                            duration={10}
-                            position={"show1-=4"}
+                            position={"show1"}
                         />
 
-                        {/* Stage 4 */}
                         {/* Stage 4 */}
                         <Tween target="bg" ease="power2.inOut"
                             from={{ "background-color": "rgb(225 225 225)" }}
@@ -362,17 +387,17 @@ const Home: React.FC = () => {
                             duration={20}
                             position={"stage4"}
                         />
-                        <Tween target="cloudSun2" ease="power4.inOut" 
+                        <Tween target="cloudSun2" ease="power1.inOut" 
                             from={{ x: "-2vw", y: "0vh", scale: 1.5}}
                             to={{ x: "35vw", y: "-12vh", scale: .8}} 
-                            duration={20}
-                            position={"stage4"}
+                            duration={40}
+                            position={"stage3"}
                         />
-                        <Tween target="cloudSun1" ease="power4.inOut" 
+                        <Tween target="cloudSun1" ease="power1.inOut" 
                             from={{ x: "10vw", y: "0vh", scale: .8, opacity: 1 }}
                             to={{ x: "15vw", y: "-10vh", scale: .3, opacity: .8 }} 
-                            duration={20}
-                            position={"stage4"}
+                            duration={40}
+                            position={"stage3"}
                         />
                         <Tween target="mount1" ease="power3.inOut" 
                             from={{ x: "0vw", y: "5vh", scale: 1.1 }}
@@ -380,11 +405,24 @@ const Home: React.FC = () => {
                             duration={20}
                             position={"stage4"}
                         />
-                        <Tween target="sun" ease="power2.inOut"
-                            from={{ y: "-6rem", x: "0", scale: 1}}
-                            to={{ y: "-30vh", x: "30vw", scale: .7}}
-                            duration={20}
-                            position={"stage4"}
+                        {/* The sun and its clouds travel in one move across stages 3 and 4. When the sun
+                            held still through stage 3 while the mountains rose, it seemed to drop against
+                            them (induced motion), most of all on large screens, and then set off again.
+                            For this move it scales about its centre: about its bottom edge, as in stage 1,
+                            shrinking pulled it down while the clouds rose over it, so it still seemed to
+                            sink. The origin switches where the sun is at scale 1, so nothing jumps, and
+                            -24vh about the centre ends close to where -30vh about the bottom did. */}
+                        <Tween target="sun" ease="power1.inOut"
+                            from={{ y: "-6rem", x: "0vw", scale: 1}}
+                            to={{ y: "-24vh", x: "30vw", scale: .7}}
+                            duration={40}
+                            position={"stage3"}
+                        />
+                        <Tween target="sun"
+                            from={{ transformOrigin: "50% 100%" }}
+                            to={{ transformOrigin: "50% 50%" }}
+                            duration={0}
+                            position={"stage3"}
                         />  
 
                         {/* Stage 3 */}
@@ -542,8 +580,6 @@ const Home: React.FC = () => {
                     
                     </Timeline>
                 </Timeline>
-            </Scene>
-        </Controller>
         <footer className='home-foot'>
             <div className="icon">
                 <a href="https://github.com/RedCarpG" target="_blank" rel="noreferrer" aria-label="GitHub"> <FaGithub /> </a>
