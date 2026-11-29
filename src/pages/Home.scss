@@ -68,7 +68,8 @@ body {
             transform-origin: bottom;
             width: 15rem;
             height: 15rem;
-            filter: drop-shadow(0 0 5rem var(--secondaryColor));
+            /* The glow is part of Sun.svg and reaches past its box. */
+            overflow: visible;
         }
         .svg-cloud {
             width: 10rem;

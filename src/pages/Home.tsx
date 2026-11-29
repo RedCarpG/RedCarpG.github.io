@@ -1,7 +1,7 @@
 import './Home.scss'
-import React, { useRef, forwardRef, useImperativeHandle } from 'react'
-import { Controller, Scene } from 'react-scrollmagic'
-import { Tween, Timeline } from 'react-gsap'
+import React, { useRef, useCallback, forwardRef, useImperativeHandle } from 'react'
+import { Tween, Timeline, PlayState } from 'react-gsap'
+import { useScrollScene } from '../lib/scrollScene'
 import Sun from "../assets/svg/Sun.svg?react"
 import Mountain4 from "../assets/svg/Mountain4.svg?react"
 import Mountain3 from "../assets/svg/Mountain3.svg?react"
@@ -94,7 +94,7 @@ const Home: React.FC = () => {
                 <div ref={s1} className='show'>
                     <div className='art'>
                         <NavLink className='frame' to="/works" tabIndex={-1} aria-hidden="true">
-                            <TypedLines lines={skillNames} />
+                            <TypedLines lines={skillNames} stage={1} />
                         </NavLink>
                     </div>
                     <div className='words'>
@@ -107,7 +107,7 @@ const Home: React.FC = () => {
                 <div ref={s2} className='show flip'>
                     <div className='art'>
                         <a className='frame' href={CHRONIQ_URL} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-                            <StarSphere />
+                            <StarSphere stage={2} />
                         </a>
                     </div>
                     <div className='words'>
@@ -120,7 +120,7 @@ const Home: React.FC = () => {
                 <div ref={s3} className='show'>
                     <div className='art'>
                         <a className='frame square' href={LOST_VIKING_URL} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-                            <GameClip src={lostVikingClip} poster={lostVikingImage} />
+                            <GameClip src={lostVikingClip} poster={lostVikingImage} stage={3} />
                         </a>
                         <span className='viking' aria-hidden="true" />
                     </div>
@@ -133,7 +133,7 @@ const Home: React.FC = () => {
                 </div>
                 <div ref={s4} className='show flip'>
                     <NavLink className='art' to="/works?section=design" tabIndex={-1} aria-hidden="true">
-                        <PosterFan images={posters} />
+                        <PosterFan images={posters} stage={4} />
                     </NavLink>
                     <div className='words'>
                         <p className='kind'> <span className='seal'>4</span> Graphic design </p>
@@ -150,16 +150,16 @@ const Home: React.FC = () => {
         );
     });
 
+    // The scene runs over the first 650vh of the 775vh track; the rest holds the last frame.
+    const timeline = useRef<any>(null)
+    const track = useRef<HTMLElement>(null)
+    const stages = useCallback(() => Array.from(document.querySelectorAll<HTMLElement>('#home-page .animation .show')), [])
+    useScrollScene(timeline, track, 650 / 775, stages)
+
     return (
         <div id="home-page" className='home'>
-        <section id='trigger' />
-        <Controller> 
-            <Scene
-                triggerElement={"#trigger"}
-                triggerHook={"onLeave"}
-                duration={"650%"}
-            >
-                <Timeline >
+        <section id='trigger' ref={track} />
+                <Timeline ref={timeline} playState={PlayState.pause}>
                     <Timeline
                         wrapper={
                             <div className='animation'>
@@ -542,8 +542,6 @@ const Home: React.FC = () => {
                     
                     </Timeline>
                 </Timeline>
-            </Scene>
-        </Controller>
         <footer className='home-foot'>
             <div className="icon">
                 <a href="https://github.com/RedCarpG" target="_blank" rel="noreferrer" aria-label="GitHub"> <FaGithub /> </a>

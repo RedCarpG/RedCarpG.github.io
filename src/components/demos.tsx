@@ -1,33 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { DesignImage } from '../data/works'
+import { useStage } from '../lib/scrollScene'
 
 /**
  * Small moving previews for the works on the home page. Each one runs only while its
- * element is shown (the scroll animation hides the works that are not on stage), and
- * stands still for visitors who ask for reduced motion.
+ * work is on stage in the scroll animation (see useStage), and stands still for
+ * visitors who ask for reduced motion.
  */
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** True while the element is shown, false while an ancestor has hidden it. */
-function useShown(ref: React.RefObject<HTMLElement>) {
-    const [shown, setShown] = useState(false)
-    useEffect(() => {
-        const check = () => {
-            const el = ref.current
-            setShown(!!el && getComputedStyle(el).visibility !== 'hidden')
-        }
-        check()
-        const timer = window.setInterval(check, 250)
-        return () => window.clearInterval(timer)
-    }, [ref])
-    return shown
-}
-
 /** Agent Skills: the skill names typed out one after another, as in a terminal. */
-export const TypedLines: React.FC<{ lines: string[] }> = ({ lines }) => {
-    const root = useRef<HTMLUListElement>(null)
-    const shown = useShown(root)
+export const TypedLines: React.FC<{ lines: string[]; stage: number }> = ({ lines, stage }) => {
+    const shown = useStage(stage)
     const total = lines.reduce((sum, line) => sum + line.length, 0)
     const [typed, setTyped] = useState(total)
 
@@ -45,7 +30,7 @@ export const TypedLines: React.FC<{ lines: string[] }> = ({ lines }) => {
 
     let left = typed
     return (
-        <ul className='lines' ref={root}>
+        <ul className='lines'>
             {lines.map((line, index) => {
                 const visible = Math.max(0, Math.min(line.length, left))
                 const current = left >= 0 && left <= line.length && typed < total
@@ -61,9 +46,9 @@ export const TypedLines: React.FC<{ lines: string[] }> = ({ lines }) => {
 }
 
 /** ChroniQ: a sky that turns. Stars on a sphere, the band of the Milky Way, and the ecliptic in gold. */
-export const StarSphere: React.FC = () => {
+export const StarSphere: React.FC<{ stage: number }> = ({ stage }) => {
     const canvas = useRef<HTMLCanvasElement>(null)
-    const shown = useShown(canvas)
+    const shown = useStage(stage)
 
     useEffect(() => {
         const el = canvas.current
@@ -169,9 +154,9 @@ export const StarSphere: React.FC = () => {
 const dist = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])
 
 /** Lost Viking: a clip of the game being played. */
-export const GameClip: React.FC<{ src: string; poster?: string }> = ({ src, poster }) => {
+export const GameClip: React.FC<{ src: string; poster?: string; stage: number }> = ({ src, poster, stage }) => {
     const video = useRef<HTMLVideoElement>(null)
-    const shown = useShown(video)
+    const shown = useStage(stage)
 
     useEffect(() => {
         const el = video.current
@@ -184,9 +169,8 @@ export const GameClip: React.FC<{ src: string; poster?: string }> = ({ src, post
 }
 
 /** Graphic design: three posters fanned out, dealt through one at a time. */
-export const PosterFan: React.FC<{ images: DesignImage[] }> = ({ images }) => {
-    const root = useRef<HTMLDivElement>(null)
-    const shown = useShown(root)
+export const PosterFan: React.FC<{ images: DesignImage[]; stage: number }> = ({ images, stage }) => {
+    const shown = useStage(stage)
     const [first, setFirst] = useState(0)
 
     useEffect(() => {
@@ -196,7 +180,7 @@ export const PosterFan: React.FC<{ images: DesignImage[] }> = ({ images }) => {
     }, [shown, images.length])
 
     return (
-        <div className='fan' ref={root}>
+        <div className='fan'>
             {images.map((image, index) => {
                 // Slot 0, 1 and 2 are the left, middle and right of the fan; the rest wait behind it.
                 const slot = (index - first + images.length) % images.length
