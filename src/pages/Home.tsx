@@ -340,17 +340,17 @@ const Home: React.FC = () => {
                             duration={20}
                             position={"stage4"}
                         />
-                        <Tween target="cloudSun2" ease="power4.inOut" 
+                        <Tween target="cloudSun2" ease="power1.inOut" 
                             from={{ x: "-2vw", y: "0vh", scale: 1.5}}
                             to={{ x: "35vw", y: "-12vh", scale: .8}} 
-                            duration={20}
-                            position={"stage4"}
+                            duration={40}
+                            position={"stage3"}
                         />
-                        <Tween target="cloudSun1" ease="power4.inOut" 
+                        <Tween target="cloudSun1" ease="power1.inOut" 
                             from={{ x: "10vw", y: "0vh", scale: .8, opacity: 1 }}
                             to={{ x: "15vw", y: "-10vh", scale: .3, opacity: .8 }} 
-                            duration={20}
-                            position={"stage4"}
+                            duration={40}
+                            position={"stage3"}
                         />
                         <Tween target="mount1" ease="power3.inOut" 
                             from={{ x: "0vw", y: "5vh", scale: 1.1 }}
@@ -358,11 +358,14 @@ const Home: React.FC = () => {
                             duration={20}
                             position={"stage4"}
                         />
-                        <Tween target="sun" ease="power2.inOut"
-                            from={{ y: "-6rem", x: "0", scale: 1}}
+                        {/* The sun and its clouds travel in one move across stages 3 and 4. When the sun
+                            held still through stage 3 while the mountains rose, it seemed to drop against
+                            them (induced motion), most of all on large screens, and then set off again. */}
+                        <Tween target="sun" ease="power1.inOut"
+                            from={{ y: "-6rem", x: "0vw", scale: 1}}
                             to={{ y: "-30vh", x: "30vw", scale: .7}}
-                            duration={20}
-                            position={"stage4"}
+                            duration={40}
+                            position={"stage3"}
                         />  
 
                         {/* Stage 3 */}
