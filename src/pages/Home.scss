@@ -73,6 +73,15 @@ body {
             bottom: 0;
             overflow: visible;
         }
+        /* The near bank, along the bottom edge. Its tweens park it off screen until the works
+           (a CSS transform here would add to theirs). */
+        .svg-near {
+            width: 400%;
+            height: auto;
+            top: auto;
+            right: auto;
+            bottom: 0;
+        }
         .svg-sun {
             transform-origin: bottom;
             width: 15rem;

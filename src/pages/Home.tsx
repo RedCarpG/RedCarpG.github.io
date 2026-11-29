@@ -8,6 +8,7 @@ import Mountain3 from "../assets/svg/Mountain3.svg?react"
 import Mountain2 from "../assets/svg/Mountain2.svg?react"
 import Mountain1 from "../assets/svg/Mountain1.svg?react"
 import Journey from "../assets/svg/Journey.svg?react"
+import NearBank from "../assets/svg/NearBank.svg?react"
 import Bird from "../assets/svg/Bird.svg?react"
 import Cloud from "../assets/svg/Cloud.svg?react"
 import { FaGithub, FaLinkedin, FaRegEnvelope, FaAngleDown, FaArrowRight } from "react-icons/fa"
@@ -36,6 +37,7 @@ const Home: React.FC = () => {
         const bird4 = useRef(null);
         const mount1 = useRef(null);
         const journey = useRef(null);
+        const nearBank = useRef(null);
         const mount2 = useRef(null);
         const mount3 = useRef(null);
         const mount4 = useRef(null);
@@ -61,6 +63,7 @@ const Home: React.FC = () => {
             bird4,
             mount1,
             journey,
+            nearBank,
             mount2,
             mount3,
             mount4,
@@ -94,6 +97,8 @@ const Home: React.FC = () => {
                 <Mountain1 ref={mount1} className={"svg-mount1"}/>
                 {/* The foreground the works travel along: a pavilion, a river, a moon bridge, a boat. */}
                 <Journey ref={journey} className={"svg-journey"} aria-hidden="true"/>
+                {/* The near bank, on our side of the lake: the closest layer, at the bottom of the screen. */}
+                <NearBank ref={nearBank} className={"svg-near"} aria-hidden="true"/>
 
                 {/* The works, shown one at a time in the sky while the scene holds still. */}
                 <div ref={s1} className='show'>
@@ -222,6 +227,19 @@ const Home: React.FC = () => {
                             duration={14}
                             position={"name"}
                         />
+                        <Tween target="nearBank" ease="power1.inOut"
+                            from={{ xPercent: -75 }}
+                            to={{ xPercent: -100 }}
+                            duration={14}
+                            position={"name"}
+                        />
+                        {/* Off screen, the journey's overlap with Mountain1 would show at the edge. */}
+                        <Tween target="journey"
+                            from={{ autoAlpha: 1 }}
+                            to={{ autoAlpha: 0 }}
+                            duration={0}
+                            position={"name+=14"}
+                        />
 
                         {/* The works: each rises into the sky, holds, and leaves as the next arrives */}
                         {(["s4", "s3", "s2", "s1"] as const).map((target, index) => {
@@ -255,17 +273,38 @@ const Home: React.FC = () => {
                             the two overlapped, both set mount1's y and it fell out of step with the
                             journey. */}
                         {[4, 3, 2].map((k) => (
-                            <Tween key={k} target="journey" ease="power1.inOut"
-                                from={{ xPercent: -(k - 2) * 25 }}
-                                to={{ xPercent: -(k - 1) * 25 }}
-                                duration={9}
-                                position={`show${k}-=4`}
-                            />
+                            <React.Fragment key={k}>
+                                <Tween target="journey" ease="power1.inOut"
+                                    from={{ xPercent: -(k - 2) * 25 }}
+                                    to={{ xPercent: -(k - 1) * 25 }}
+                                    duration={9}
+                                    position={`show${k}-=4`}
+                                />
+                                <Tween target="nearBank" ease="power1.inOut"
+                                    from={{ xPercent: -(k - 2) * 25 }}
+                                    to={{ xPercent: -(k - 1) * 25 }}
+                                    duration={9}
+                                    position={`show${k}-=4`}
+                                />
+                            </React.Fragment>
                         ))}
                         <Tween target="journey" ease="power1.inOut"
                             from={{ xPercent: 25, y: "30vh" }}
                             to={{ xPercent: 0, y: "16vh" }}
                             duration={10}
+                            position={"show1"}
+                        />
+                        <Tween target="nearBank" ease="power1.inOut"
+                            from={{ xPercent: 25 }}
+                            to={{ xPercent: 0 }}
+                            duration={10}
+                            position={"show1"}
+                        />
+                        {/* Hidden until the works: parked off screen, its overlap with Mountain1 showed at the edge. */}
+                        <Tween target="journey"
+                            from={{ autoAlpha: 0 }}
+                            to={{ autoAlpha: 1 }}
+                            duration={0}
                             position={"show1"}
                         />
                         <Tween target="mount1" ease="power1.inOut"
