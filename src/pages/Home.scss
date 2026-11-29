@@ -19,8 +19,8 @@ body {
 
     #trigger {
         background-color: black;
-        /* One screen longer than the scene, so the animation ends before the next section scrolls in. */
-        height: 500vh;
+        /* A little longer than the scene, so the last frame holds before the footer scrolls in. */
+        height: 775vh;
     }
 
     .animation {
@@ -94,139 +94,123 @@ body {
    this part stays on paper: ink greys, one red, and the same mountains, sun,
    clouds and birds as layers between the sections.
 --------------------------------------------------------------------------- */
-/* Mist rising over the last frame of the animation, so the paper has no hard top edge. */
-#home-page .mist {
-    position: relative;
-    height: 40vh;
-    margin-top: -40vh;
-    background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, .85) 70%, #fff);
-    pointer-events: none;
-}
+/* ---------------------------------------------------------------------------
+   The works, shown inside the animation. Each one is a framed print in the sky
+   with a few words beside it; the details are on the Works page.
+--------------------------------------------------------------------------- */
+#home-page .animation {
+    .show, .cta {
+        --ink: rgb(24 24 27);
+        --red: rgb(220 38 38);
+        visibility: hidden;
+        color: var(--ink);
 
-.home-scroll {
-    --ink: rgb(24 24 27);
-    --ink-soft: rgb(82 82 91);
-    --red: rgb(220 38 38);
-    --paper: #ffffff;
+        /* Icons here are part of the text, not pieces of the scene. */
+        svg {
+            position: static;
+            margin: 0;
+        }
+    }
 
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(var(--paper), #f3f2f0 30%, #f3f2f0 70%, var(--paper));
-    color: var(--ink);
+    .show {
+        position: fixed;
+        inset: 0;
+        padding: 12vh 8vw 26vh;
+        display: grid;
+        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+        align-items: center;
+        gap: 6vw;
 
-    svg { display: block; }
+        &.flip {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+            .art { order: 2; }
+        }
+    }
 
-    section {
+    .art {
         position: relative;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 5vw;
-        box-sizing: content-box;
-    }
-
-    /* Scene pieces */
-    .sun {
-        position: absolute;
-        filter: drop-shadow(0 0 60px var(--secondaryColor));
-    }
-    .cloud {
-        position: absolute;
-        height: auto;
-        animation: drift 26s ease-in-out infinite alternate;
-        &.c2 { animation-duration: 38s; animation-direction: alternate-reverse; }
-    }
-    .bird {
-        position: absolute;
-        height: auto;
-        animation: glide 9s ease-in-out infinite alternate;
-        &.b2 { animation-duration: 12s; animation-delay: -4s; }
-        &.b3 { animation-duration: 15s; animation-delay: -8s; }
-    }
-    .ridge {
-        position: absolute;
-        left: 0;
-        width: 100%;
-        height: auto;
-        /* The mountains fade into mist at the foot; the mask takes them all the way to paper. */
-        -webkit-mask-image: linear-gradient(#000 55%, transparent 96%);
-        mask-image: linear-gradient(#000 55%, transparent 96%);
-    }
-
-    .label {
         display: flex;
-        align-items: center;
-        gap: 16px;
-        font-family: 'Cairo', sans-serif;
-        font-size: 15px;
-        font-weight: 600;
-        letter-spacing: .3em;
-        text-transform: uppercase;
-        color: var(--red);
-
-        &::after {
-            content: "";
-            flex: 0 0 64px;
-            height: 1px;
-            background-color: var(--red);
-        }
-    }
-
-    /* A red sun as the number of each item. */
-    .seal {
-        display: inline-flex;
-        align-items: center;
         justify-content: center;
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #ff5b5b, #f16f6f 45%, #ff9c9c);
-        box-shadow: 0 0 22px rgba(248, 113, 113, .65);
-        color: white;
-        font-family: 'Supermercado One', cursive;
-        font-size: 22px;
-        line-height: 1;
     }
 
-    .more {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 18px;
-        font-weight: 600;
-        color: var(--red);
-        border-bottom: 1px solid currentColor;
-        padding-bottom: 2px;
-        transition: gap .2s;
+    .frame {
+        display: block;
+        width: min(100%, 86vh);
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border-radius: 4px;
+        background-color: rgb(9 9 11);
+        outline: 10px solid white;
+        box-shadow: 0 0 0 11px rgba(0, 0, 0, .12), 0 40px 60px -30px rgba(0, 0, 0, .6);
+        transform: rotate(-1.2deg);
+        transition: transform .4s;
 
-        &:hover { gap: 16px; }
-        > svg:hover { transform: none; }
+        &:hover { transform: rotate(0) translateY(-6px); }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
     }
+    .flip .frame { transform: rotate(1.2deg); &:hover { transform: rotate(0) translateY(-6px); } }
 
-    /* 1. Statement, under the sun */
-    .statement {
-        min-height: min(86vh, 760px);
+    .lines {
+        height: 100%;
         display: flex;
-        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 9%;
+        font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        font-size: clamp(12px, 1.9vw, 24px);
+        line-height: 1.6;
+        text-align: left;
+        color: rgb(161 161 170);
+        background: linear-gradient(135deg, rgb(24 24 27), rgb(9 9 11));
 
-        .sky {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
+        li::before { content: "/ "; color: var(--secondaryColor); }
+        li:nth-child(n + 5) { opacity: .6; }
+        li:nth-child(n + 7) { opacity: .3; }
+    }
+
+    /* Three posters, fanned */
+    .fan {
+        .frame {
+            width: min(30%, 26vh);
+            aspect-ratio: 3 / 4;
+            margin: 0 -2%;
+            outline-width: 7px;
+
+            &:nth-child(1) { transform: rotate(-7deg) translateY(4%); }
+            &:nth-child(2) { transform: translateY(-5%); z-index: 1; }
+            &:nth-child(3) { transform: rotate(7deg) translateY(4%); }
+            &:hover { transform: translateY(-8%) scale(1.04); z-index: 2; }
         }
-        .sun { right: 4%; top: 12%; width: min(38vw, 420px); height: auto; }
-        .c1 { right: 20%; top: 52%; width: min(34vw, 380px); }
-        .c2 { right: -4%; top: 38%; width: min(24vw, 260px); opacity: .9; }
-        .b1 { right: 46%; top: 22%; width: 34px; }
-        .b2 { right: 41%; top: 30%; width: 20px; }
-        .b3 { right: 50%; top: 33%; width: 14px; }
+    }
 
-        .words {
-            position: relative;
-            max-width: 620px;
-        }
+    /* The player ship from Lost Viking: 6 frames of 48x51, shown at 3x. */
+    .viking {
+        position: absolute;
+        right: 2%;
+        bottom: -16%;
+        width: 144px;
+        height: 153px;
+        background: url("../assets/img/sprites/viking.png") 0 0 / 864px 153px no-repeat;
+        image-rendering: pixelated;
+        animation: viking-fly .6s steps(6) infinite, viking-bob 2.4s ease-in-out infinite alternate;
+        filter: drop-shadow(0 18px 14px rgba(0, 0, 0, .35));
+    }
 
-        .eyebrow {
-            font-size: 15px;
+    .words {
+        text-align: left;
+        /* A soft paper halo, so the words stay clear where a ridge passes behind them. */
+        text-shadow: 0 0 6px #fff, 0 0 18px #fff, 0 0 30px #fff;
+
+        .kind {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: clamp(13px, 1.2vw, 16px);
             font-weight: 600;
             letter-spacing: .3em;
             text-transform: uppercase;
@@ -234,371 +218,133 @@ body {
         }
 
         h2 {
-            margin-top: 20px;
+            margin-top: 2vh;
             font-family: 'Cairo', sans-serif;
             font-weight: 300;
-            font-size: clamp(40px, 6.2vw, 84px);
-            line-height: 1.08;
-            letter-spacing: -.01em;
+            font-size: clamp(36px, 6vw, 88px);
+            line-height: 1.05;
         }
 
-        p:not(.eyebrow) {
-            margin-top: 28px;
-            max-width: 26em;
-            font-size: clamp(18px, 2vw, 22px);
-            line-height: 1.6;
-            color: var(--ink-soft);
+        p:not(.kind) {
+            margin-top: 2vh;
+            max-width: 22em;
+            font-size: clamp(16px, 1.7vw, 22px);
+            line-height: 1.55;
+            color: rgb(63 63 70);
         }
     }
 
-    /* 2. Selected works, hung like paintings in front of the far mountains */
-    .selected {
-        padding-top: 40px;
-        padding-bottom: 120px;
+    /* A red sun as the number of each work. */
+    .seal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.6em;
+        height: 2.6em;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff5b5b, #f16f6f 45%, #ff9c9c);
+        box-shadow: 0 0 22px rgba(248, 113, 113, .65);
+        color: white;
+        font-family: 'Supermercado One', cursive;
+        font-size: 1.3em;
+        letter-spacing: 0;
+        line-height: 1;
+    }
 
-        .far {
-            top: 140px;
-            left: 50%;
-            width: 100vw;
-            margin-left: -50vw;
-            opacity: .75;
-        }
+    .more {
+        margin-top: 3vh;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: clamp(16px, 1.5vw, 19px);
+        font-weight: 600;
+        color: var(--red);
+        border-bottom: 1px solid currentColor;
+        padding-bottom: 2px;
+        transition: gap .2s;
 
-        .label { position: relative; }
+        &:hover { gap: 16px; }
+    }
 
-        .piece {
-            position: relative;
-            margin-top: 96px;
-            display: grid;
-            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    .cta {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 9vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2vh;
+
+        .primary {
+            display: inline-flex;
             align-items: center;
-            gap: clamp(28px, 5vw, 72px);
-
-            &:nth-of-type(even) {
-                grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-                .frame { order: 2; }
-            }
-        }
-
-        .frame {
-            display: block;
-            aspect-ratio: 16 / 10;
-            overflow: hidden;
-            border-radius: 4px;
-            background-color: rgb(9 9 11);
-            /* A mount and a hanging shadow, like a framed print. */
-            outline: 10px solid white;
-            box-shadow: 0 0 0 11px rgba(0, 0, 0, .12), 0 40px 60px -30px rgba(0, 0, 0, .55);
-            transition: transform .4s;
-
-            &:hover { transform: translateY(-6px) rotate(-.4deg); }
-
-            img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-            }
-        }
-
-        .lines {
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 0 9%;
-            font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-            font-size: clamp(14px, 1.7vw, 22px);
-            line-height: 1.6;
-            color: rgb(161 161 170);
-            background: linear-gradient(135deg, rgb(24 24 27), rgb(9 9 11));
-
-            li::before { content: "/ "; color: var(--secondaryColor); }
-            li:nth-child(n + 5) { opacity: .6; }
-            li:nth-child(n + 7) { opacity: .3; }
-        }
-
-        h3 {
-            margin-top: 18px;
-            font-size: clamp(32px, 4vw, 52px);
-            font-weight: 300;
-            line-height: 1.1;
-        }
-
-        .text p {
-            margin-top: 16px;
-            font-size: 18px;
-            line-height: 1.6;
-            color: var(--ink-soft);
-        }
-
-        .tools {
-            margin-top: 18px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 16px;
-            font-size: 14px;
+            gap: 10px;
+            padding: 12px 30px;
+            border-radius: 999px;
+            background-color: var(--red);
+            color: white;
+            font-size: clamp(16px, 1.5vw, 19px);
             font-weight: 600;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: rgb(113 113 122);
-        }
+            box-shadow: 0 10px 26px -8px rgba(220, 38, 38, .9);
+            transition: transform .2s;
 
-        .links {
-            margin-top: 26px;
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            font-size: 16px;
-
-            a {
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                color: var(--ink);
-            }
-            a > svg:hover { transform: none; }
-
-            .primary {
-                padding: 8px 22px;
-                border-radius: 999px;
-                background-color: var(--red);
-                color: white;
-                font-weight: 600;
-                box-shadow: 0 8px 22px -8px rgba(220, 38, 38, .8);
-                transition: transform .2s;
-                &:hover { transform: translateY(-2px); }
-            }
-        }
-
-        > .more { margin-top: 88px; position: relative; }
-    }
-
-    /* 2b. Graphic design: posters pinned up in a row, each a little off level */
-    .prints {
-        padding-bottom: 40px;
-
-        .lead {
-            margin-top: 18px;
-            font-size: clamp(28px, 4vw, 48px);
-            font-weight: 300;
-            line-height: 1.15;
-        }
-
-        .wall {
-            margin: 56px 0 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: clamp(10px, 2vw, 28px);
-
-            a {
-                flex: 1 1 0;
-                min-width: 0;
-                outline: 8px solid white;
-                box-shadow: 0 0 0 9px rgba(0, 0, 0, .12), 0 34px 44px -26px rgba(0, 0, 0, .6);
-                transition: transform .35s;
-
-                &:nth-child(odd) { transform: rotate(-1.6deg); }
-                &:nth-child(even) { transform: rotate(1.4deg) translateY(18px); }
-                &:hover { transform: rotate(0) translateY(-8px) scale(1.04); z-index: 1; }
-            }
-
-            img {
-                display: block;
-                width: 100%;
-                height: auto;
-                aspect-ratio: 3 / 4;
-                object-fit: cover;
-            }
-        }
-    }
-
-    /* 3. A mountain range between the works and the words */
-    .range {
-        position: relative;
-        /* Tall enough to hold the mountains down to their misty feet, so no text lands on them. */
-        height: 47vw;
-
-        .sun { left: 30%; bottom: 60%; width: clamp(110px, 15vw, 230px); height: auto; }
-        .r4 { bottom: 5vw; }
-        .r3 { bottom: 2vw; }
-        .r2 { bottom: 0; }
-        .c1 { left: 24%; bottom: 40%; width: clamp(120px, 17vw, 260px); }
-        .c2 { right: 8%; bottom: 52%; width: clamp(90px, 12vw, 190px); opacity: .9; }
-        .b1 { right: 30%; top: 22%; width: 30px; }
-        .b2 { right: 26%; top: 34%; width: 18px; }
-    }
-
-    /* 4. What I do */
-    .practice {
-        padding-top: 24px;
-
-        .columns {
-            margin-top: 40px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-            gap: 48px 36px;
-        }
-
-        h3 {
-            margin-top: 16px;
-            font-size: 30px;
-            font-weight: 300;
-            line-height: 1.15;
-        }
-
-        p {
-            margin-top: 12px;
-            font-size: 18px;
-            line-height: 1.55;
-        }
-
-        ul {
-            margin-top: 18px;
-            border-top: 1px solid rgba(0, 0, 0, .14);
-            font-size: 16px;
-            line-height: 1.5;
-            color: var(--ink-soft);
-
-            li {
-                padding: 12px 0;
-                border-bottom: 1px solid rgba(0, 0, 0, .14);
-            }
-        }
-    }
-
-    /* 5. Background */
-    .background {
-        padding-top: 120px;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
-        gap: 24px 40px;
-
-        .label { align-self: start; margin-top: 10px; }
-
-        p {
-            max-width: 34em;
-            font-size: clamp(19px, 2.2vw, 26px);
-            font-weight: 300;
-            line-height: 1.55;
-
-            + p { margin-top: 20px; }
-        }
-
-        .more { margin-top: 32px; }
-    }
-
-    /* 6. Closing scene: the sun going down behind the range */
-    .closing {
-        position: relative;
-        margin-top: 80px;
-
-        .scene {
-            position: relative;
-            height: clamp(380px, 56vw, 860px);
-            pointer-events: none;
-        }
-        .sun { right: 16%; bottom: 38%; width: clamp(150px, 24vw, 380px); height: auto; }
-        .r3 { bottom: -10vw; }
-        .r2 { bottom: -16vw; }
-        .r1 {
-            bottom: -17vw;
-            -webkit-mask-image: none;
-            mask-image: none;
-        }
-        .c1 { right: 30%; bottom: 44%; width: clamp(130px, 22vw, 340px); }
-        .c2 { left: 6%; bottom: 60%; width: clamp(100px, 14vw, 220px); opacity: .85; }
-        .b1 { left: 40%; top: 20%; width: 34px; }
-        .b2 { left: 44%; top: 30%; width: 20px; }
-        .b3 { left: 37%; top: 33%; width: 14px; }
-
-        .contact {
-            position: absolute;
-            left: 5vw;
-            top: 6%;
-
-            h2 {
-                font-family: 'Supermercado One', cursive;
-                font-size: clamp(44px, 7vw, 96px);
-                line-height: 1;
-                color: var(--ink);
-                text-shadow: -4px 4px 6px rgba(0, 0, 0, .25);
-            }
-
-            .icon {
-                margin-top: 24px;
-                display: flex;
-                gap: 28px;
-                font-size: clamp(26px, 3vw, 36px);
-                a { color: var(--red); }
-            }
-        }
-
-        .credit {
-            position: relative;
-            padding: 18px 5vw;
-            text-align: center;
-            font-size: 14px;
-            background-color: rgb(24 24 27);
-            color: rgb(161 161 170);
-
-            a { color: white; text-decoration: underline; }
+            &:hover { transform: translateY(-3px); }
         }
     }
 
     @media (max-width: 767px) {
-        .statement {
-            align-items: flex-end;
-            padding-bottom: 48px;
-            .sun { right: -8%; top: 4%; width: 58vw; }
-            .c1 { right: 8%; top: 30%; width: 52vw; }
-            .c2 { display: none; }
-            .b1 { right: 62%; top: 12%; }
-            .b2 { right: 56%; top: 17%; }
-            .b3 { right: 68%; top: 19%; }
+        .show, .show.flip {
+            grid-template-columns: minmax(0, 1fr);
+            align-content: start;
+            gap: 4vh;
+            padding: 13vh 8vw 0;
+            .art { order: 0; }
         }
-
-        .selected {
-            .piece, .piece:nth-of-type(even) {
-                grid-template-columns: minmax(0, 1fr);
-                margin-top: 72px;
-                .frame { order: 0; }
-            }
-            .frame { outline-width: 6px; box-shadow: 0 0 0 7px rgba(0, 0, 0, .12), 0 30px 40px -24px rgba(0, 0, 0, .55); }
+        .frame { width: 100%; outline-width: 6px; }
+        .fan .frame { width: 34%; }
+        .viking {
+            width: 96px;
+            height: 102px;
+            background-size: 576px 102px;
+            animation-name: viking-fly-small, viking-bob;
         }
-
-        .background { grid-template-columns: minmax(0, 1fr); padding-top: 88px; }
-
-        .prints .wall {
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 26px 22px;
-            a { flex: 0 0 calc(50% - 20px); outline-width: 5px; }
-            a:last-child { display: none; }
-        }
-
-        .closing {
-            .scene { height: 110vw; }
-            .sun { right: 8%; bottom: 44%; width: 44vw; }
-            .b1 { left: 62%; top: 12%; }
-            .b2 { left: 70%; top: 17%; }
-            .b3 { left: 58%; top: 19%; }
-        }
+        .words h2 { font-size: clamp(34px, 10vw, 56px); }
     }
 }
 
-@keyframes drift {
-    from { transform: translateX(-18px); }
-    to { transform: translateX(18px); }
-}
-
-@keyframes glide {
-    from { transform: translate(-10px, 4px); }
-    to { transform: translate(12px, -6px); }
+@keyframes viking-fly { to { background-position-x: -864px; } }
+@keyframes viking-fly-small { to { background-position-x: -576px; } }
+@keyframes viking-bob {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-10px, -16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .home-scroll .cloud, .home-scroll .bird { animation: none; }
+    #home-page .animation .viking { animation: none; }
+}
+
+/* What follows the animation: a strip that covers the last frame. */
+.home-foot {
+    position: relative;
+    padding: 22px 5vw;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background-color: rgb(24 24 27);
+    color: rgb(161 161 170);
+    font-size: 14px;
+
+    a { color: white; }
+    p a { text-decoration: underline; }
+
+    .icon {
+        display: flex;
+        gap: 24px;
+        font-size: 22px;
+    }
 }
 
 @keyframes jump {

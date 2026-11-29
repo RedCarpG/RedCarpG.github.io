@@ -15,6 +15,10 @@ import banner2 from "../assets/img/projects/banner2.webp";
 import banner3 from "../assets/img/projects/banner3.webp";
 import banner4 from "../assets/img/projects/banner4.webp";
 
+/** ChroniQ starts in Chinese; lang=en asks it for English. */
+export const CHRONIQ_URL = "https://redcarpg.github.io/ChroniQ/?lang=en";
+export const LOST_VIKING_URL = "https://redcarpg.github.io/LostViking-pygame/";
+
 export type Work = {
   id: string;
   title: string;
@@ -42,7 +46,7 @@ const chroniqWork: Work = {
   accent: "#d8bf8c",
   image: chroniq,
   repo: "https://github.com/RedCarpG/ChroniQ",
-  link: { href: "https://redcarpg.github.io/ChroniQ/", label: "Open" },
+  link: { href: CHRONIQ_URL, label: "Open" },
 };
 
 const lostVikingWork: Work = {
@@ -54,7 +58,7 @@ const lostVikingWork: Work = {
   accent: "#9b7fe6",
   image: lostviking,
   repo: "https://github.com/RedCarpG/LostViking-pygame",
-  link: { href: "https://redcarpg.github.io/LostViking-pygame/", label: "Play" },
+  link: { href: LOST_VIKING_URL, label: "Play" },
 };
 
 const skillsWork: Work = {

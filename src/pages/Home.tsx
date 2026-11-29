@@ -1,5 +1,5 @@
 import './Home.scss'
-import React, { useRef, useEffect, forwardRef, useImperativeHandle } from 'react'
+import React, { useRef, forwardRef, useImperativeHandle } from 'react'
 import { Controller, Scene } from 'react-scrollmagic'
 import { Tween, Timeline } from 'react-gsap'
 import Sun from "../assets/svg/Sun.svg?react"
@@ -10,7 +10,12 @@ import Mountain1 from "../assets/svg/Mountain1.svg?react"
 import Bird from "../assets/svg/Bird.svg?react"
 import Cloud from "../assets/svg/Cloud.svg?react"
 import { FaGithub, FaLinkedin, FaRegEnvelope, FaAngleDown, FaArrowRight } from "react-icons/fa"
-import { featuredWorks, posters } from "../data/works"
+import { featuredWorks, posters, CHRONIQ_URL, LOST_VIKING_URL } from "../data/works"
+
+const [chroniqWork, lostVikingWork, skillsWork] = featuredWorks
+const chroniqImage = chroniqWork.image
+const lostVikingImage = lostVikingWork.image
+const skillNames = skillsWork.coverLines ?? []
 import { NavLink } from "react-router-dom"
 
 const Home: React.FC = () => {
@@ -33,6 +38,11 @@ const Home: React.FC = () => {
         const mount4 = useRef(null);
         const peng = useRef(null);
         const gao = useRef(null);
+        const s1 = useRef(null);
+        const s2 = useRef(null);
+        const s3 = useRef(null);
+        const s4 = useRef(null);
+        const cta = useRef(null);
         useImperativeHandle(ref, () => ({
             bg,
             sun,
@@ -51,7 +61,12 @@ const Home: React.FC = () => {
             mount3,
             mount4,
             peng,
-            gao
+            gao,
+            s1,
+            s2,
+            s3,
+            s4,
+            cta
         }));
         return (
             <>
@@ -73,6 +88,69 @@ const Home: React.FC = () => {
                 <Bird ref={bird3} className={"svg-bird"}/>
                 <Bird ref={bird4} className={"svg-bird"}/>
                 <Mountain1 ref={mount1} className={"svg-mount1"}/>
+
+                {/* The works, shown one at a time in the sky while the scene holds still. */}
+                <div ref={s1} className='show'>
+                    <div className='art'>
+                        <NavLink className='frame' to="/works" tabIndex={-1} aria-hidden="true">
+                            <ul className='lines'>
+                                {skillNames.map((name) => <li key={name}>{name}</li>)}
+                            </ul>
+                        </NavLink>
+                    </div>
+                    <div className='words'>
+                        <p className='kind'> <span className='seal'>1</span> AI tools </p>
+                        <h2> Agent Skills </h2>
+                        <p> Ten skills that teach coding agents how to do a job properly. </p>
+                        <NavLink className='more' to="/works"> See it in Works <FaArrowRight /> </NavLink>
+                    </div>
+                </div>
+                <div ref={s2} className='show flip'>
+                    <div className='art'>
+                        <a className='frame' href={CHRONIQ_URL} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+                            <img src={chroniqImage} alt="" />
+                        </a>
+                    </div>
+                    <div className='words'>
+                        <p className='kind'> <span className='seal'>2</span> Web apps </p>
+                        <h2> ChroniQ </h2>
+                        <p> A calendar, the real night sky and three chart traditions in one app. </p>
+                        <a className='more' href={CHRONIQ_URL} target="_blank" rel="noreferrer"> Open the app <FaArrowRight /> </a>
+                    </div>
+                </div>
+                <div ref={s3} className='show'>
+                    <div className='art'>
+                        <a className='frame' href={LOST_VIKING_URL} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+                            <img src={lostVikingImage} alt="" />
+                        </a>
+                        <span className='viking' aria-hidden="true" />
+                    </div>
+                    <div className='words'>
+                        <p className='kind'> <span className='seal'>3</span> Games </p>
+                        <h2> Lost Viking </h2>
+                        <p> A shooter I draw, program and tune myself. It runs in the browser. </p>
+                        <a className='more' href={LOST_VIKING_URL} target="_blank" rel="noreferrer"> Play it <FaArrowRight /> </a>
+                    </div>
+                </div>
+                <div ref={s4} className='show flip'>
+                    <div className='art fan'>
+                        {posters.slice(0, 3).map((image) => (
+                            <NavLink className='frame' key={image.src} to="/works?section=design" tabIndex={-1} aria-hidden="true">
+                                <img src={image.src} alt="" />
+                            </NavLink>
+                        ))}
+                    </div>
+                    <div className='words'>
+                        <p className='kind'> <span className='seal'>4</span> Graphic design </p>
+                        <h2> Posters and banners </h2>
+                        <p> Print, illustration and e-commerce work, and the mountains on this page. </p>
+                        <NavLink className='more' to="/works?section=design"> See the design work <FaArrowRight /> </NavLink>
+                    </div>
+                </div>
+
+                <div ref={cta} className='cta'>
+                    <NavLink className='primary' to="/works"> See all works <FaArrowRight /> </NavLink>
+                </div>
             </>
         );
     });
@@ -84,7 +162,7 @@ const Home: React.FC = () => {
             <Scene
                 triggerElement={"#trigger"}
                 triggerHook={"onLeave"}
-                duration={"400%"}
+                duration={"650%"}
             >
                 <Timeline >
                     <Timeline
@@ -102,22 +180,120 @@ const Home: React.FC = () => {
                             { label: "stage2", position: 40},
                             { label: "stage3", position: 60},
                             { label: "stage4", position: 80},
-                            { label: "stage5", position: 100},
+                            { label: "show1", position: 100},
+                            { label: "show2", position: 120},
+                            { label: "show3", position: 140},
+                            { label: "show4", position: 160},
+                            { label: "name", position: 180},
                         ]}
                     >
-                        {/* Stage 5 */}
+                        {/* Tweens are listed last to first: each one sets its starting values when it is
+                            made, so the earliest stage has to be made last to give the opening frame. */}
+
+                        {/* Name */}
+                        <Tween target="cta" ease="power2.out"
+                            from={{ autoAlpha: 0, y: "6vh" }}
+                            to={{ autoAlpha: 1, y: "0vh" }}
+                            duration={8}
+                            position={"name+=12"}
+                        />
                         <Tween target="peng" ease="power3.inOut" 
                             from={{ x: "25vw", y: "100vh", opacity: 0}}
                             to={{ y: "20vh", opacity: 1}} 
                             duration={20}
-                            position={"stage5"}
+                            position={"name"}
                         />
                         <Tween target="gao" ease="power3.inOut" 
                             from={{ x: "-25vw", y: "100vh", opacity: 0}}
                             to={{ y: "0vh", opacity: 1}} 
                             duration={20}
-                            position={"stage5"}
+                            position={"name"}
                         />
+                        <Tween target="sun" ease="power2.inOut"
+                            from={{ y: "-37vh", x: "0vw", scale: .4}}
+                            to={{ y: "-30vh", x: "30vw", scale: .7}}
+                            duration={16}
+                            position={"name"}
+                        />
+                        {/* The mountains rise back to where stage 4 left them. */}
+                        <Tween target="mount4" ease="power2.inOut"
+                            from={{ y: "22vh" }}
+                            to={{ y: "-20vh" }}
+                            duration={16}
+                            position={"name"}
+                        />
+                        <Tween target="mount3" ease="power2.inOut"
+                            from={{ y: "22vh" }}
+                            to={{ y: "-10vh" }}
+                            duration={16}
+                            position={"name"}
+                        />
+                        <Tween target="mount2" ease="power2.inOut"
+                            from={{ y: "26vh" }}
+                            to={{ y: "5vh" }}
+                            duration={16}
+                            position={"name"}
+                        />
+                        <Tween target="mount1" ease="power2.inOut"
+                            from={{ y: "38vh" }}
+                            to={{ y: "30vh" }}
+                            duration={16}
+                            position={"name"}
+                        />
+
+                        {/* The works: each rises into the sky, holds, and leaves as the next arrives */}
+                        {(["s4", "s3", "s2", "s1"] as const).map((target, index) => {
+                            const label = `show${4 - index}`
+                            return (
+                                <React.Fragment key={target}>
+                                    <Tween target={target} ease="power2.in"
+                                        from={{ autoAlpha: 1, y: "0vh" }}
+                                        to={{ autoAlpha: 0, y: "-14vh" }}
+                                        duration={5}
+                                        position={`${label}+=16`}
+                                    />
+                                    <Tween target={target} ease="power3.out"
+                                        from={{ autoAlpha: 0, y: "34vh" }}
+                                        to={{ autoAlpha: 1, y: "0vh" }}
+                                        duration={8}
+                                        position={`${label}+=1`}
+                                    />
+                                </React.Fragment>
+                            )
+                        })}
+                        <Tween target="sun" ease="power2.inOut"
+                            from={{ y: "-30vh", x: "30vw", scale: .7}}
+                            to={{ y: "-37vh", x: "0vw", scale: .4}}
+                            duration={10}
+                            position={"show1-=4"}
+                        />
+                        {/* The mountains sink a little to open the sky for the works. */}
+                        <Tween target="mount4" ease="power2.inOut"
+                            from={{ y: "-20vh" }}
+                            to={{ y: "22vh" }}
+                            duration={10}
+                            position={"show1-=4"}
+                        />
+                        <Tween target="mount3" ease="power2.inOut"
+                            from={{ y: "-10vh" }}
+                            to={{ y: "22vh" }}
+                            duration={10}
+                            position={"show1-=4"}
+                        />
+                        <Tween target="mount2" ease="power2.inOut"
+                            from={{ y: "5vh" }}
+                            to={{ y: "26vh" }}
+                            duration={10}
+                            position={"show1-=4"}
+                        />
+                        <Tween target="mount1" ease="power2.inOut"
+                            from={{ y: "30vh" }}
+                            to={{ y: "38vh" }}
+                            duration={10}
+                            position={"show1-=4"}
+                        />
+
+                        {/* Stage 4 */}
                         {/* Stage 4 */}
                         <Tween target="bg" ease="power2.inOut"
                             from={{ "background-color": "rgb(225 225 225)" }}
@@ -373,215 +549,17 @@ const Home: React.FC = () => {
                 </Timeline>
             </Scene>
         </Controller>
-        <div className='mist' aria-hidden="true" />
-        <HomeIntro />
-        </div>
-    )
-}
-
-const practice = [
-    {
-        title: "AI tools",
-        lead: "Skills that teach coding agents how to do a job properly, published for Claude Code, Cursor and Codex.",
-        points: [
-            "Checking interface changes with screenshots across screen sizes and themes",
-            "Recording animations frame by frame, identical from one run to the next",
-            "Giving an assistant tools safely: permissions, prompt injection, plugin isolation",
-        ],
-    },
-    {
-        title: "Web apps",
-        lead: "ChroniQ puts a calendar, the real night sky and three chart traditions in one app.",
-        points: [
-            "Nine pages, in Chinese and English, with light and dark themes",
-            "No server: every calculation runs in the browser, and it works offline",
-            "React and TypeScript, tested and deployed on every push",
-        ],
-    },
-    {
-        title: "Games",
-        lead: "Lost Viking is a shooter I draw, program and tune myself.",
-        points: [
-            "One Python codebase for the desktop and, through WebAssembly, the browser",
-            "Explosions, beams and planets drawn in code on the same pixel grid as the sprites",
-            "Tests that play the real game: the menus, every stage, both bosses",
-        ],
-    },
-    {
-        title: "Graphic design",
-        lead: "Posters, banners and illustration, and the look of everything else on this page.",
-        points: [
-            "Print and campaign work in Photoshop and Illustrator",
-            "Vector scenes and interfaces in Figma, like the mountains here",
-            "Pixel art and sprite animation in Aseprite",
-        ],
-    },
-]
-
-/** The rest of the page: the ink-wash scene carried on down a long paper scroll. */
-const HomeIntro: React.FC = () => {
-    const root = useRef<HTMLDivElement>(null)
-
-    // Layers marked with data-depth drift against the scroll, far ones less than near ones.
-    useEffect(() => {
-        const el = root.current
-        if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-        const layers = Array.from(el.querySelectorAll<HTMLElement>('[data-depth]'))
-        let frame = 0
-        const update = () => {
-            frame = 0
-            const middle = window.innerHeight / 2
-            layers.forEach((layer) => {
-                const parent = layer.parentElement!.getBoundingClientRect()
-                if (parent.bottom < -200 || parent.top > window.innerHeight + 200) return
-                const offset = (parent.top + parent.height / 2 - middle) * Number(layer.dataset.depth)
-                layer.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`
-            })
-        }
-        const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
-        update()
-        window.addEventListener('scroll', onScroll, { passive: true })
-        window.addEventListener('resize', onScroll)
-        return () => {
-            window.removeEventListener('scroll', onScroll)
-            window.removeEventListener('resize', onScroll)
-            cancelAnimationFrame(frame)
-        }
-    }, [])
-
-    return (
-        <div className='home-scroll' ref={root}>
-            <section className='statement'>
-                <div className='sky' aria-hidden="true">
-                    <Sun className='sun' data-depth="-0.12" />
-                    <Cloud className='cloud c1' />
-                    <Cloud className='cloud c2' />
-                    <Bird className='bird b1' />
-                    <Bird className='bird b2' />
-                    <Bird className='bird b3' />
-                </div>
-                <div className='words'>
-                    <p className='eyebrow'> Peng Gao </p>
-                    <h2> I make AI tools, games and graphic art. </h2>
-                    <p>
-                        Developer and graphic designer. I take things from end to end: the idea, the
-                        interface, the code and the art.
-                    </p>
-                </div>
-            </section>
-
-            <section className='selected'>
-                <Mountain4 className='ridge far' data-depth="0.06" aria-hidden="true" />
-                <h2 className='label'> Selected works </h2>
-                {featuredWorks.map((work, index) => (
-                    <article className='piece' key={work.id}>
-                        <a className='frame' href={work.link?.href ?? work.repo} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-                            {work.image
-                                ? <img src={work.image} alt="" loading="lazy" decoding="async" />
-                                : <ul className='lines'>{work.coverLines?.map((line) => <li key={line}>{line}</li>)}</ul>}
-                        </a>
-                        <div className='text'>
-                            <span className='seal'> {index + 1} </span>
-                            <h3> {work.title} </h3>
-                            <p> {work.description} </p>
-                            <ul className='tools'>
-                                {work.tools.map((tool) => <li key={tool}>{tool}</li>)}
-                            </ul>
-                            <div className='links'>
-                                {work.link &&
-                                    <a className='primary' href={work.link.href} target="_blank" rel="noreferrer"> {work.link.label} <FaArrowRight /> </a>}
-                                {work.repo &&
-                                    <a href={work.repo} target="_blank" rel="noreferrer"> <FaGithub /> Code </a>}
-                            </div>
-                        </div>
-                    </article>
-                ))}
-                <NavLink className='more' to="/works"> See all works <FaArrowRight /> </NavLink>
-            </section>
-
-            <section className='prints'>
-                <h2 className='label'> Graphic design </h2>
-                <p className='lead'> Posters, illustration and e-commerce banners. </p>
-                <div className='wall'>
-                    {posters.map((image) => (
-                        <NavLink key={image.src} to="/works?section=design" aria-label={`${image.alt}, see the design work`}>
-                            <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" />
-                        </NavLink>
-                    ))}
-                </div>
-                <NavLink className='more' to="/works?section=design"> See the design work <FaArrowRight /> </NavLink>
-            </section>
-
-            <div className='range' aria-hidden="true">
-                <Sun className='sun' data-depth="-0.2" />
-                <Mountain4 className='ridge r4' data-depth="-0.1" />
-                <Cloud className='cloud c1' />
-                <Mountain3 className='ridge r3' data-depth="-0.05" />
-                <Cloud className='cloud c2' />
-                <Mountain2 className='ridge r2' />
-                <Bird className='bird b1' />
-                <Bird className='bird b2' />
+        <footer className='home-foot'>
+            <div className="icon">
+                <a href="https://github.com/RedCarpG" target="_blank" rel="noreferrer" aria-label="GitHub"> <FaGithub /> </a>
+                <a href="https://www.linkedin.com/in/peng-gao-fr/" target="_blank" rel="noreferrer" aria-label="LinkedIn"> <FaLinkedin /> </a>
+                <a href="mailto:peng.gao1102@gmail.com" aria-label="Email"> <FaRegEnvelope /> </a>
             </div>
-
-            <section className='practice'>
-                <h2 className='label'> What I do </h2>
-                <div className='columns'>
-                    {practice.map((item, index) => (
-                        <div key={item.title}>
-                            <span className='seal'> {index + 1} </span>
-                            <h3> {item.title} </h3>
-                            <p> {item.lead} </p>
-                            <ul>
-                                {item.points.map((point) => <li key={point}> {point} </li>)}
-                            </ul>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            <section className='background'>
-                <h2 className='label'> Background </h2>
-                <div>
-                    <p>
-                        I trained as an engineer at Ocean University of China and at Polytech Nantes in
-                        France, where my work turned to machine learning: scoring the visual quality of
-                        mobile game images, then detecting human movement on small embedded sensors
-                        during my internship at Intellinium.
-                    </p>
-                    <p>
-                        Alongside the code I do graphic design, from posters to
-                        e-commerce banners, and I draw pixel art in Aseprite. The games and apps here
-                        are where the two meet.
-                    </p>
-                    <NavLink className='more' to="/experience"> Studies and experience <FaArrowRight /> </NavLink>
-                </div>
-            </section>
-
-            <footer className='closing'>
-                <div className='scene' aria-hidden="true">
-                    <Sun className='sun' data-depth="-0.15" />
-                    <Cloud className='cloud c1' />
-                    <Mountain3 className='ridge r3' data-depth="-0.06" />
-                    <Cloud className='cloud c2' />
-                    <Mountain2 className='ridge r2' data-depth="-0.03" />
-                    <Bird className='bird b1' />
-                    <Bird className='bird b2' />
-                    <Bird className='bird b3' />
-                    <Mountain1 className='ridge r1' />
-                </div>
-                <div className='contact'>
-                    <h2> Say hello </h2>
-                    <div className="icon">
-                        <a href="https://github.com/RedCarpG" target="_blank" rel="noreferrer" aria-label="GitHub"> <FaGithub /> </a>
-                        <a href="https://www.linkedin.com/in/peng-gao-fr/" target="_blank" rel="noreferrer" aria-label="LinkedIn"> <FaLinkedin /> </a>
-                        <a href="mailto:peng.gao1102@gmail.com" aria-label="Email"> <FaRegEnvelope /> </a>
-                    </div>
-                </div>
-                <p className='credit'>
-                    Drawn in Figma, built with React and GSAP.
-                    {' '}<a href="https://github.com/RedCarpG/Website-Portfolio" target="_blank" rel="noreferrer">Source on GitHub</a>
-                </p>
-            </footer>
+            <p>
+                Drawn in Figma, built with React and GSAP.
+                {' '}<a href="https://github.com/RedCarpG/Website-Portfolio" target="_blank" rel="noreferrer">Source on GitHub</a>
+            </p>
+        </footer>
         </div>
     )
 }
