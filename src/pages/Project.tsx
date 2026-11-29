@@ -7,7 +7,7 @@ import imgChatroom from "../assets/img/projects/chatroom.png";
 import imgTictactoe from "../assets/img/projects/tictactoe.png";
 import imgLostviking from "../assets/img/projects/lostviking.webp";
 import imgChroniq from "../assets/img/projects/chroniq.webp";
-import imgCirraDiscord from "../assets/img/projects/cirra-discord.webp";
+import imgDiscordBot from "../assets/img/projects/discord-bot.webp";
 import imgBebarball from "../assets/img/projects/BeBarBall.png";
 import imgPost0 from "../assets/img/projects/post0.jpg";
 import imgPost1 from "../assets/img/projects/post1.jpg";
@@ -292,10 +292,10 @@ const Project: React.FC = () => {
               </SlideItem>
               <SlideItem className="">
                 <section className="">
-                  <h2> Cirra Discord Bot </h2>
+                  <h2> Discord AI Bot </h2>
                   <ClickImage
-                    src={imgCirraDiscord}
-                    alt="Cirra Discord bot avatar"
+                    src={imgDiscordBot}
+                    alt="Discord AI bot avatar"
                   />
                   <div>
                     <p className="">Tools used: </p>
