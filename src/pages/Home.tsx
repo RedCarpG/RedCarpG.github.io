@@ -211,14 +211,14 @@ const Home: React.FC = () => {
                         />
                         {/* The foreground comes home: the journey leaves to the left as Mountain1 returns from the right. */}
                         <Tween target="mount1" ease="power1.inOut"
-                            from={{ xPercent: 100 }}
-                            to={{ xPercent: 0 }}
+                            from={{ xPercent: 100, y: "16vh" }}
+                            to={{ xPercent: 0, y: "30vh" }}
                             duration={14}
                             position={"name"}
                         />
                         <Tween target="journey" ease="power1.inOut"
-                            from={{ xPercent: -75 }}
-                            to={{ xPercent: -100 }}
+                            from={{ xPercent: -75, y: "16vh" }}
+                            to={{ xPercent: -100, y: "30vh" }}
                             duration={14}
                             position={"name"}
                         />
@@ -248,7 +248,9 @@ const Home: React.FC = () => {
                             one screen per work: a pavilion, a river, a moon bridge, a boat.
                             The two slide by percentages of their own widths, not by vw: vw includes the
                             scrollbar and their widths do not, so steps in vw left a gap of one scrollbar
-                            per screen between them. The journey is four screens wide, so 25% is one. */}
+                            per screen between them. The journey is four screens wide, so 25% is one.
+                            Both also rise from 30vh to 16vh while the works are on show, so the lake
+                            along their bottom edge, at Mountain1's height, comes into view. */}
                         {[4, 3, 2].map((k) => (
                             <Tween key={k} target="journey" ease="power1.inOut"
                                 from={{ xPercent: -(k - 2) * 25 }}
@@ -259,13 +261,13 @@ const Home: React.FC = () => {
                         ))}
                         <Tween target="journey" ease="power1.inOut"
                             from={{ xPercent: 25, y: "30vh" }}
-                            to={{ xPercent: 0, y: "30vh" }}
+                            to={{ xPercent: 0, y: "16vh" }}
                             duration={10}
                             position={"show1-=6"}
                         />
                         <Tween target="mount1" ease="power1.inOut"
-                            from={{ xPercent: 0 }}
-                            to={{ xPercent: -100 }}
+                            from={{ xPercent: 0, y: "30vh" }}
+                            to={{ xPercent: -100, y: "16vh" }}
                             duration={10}
                             position={"show1-=6"}
                         />

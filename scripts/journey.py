@@ -5,30 +5,37 @@ Run: python3 scripts/journey.py src/assets/svg/Journey.svg
 It is one continuous landscape four screens wide (4 x 1920 units, 808 high), in the
 coordinates of Mountain1.svg, so it can slide in right after Mountain1 and out again
 before it: it starts at y = 236, where Mountain1 ends on the right, and ends at y = 93
-going down, where Mountain1 begins on the left. Only about y < 440 is on screen when
-the layer rests where the home page puts it.
+going down, where Mountain1 begins on the left. Both ends run 16 units further along
+Mountain1's edge so the two layers overlap: edge to edge, anti-aliasing left a hairline.
 
-It follows how Mountain1.svg is drawn: filled shapes only, the same ground gradient,
-and water as white with a blurred grey reflection. The pines are Mountain1's own pines,
-cut out of its path with a clip, not redrawn. Reeds and willow strands are filled,
-tapering blades, not strokes.
+It is drawn the way Mountain1.svg is drawn:
+- filled shapes only, in the same ground gradient; reeds and willow strands are filled,
+  tapering blades, not strokes;
+- the pines are Mountain1's own, cut out of its path with a clip;
+- the water is Mountain1's lake, at the same height: the ground is filled down to
+  y = 500, a white lake starts at y = 482, and the reflection is the land flipped and
+  squeezed (y' = 802 - 0.6273 y, closing at y = 481) under Mountain1's own filter.
 
-Layers, back to front: a far shore and the water run the whole length, behind the near
-ground, and show only where the near ground dips out of the frame. So nothing starts or
-stops with a straight edge.
+Where the near ground comes down to the lake, a far shore shows behind it.
 
-  screen 1  a pavilion on a crag       (the agent skills)
-  screen 2  open water, the sun in it  (ChroniQ)
-  screen 3  a moon bridge              (Lost Viking)
-  screen 4  a boatman, then the rise   (the design work)
+While the works are on show, the home page raises this layer and Mountain1 together
+so that the lake comes into view.
+
+  screen 1  a pavilion on a crag              (the agent skills)
+  screen 2  open water with the sun in it      (ChroniQ)
+  screen 3  a willow, then a moon bridge       (Lost Viking)
+  screen 4  a boatman, then the rise           (the design work)
 """
 import math, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 W, H = 1920, 808
 TOTAL = 4 * W
-WATER = 296        # the water line
-BOTTOM = 1000      # shapes close below the frame; the layer is never seen this low
+LAKE_TOP = 482     # Mountain1's lake starts here
+GROUND_FOOT = 500  # and its ground is filled down to here, under the lake's edge
+UNDER = 492        # the near ground's height where open water lies in front of it
+EXTRA = 16         # how far each end runs on along Mountain1's edge
+SPILL = 200        # how far the lake runs on before it is cut back to EXTRA / 2
 
 def f(v): return f"{v:.1f}".rstrip('0').rstrip('.')
 
@@ -44,9 +51,9 @@ def smooth(points, tension=0.5):
         d.append(f"C{f(c1[0])} {f(c1[1])} {f(c2[0])} {f(c2[1])} {f(p2[0])} {f(p2[1])}")
     return ' '.join(d)
 
-def silhouette(points):
+def silhouette(points, foot=GROUND_FOOT):
     (x0, y0), (xn, _) = points[0], points[-1]
-    return f"M{f(x0)} {BOTTOM} L{f(x0)} {f(y0)} {smooth(points)} L{f(xn)} {BOTTOM} Z"
+    return f"M{f(x0)} {foot} L{f(x0)} {f(y0)} {smooth(points)} L{f(xn)} {foot} Z"
 
 # --- Mountain1's pines -------------------------------------------------------------------
 m1 = (ROOT / 'src/assets/svg/Mountain1.svg').read_text()
@@ -58,7 +65,7 @@ PINES = {
     'b': {'clip': [(1695, 76), (1915, 76), (1915, 187), (1872, 187), (1872, 236), (1808, 236), (1808, 187), (1695, 187)], 'foot': (1845, 232)},
 }
 
-def pine(kind, x, y, s=1.0, fill='url(#jr-ink)', flip=False):
+def pine(kind, x, y, s=1.0, fill='INK', flip=False):
     """Mountain1's pine `kind`, its trunk's foot at (x, y), scaled by s. The foot sinks a few
     units into the ground so the bit of Mountain1's ground inside the cut-out is hidden."""
     fx, fy = PINES[kind]['foot']
@@ -66,23 +73,22 @@ def pine(kind, x, y, s=1.0, fill='url(#jr-ink)', flip=False):
     return f'<use href="#jr-pine-{kind}" fill="{fill}" transform="translate({f(x)} {f(y + 6 * s)}) scale({f(sx)} {f(s)}) translate({-fx} {-fy})"/>'
 
 # --- the near ground ---------------------------------------------------------------------
-DIP = 900  # below the frame: where the near ground dips, the water behind it shows
 near = [
-    # screen 1: from Mountain1's right edge, a low rise to a crag for the pavilion.
-    # Both ends run 16 units past the strip, along Mountain1's own edge, so the two layers
-    # overlap: edge to edge, their anti-aliasing left a hairline of light between them.
-    (-16, 237), (0, 236), (140, 243), (420, 252), (720, 258), (980, 255), (1160, 244), (1290, 228),
-    (1390, 214), (1480, 209), (1570, 210), (1650, 222), (1770, 246), (1920, 256),
-    # screen 2: the bank drops away; open water
-    (2060, 262), (2170, 284), (2250, 340), (2310, 520), (2370, DIP), (3650, DIP),
-    (3720, 520), (3790, 330), (3880, 270),
-    # screen 3: a bank, the gap the moon bridge spans, another bank
-    (4040, 256), (4380, 250), (4700, 254), (4900, 258), (4990, 286), (5050, 420),
-    (5100, DIP), (5430, DIP), (5480, 420), (5540, 286), (5620, 258), (5760, 262),
-    # screen 4: open water with the boat, then the ground climbs over a crest and comes
-    # down to y = 93, where Mountain1 picks it up
-    (5860, 290), (5930, 380), (5990, DIP), (6980, DIP), (7040, 420), (7100, 300),
-    (7200, 228), (7330, 160), (7450, 96), (7540, 54), (7600, 44), (7645, 58), (7680, 93), (7688, 100), (7696, 107),
+    # screen 1: from Mountain1's right edge, a low rise to a crag for the pavilion
+    (-EXTRA, 237), (0, 236), (140, 243), (420, 252), (720, 260), (980, 258), (1160, 248),
+    (1290, 232), (1390, 222), (1480, 218), (1570, 219), (1650, 230), (1770, 252), (1920, 262),
+    # screen 2: the land comes down to the lake; open water; it rises again
+    (2080, 282), (2240, 330), (2380, 410), (2480, 466), (2560, UNDER), (3480, UNDER),
+    (3580, 466), (3690, 400), (3820, 336),
+    # screen 3: a bank with a willow, the lake under the moon bridge, a wide knoll
+    (3980, 306), (4300, 296), (4620, 304), (4840, 340), (4960, 400), (5060, 462),
+    (5110, UNDER), (5420, UNDER), (5470, 462), (5570, 400), (5690, 350), (5840, 332),
+    (5980, 340), (6100, 384),
+    # screen 4: down to open water with the boat, then the ground climbs over a crest and
+    # comes down to y = 93, where Mountain1 picks it up
+    (6210, 446), (6300, UNDER), (6960, UNDER), (7060, 440), (7160, 340), (7260, 250),
+    (7360, 170), (7460, 100), (7540, 54), (7600, 44), (7645, 58), (7680, 93),
+    (7680 + EXTRA / 2, 100), (7680 + EXTRA, 107),
 ]
 
 def ground_at(x):
@@ -94,19 +100,20 @@ def ground_at(x):
 # --- the far shore -----------------------------------------------------------------------
 far = []
 for i in range(41):
-    x = TOTAL * i / 40
-    far.append((x, WATER - 20 - 9 * math.sin(i * 0.9) - 6 * math.sin(i * 2.3 + 1)))
-far_shore = f"M0 {WATER + 2} L0 {f(far[0][1])} {smooth(far)} L{TOTAL} {WATER + 2} Z"
-far_pines = [pine('a', x, ground_far, 0.2, fill='#9A9A9A') for x, ground_far in
-             [(2620, WATER - 26), (3080, WATER - 19), (6420, WATER - 27), (6760, WATER - 22)]]
+    x = -EXTRA + (TOTAL + 2 * EXTRA) * i / 40
+    far.append((x, LAKE_TOP - 26 - 10 * math.sin(i * 0.9) - 7 * math.sin(i * 2.3 + 1)))
+far_shore = f"M{-EXTRA} {LAKE_TOP + 2} L{-EXTRA} {f(far[0][1])} {smooth(far)} L{TOTAL + EXTRA} {LAKE_TOP + 2} Z"
+far_pines = ''.join(pine('a', x, LAKE_TOP - dy, 0.2, fill='#A3A3A3') for x, dy in
+                    [(2760, 34), (3120, 27), (5230, 30), (6560, 33), (6880, 26)])
 
 # --- reeds and a willow, as filled shapes ----------------------------------------------
 def blade(x, y, h, lean, w):
-    """A tapered blade or strand: a filled shape, wide at the foot, coming to a point."""
+    """A tapered blade or strand: a filled shape, wide at the foot, coming to a point.
+    A negative height turns it over, for strands that hang."""
     return (f"M{f(x - w/2)} {f(y)} C{f(x - w/2)} {f(y - h*0.45)} {f(x + lean*0.55 - w*0.25)} {f(y - h*0.8)} {f(x + lean)} {f(y - h)} "
             f"C{f(x + lean*0.55 + w*0.2)} {f(y - h*0.76)} {f(x + w/2)} {f(y - h*0.42)} {f(x + w/2)} {f(y)} Z")
 
-def reeds(x, y, s=1.0, seed=0):
+def reeds(x, y, s=1.0, seed=0, fill='INK'):
     """A tuft of reeds at the water's edge, with two bulrush heads."""
     parts = []
     for i in range(9):
@@ -118,9 +125,9 @@ def reeds(x, y, s=1.0, seed=0):
         parts.append(blade(sx, y, h * s, 3 * s, 3.4 * s))
         parts.append(f"M{f(sx - 4.5*s)} {f(top + 26*s)} C{f(sx - 4.5*s)} {f(top + 2*s)} {f(sx + 4.5*s)} {f(top + 2*s)} {f(sx + 4.5*s)} {f(top + 26*s)} "
                      f"C{f(sx + 4.5*s)} {f(top + 32*s)} {f(sx - 4.5*s)} {f(top + 32*s)} {f(sx - 4.5*s)} {f(top + 26*s)} Z")
-    return f'<path d="{" ".join(parts)}" fill="url(#jr-ink)"/>'
+    return f'<path d="{" ".join(parts)}" fill="{fill}"/>'
 
-def willow(x, y, s=1.0):
+def willow(x, y, s=1.0, fill='INK'):
     """A willow: a bent trunk like the pines', low domes, and a curtain of strands that
     grows longer toward the outside and swings a little outward."""
     trunk = (f"M{f(x - 13*s)} {f(y)} C{f(x - 9*s)} {f(y - 60*s)} {f(x - 22*s)} {f(y - 110*s)} {f(x - 4*s)} {f(y - 168*s)} "
@@ -134,19 +141,18 @@ def willow(x, y, s=1.0):
         n = int(w / 7)
         for k in range(n + 1):
             u = 2 * k / n - 1                           # -1 at the dome's left end, 1 at its right
-            side = 1 if cx > 20 else -1 if cx < -20 else 0
-            outer = abs(u) if side == 0 else max(0.0, u * side)
+            side = 1 if cx > 20 else -1
+            outer = max(0.0, u * side)
             length = reach * (0.55 + 0.45 * outer ** 0.8) * (0.9 + 0.12 * math.sin(k * 2.9 + cx)) * s
             length = min(length, (y - 14*s) - by)       # the strands stop short of the ground
             sway = (5 * u + 3 * math.sin(k * 1.3 + cx)) * s
             sx = bx + u * (w * s / 2 - 4 * s)
-            # a negative height turns the blade over: wide under the dome, pointed at the tip
             strands.append(blade(sx, by - 2*s, -length, sway, 3.4 * s))
-    # strands in a separate path: in one path with the domes their windings cancelled out
-    return f'<path d="{trunk} {" ".join(domes)}" fill="url(#jr-ink)"/><path d="{" ".join(strands)}" fill="url(#jr-ink)"/>'
+    # strands in their own path: in one path with the domes, their windings cancelled out
+    return f'<path d="{trunk} {" ".join(domes)}" fill="{fill}"/><path d="{" ".join(strands)}" fill="{fill}"/>'
 
 # --- the pavilion ------------------------------------------------------------------------
-def pavilion(x, y, s=1.0):
+def pavilion(x, y, s=1.0, fill='INK'):
     p = [f"M{f(x - 82*s)} {f(y + 4*s)} L{f(x + 82*s)} {f(y + 4*s)} L{f(x + 74*s)} {f(y - 12*s)} L{f(x - 74*s)} {f(y - 12*s)} Z"]
     for px in (-58, -20, 20, 58):
         p.append(f"M{f(x + (px - 4)*s)} {f(y - 12*s)} L{f(x + (px + 4)*s)} {f(y - 12*s)} L{f(x + (px + 3.5)*s)} {f(y - 76*s)} L{f(x + (px - 3.5)*s)} {f(y - 76*s)} Z")
@@ -161,11 +167,15 @@ def pavilion(x, y, s=1.0):
         f"C{f(x - 9*s)} {f(y - 184*s)} {f(x - 9*s)} {f(y - 174*s)} {f(x - 4*s)} {f(y - 170*s)} "
         f"C{f(x - 8*s)} {f(y - 158*s)} {f(x - 20*s)} {f(y - 142*s)} {f(x - 36*s)} {f(y - 128*s)} "
         f"C{f(x - 58*s)} {f(y - 108*s)} {f(x - 86*s)} {f(y - 96*s)} {f(x - 116*s)} {f(y - 96*s)} Z")
-    return f'<path d="{" ".join(p)}" fill="url(#jr-ink)"/>'
+    return f'<path d="{" ".join(p)}" fill="{fill}"/>'
 
 # --- the moon bridge ---------------------------------------------------------------------
 # Everything is derived from one deck curve, so the railing follows the bridge exactly.
-BX, BR, BASE, RISE, ARCH = 5265, 330, 258, 160, 166
+# Its ends rest on the banks where they come down toward the lake; the arch stands in it.
+BX, BR, ARCH = 5265, 350, 150
+BASE = 410                       # the deck's ends, on the sloping banks
+CROWN = LAKE_TOP - ARCH - 26     # the deck over the arch's crown
+RISE = BASE - CROWN
 
 def deck(x):
     u = (x - BX) / BR
@@ -174,19 +184,20 @@ def deck(x):
 def sample(x0, x1, n):
     return [x0 + (x1 - x0) * i / n for i in range(n + 1)]
 
-def bridge():
+def bridge(fill='INK'):
     xs = sample(BX - BR, BX + BR, 80)
     top = ' '.join(f"L{f(x)} {f(deck(x))}" for x in xs)
-    body = f"M{f(BX - BR)} {WATER} {top} L{f(BX + BR)} {WATER} Z M{f(BX - ARCH)} {WATER} A{ARCH} {ARCH} 0 0 1 {f(BX + ARCH)} {WATER} Z"
+    body = (f"M{f(BX - BR)} {GROUND_FOOT} {top} L{f(BX + BR)} {GROUND_FOOT} Z "
+            f"M{f(BX - ARCH)} {GROUND_FOOT} L{f(BX - ARCH)} {LAKE_TOP} A{ARCH} {ARCH} 0 0 1 {f(BX + ARCH)} {LAKE_TOP} L{f(BX + ARCH)} {GROUND_FOOT} Z")
     rail_xs = sample(BX - BR + 40, BX + BR - 40, 70)
     rail = (' '.join(('M' if i == 0 else 'L') + f"{f(x)} {f(deck(x) - 30)}" for i, x in enumerate(rail_xs)) + ' ' +
             ' '.join(f"L{f(x)} {f(deck(x) - 24)}" for x in reversed(rail_xs)) + ' Z')
     posts = ' '.join(
         f"M{f(x - 3)} {f(deck(x) + 2)} L{f(x + 3)} {f(deck(x) + 2)} L{f(x + 3)} {f(deck(x) - 34)} L{f(x - 3)} {f(deck(x) - 34)} Z"
         for x in sample(BX - BR + 40, BX + BR - 40, 12))
-    return f'<path d="{body}" fill="url(#jr-ink)" fill-rule="evenodd"/><path d="{rail} {posts}" fill="url(#jr-ink)"/>'
+    return f'<path d="{body}" fill="{fill}" fill-rule="evenodd"/><path d="{rail} {posts}" fill="{fill}"/>'
 
-# --- the boat ----------------------------------------------------------------------------
+# --- the boat, on the lake ----------------------------------------------------------------
 def boat(x, y, s=1.0):
     hull = (f"M{f(x - 150*s)} {f(y - 16*s)} C{f(x - 90*s)} {f(y - 6*s)} {f(x + 90*s)} {f(y - 6*s)} {f(x + 160*s)} {f(y - 22*s)} "
             f"C{f(x + 124*s)} {f(y + 18*s)} {f(x - 112*s)} {f(y + 20*s)} {f(x - 150*s)} {f(y - 16*s)} Z")
@@ -199,70 +210,105 @@ def boat(x, y, s=1.0):
     a, b = (fx - 36*s, y - 96*s), (fx + 70*s, y + 30*s)
     nx, ny = (b[1] - a[1]), -(b[0] - a[0]); n = math.hypot(nx, ny); nx, ny = nx / n * 2.2*s, ny / n * 2.2*s
     pole = f"M{f(a[0] + nx)} {f(a[1] + ny)} L{f(b[0] + nx)} {f(b[1] + ny)} L{f(b[0] - nx)} {f(b[1] - ny)} L{f(a[0] - nx)} {f(a[1] - ny)} Z"
-    return f'<path d="{hull} {canopy} {figure} {pole}" fill="url(#jr-ink)"/>', f'<path d="{hull} {canopy}"/>'
+    return f'<path d="{hull} {canopy} {figure} {pole}" fill="url(#jr-ink)"/>', f'<path d="{hull} {canopy}" fill="url(#jr-boat-reflection)"/>'
 
-BOAT_X, BOAT_Y, BOAT_S = 6320, WATER + 38, 1.3
+BOAT_X, BOAT_Y, BOAT_S = 6560, LAKE_TOP + 46, 1.2
 boat_shape, boat_reflected = boat(BOAT_X, BOAT_Y, BOAT_S)
 
-def mirrored(content, axis):
-    return f'<g transform="translate(0 {f(2 * axis)}) scale(1 -1)">{content}</g>'
+# --- the land and its reflection ---------------------------------------------------------
+def land(fill):
+    """Everything standing on the near ground, in one fill: drawn once in ink, and once
+    flipped into the lake as its reflection."""
+    return '\n'.join([
+        f'<path d="{silhouette(near)}" fill="{fill}"/>',
+        pine('a', 420, ground_at(420), 0.62, fill=fill),
+        pine('a', 1350, ground_at(1350), 0.82, fill=fill, flip=True),
+        pavilion(1488, ground_at(1488), 1.0, fill=fill),
+        reeds(2470, ground_at(2470) + 4, 1.0, seed=1, fill=fill),
+        reeds(3590, ground_at(3590) + 4, 0.9, seed=2, fill=fill),
+        willow(4260, ground_at(4260), 1.0, fill=fill),
+        pine('a', 4560, ground_at(4560), 0.55, fill=fill),
+        reeds(5040, ground_at(5040) + 4, 0.85, seed=3, fill=fill),
+        bridge(fill=fill),
+        pine('b', 5860, ground_at(5860), 0.8, fill=fill),
+        reeds(6190, ground_at(6190) + 4, 1.0, seed=4, fill=fill),
+        reeds(7070, ground_at(7070) + 4, 0.95, seed=5, fill=fill),
+        pine('b', 7400, ground_at(7400), 0.95, fill=fill),
+    ])
 
 # The sun stands at 30vw right of centre; on screen 2 that is x = 1920 + 1536.
 SUN_X = 1920 + 1536
-# A column of soft red light under the sun, narrowing and fading with depth.
 sun_glint = '<g filter="url(#jr-glow)">' + ' '.join(
-    f'<ellipse cx="{SUN_X}" cy="{f(WATER + 8 + i * 11)}" rx="{f(118 - i * 7.5)}" ry="6" fill="#F87171" fill-opacity="{f(0.42 - i * 0.026)}"/>'
+    f'<ellipse cx="{SUN_X}" cy="{f(LAKE_TOP + 10 + i * 11)}" rx="{f(118 - i * 7.5)}" ry="6" fill="#F87171" fill-opacity="{f(0.42 - i * 0.026)}"/>'
     for i in range(15)) + '</g>'
 
+# Mountain1's reflection mapping: y' = 802 - 0.6273 y, in a group transform.
+REFLECT = "matrix(1 0 0 -0.6273 0 802)"
+
 svg = f'''<svg width="{TOTAL}" height="{H}" viewBox="0 0 {TOTAL} {H}" fill="none" xmlns="http://www.w3.org/2000/svg">
-<!-- Generated by scripts/journey.py. Foreground for the works on the home page, in the coordinates and style of Mountain1.svg; its pines are Mountain1's own. -->
+<!-- Generated by scripts/journey.py. Foreground for the works on the home page, in the coordinates and style of Mountain1.svg: the same ground gradient, Mountain1's own pines, and Mountain1's lake at the same height. -->
 <path d="{far_shore}" fill="url(#jr-far)"/>
-{''.join(far_pines)}
-<rect x="0" y="{WATER}" width="{TOTAL}" height="{BOTTOM - WATER}" fill="white"/>
-<g clip-path="url(#jr-below-water)" filter="url(#jr-soften)">
-<g opacity="0.45">{mirrored(f'<path d="{far_shore}" fill="url(#jr-far)"/>', WATER)}</g>
-{mirrored(f'<path d="{silhouette(near)}" fill="url(#jr-reflection)"/>' + bridge().replace('url(#jr-ink)', 'url(#jr-reflection)'), WATER)}
-<g opacity="0.5">{mirrored(boat_reflected.replace('<path ', '<path fill="url(#jr-reflection)" '), BOAT_Y + 4)}</g>
-{sun_glint}
+{far_pines}
+{land('url(#jr-ink)').replace('INK', 'url(#jr-ink)')}
+<g clip-path="url(#jr-lake-clip)">
+<rect x="{-SPILL}" y="{LAKE_TOP}" width="{TOTAL + 2 * SPILL}" height="{H - LAKE_TOP}" fill="white"/>
+<g filter="url(#jr-lake)">
+<g transform="{REFLECT}">
+<path d="M{-SPILL} {f((802 - 481) / 0.6273)} L{TOTAL + SPILL} {f((802 - 481) / 0.6273)} L{TOTAL + SPILL} {GROUND_FOOT} L{-SPILL} {GROUND_FOOT} Z" fill="url(#jr-reflection)"/>
+{land('url(#jr-reflection)')}
 </g>
-<path d="{silhouette(near)}" fill="url(#jr-ink)"/>
-{pine('a', 420, ground_at(420), 0.62)}
-{pine('a', 1350, ground_at(1350), 0.82, flip=True)}
-{pavilion(1488, ground_at(1488), 1.15)}
-{willow(4280, ground_at(4280), 1.0)}
-{pine('a', 4560, ground_at(4560), 0.55)}
-{bridge()}
+</g>
+</g>
+<g opacity="0.45" filter="url(#jr-soften)">
+<g transform="translate(0 {f(2 * (BOAT_Y + 6))}) scale(1 -1)">{boat_reflected}</g>
+</g>
+{sun_glint}
 {boat_shape}
-{reeds(2215, WATER + 6, 1.0, seed=1)}
-{reeds(3770, WATER + 6, 0.9, seed=2)}
-{reeds(4975, WATER + 6, 0.85, seed=3)}
-{reeds(5905, WATER + 6, 1.0, seed=4)}
-{reeds(7055, WATER + 6, 0.95, seed=5)}
-{pine('b', 7400, ground_at(7400), 0.95)}
 <defs>
 <path id="jr-m1" d="{m1_ground}" fill-rule="evenodd"/>
 <clipPath id="jr-pine-a-clip" clipPathUnits="userSpaceOnUse"><path d="M{' L'.join(f'{x} {y}' for x, y in PINES['a']['clip'])} Z"/></clipPath>
 <clipPath id="jr-pine-b-clip" clipPathUnits="userSpaceOnUse"><path d="M{' L'.join(f'{x} {y}' for x, y in PINES['b']['clip'])} Z"/></clipPath>
 <g id="jr-pine-a"><use href="#jr-m1" clip-path="url(#jr-pine-a-clip)"/></g>
 <g id="jr-pine-b"><use href="#jr-m1" clip-path="url(#jr-pine-b-clip)"/></g>
-<clipPath id="jr-below-water" clipPathUnits="userSpaceOnUse"><rect x="0" y="{WATER}" width="{TOTAL}" height="{BOTTOM - WATER}"/></clipPath>
-<filter id="jr-soften" x="0" y="{WATER - 10}" width="{TOTAL}" height="{BOTTOM - WATER + 20}" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<!-- Mountain1's lake filter: a soft white inner shadow, then a slight blur -->
+<!-- The lake and its reflection run SPILL units past each end, so the filter's inner shadow,
+     which lightens the shape's left and right edges, falls far outside; then they are cut
+     at EXTRA / 2, inside the overlap with Mountain1, where both reflect the same land. -->
+<clipPath id="jr-lake-clip" clipPathUnits="userSpaceOnUse"><rect x="{-EXTRA // 2}" y="{LAKE_TOP - 2}" width="{TOTAL + EXTRA}" height="{H}"/></clipPath>
+<filter id="jr-lake" x="{-SPILL - 6}" y="475" width="{TOTAL + 2 * SPILL + 12}" height="382" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="69"/>
+<feGaussianBlur stdDeviation="27.5"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow"/>
 <feGaussianBlur stdDeviation="3"/>
 </filter>
-<filter id="jr-glow" x="{SUN_X - 200}" y="{WATER - 10}" width="400" height="240" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<filter id="jr-soften" x="{BOAT_X - 260}" y="{LAKE_TOP}" width="520" height="160" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feGaussianBlur stdDeviation="3"/>
+</filter>
+<filter id="jr-glow" x="{SUN_X - 200}" y="{LAKE_TOP - 10}" width="400" height="240" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
 <feGaussianBlur stdDeviation="5"/>
 </filter>
 <linearGradient id="jr-ink" x1="0" y1="0" x2="0" y2="500" gradientUnits="userSpaceOnUse">
 <stop/>
 <stop offset="1" stop-color="#8A8A8A"/>
 </linearGradient>
-<linearGradient id="jr-reflection" x1="0" y1="{WATER}" x2="0" y2="{WATER - 320}" gradientUnits="userSpaceOnUse">
-<stop stop-color="#5F5F5F"/>
-<stop offset="1" stop-color="white" stop-opacity="0.34"/>
+<!-- Mountain1's reflection gradient (white 0.34 at y' = 802 to #5F5F5F at y' = 481), given
+     in the coordinates before the flip: y' = 802 is y = 0, y' = 481 is y = 511.7 -->
+<linearGradient id="jr-reflection" x1="0" y1="0" x2="0" y2="511.7" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.34"/>
+<stop offset="1" stop-color="#5F5F5F"/>
 </linearGradient>
-<linearGradient id="jr-far" x1="0" y1="{WATER - 40}" x2="0" y2="{WATER}" gradientUnits="userSpaceOnUse">
-<stop stop-color="#999999"/>
-<stop offset="1" stop-color="#D9D9D9"/>
+<linearGradient id="jr-boat-reflection" x1="0" y1="{BOAT_Y - 60}" x2="0" y2="{BOAT_Y + 20}" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.34"/>
+<stop offset="1" stop-color="#5F5F5F"/>
+</linearGradient>
+<linearGradient id="jr-far" x1="0" y1="{LAKE_TOP - 50}" x2="0" y2="{LAKE_TOP}" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A6A6A6"/>
+<stop offset="1" stop-color="#ECECEC"/>
 </linearGradient>
 </defs>
 </svg>

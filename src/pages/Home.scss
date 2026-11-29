@@ -125,7 +125,8 @@ body {
     .show {
         position: fixed;
         inset: 0;
-        padding: 12vh 8vw 26vh;
+        /* The lower 40% is left to the foreground, which rises while the works are on show. */
+        padding: 9vh 8vw 40vh;
         display: grid;
         grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
         align-items: center;
@@ -145,7 +146,7 @@ body {
 
     .frame {
         display: block;
-        width: min(100%, 86vh);
+        width: min(100%, 72vh);
         aspect-ratio: 16 / 10;
         overflow: hidden;
         border-radius: 4px;
@@ -184,7 +185,7 @@ body {
     }
 
     .frame.square {
-        width: min(74%, 62vh);
+        width: min(74%, 48vh);
         aspect-ratio: 1;
 
         video {
@@ -220,7 +221,7 @@ body {
     /* Posters: three on show, the others waiting behind. One is dealt off the left every few seconds. */
     .fan {
         position: relative;
-        width: min(100%, 78vh);
+        width: min(100%, 66vh);
         aspect-ratio: 16 / 10;
 
         img {
