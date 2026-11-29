@@ -3,6 +3,20 @@ import ScrollWindow, { ScrollItem } from "../components/ScrollWindow";
 import SlideWindow, { SlideItem } from "../components/SlideWindow";
 import ClickImage from "../components/ClickImage";
 import { FaGithub } from "react-icons/fa";
+import imgChatroom from "../assets/img/projects/chatroom.png";
+import imgTictactoe from "../assets/img/projects/tictactoe.png";
+import imgLostviking from "../assets/img/projects/LostViking.png";
+import imgBebarball from "../assets/img/projects/BeBarBall.png";
+import imgPost0 from "../assets/img/projects/post0.jpg";
+import imgPost1 from "../assets/img/projects/post1.jpg";
+import imgPost2 from "../assets/img/projects/post2.jpg";
+import imgPost3 from "../assets/img/projects/post3.jpg";
+import imgArt0 from "../assets/img/projects/art0.jpg";
+import imgBanner0 from "../assets/img/projects/banner0.jpg";
+import imgBanner1 from "../assets/img/projects/banner1.jpg";
+import imgBanner2 from "../assets/img/projects/banner2.jpg";
+import imgBanner3 from "../assets/img/projects/banner3.jpg";
+import imgBanner4 from "../assets/img/projects/banner4.jpg";
 import "./Project.scss";
 
 type PageContentProps = {
@@ -60,7 +74,7 @@ const Project: React.FC = () => {
                 <section className="">
                   <h2> Global Chat Room </h2>
                   <ClickImage
-                    src={require("../assets/img/projects/chatroom.png")}
+                    src={imgChatroom}
                     alt="Chat Room demo"
                   />
                   <div>
@@ -96,7 +110,7 @@ const Project: React.FC = () => {
                 <section className="">
                   <h2> Tic Tac Toe </h2>
                   <ClickImage
-                    src={require("../assets/img/projects/tictactoe.png")}
+                    src={imgTictactoe}
                     alt="Tic Tac Toe"
                   />
                   <div>
@@ -141,7 +155,7 @@ const Project: React.FC = () => {
                 <section className="">
                   <h2> Lost Viking </h2>
                   <ClickImage
-                    src={require("../assets/img/projects/LostViking.png")}
+                    src={imgLostviking}
                     alt="Lost Viking"
                   />
                   <div>
@@ -170,7 +184,7 @@ const Project: React.FC = () => {
                 <section className="">
                   <h2> BeBarBall </h2>
                   <ClickImage
-                    src={require("../assets/img/projects/BeBarBall.png")}
+                    src={imgBebarball}
                     alt="BeBarBall"
                   />
                   <div>
@@ -205,31 +219,31 @@ const Project: React.FC = () => {
             <SlideWindow slideInCb={slideInCb} slideOutCb={slideOutCb}>
               <SlideItem className="">
                 <ClickImage
-                  src={require("../assets/img/projects/post0.jpg")}
+                  src={imgPost0}
                   alt="post0"
                 />
               </SlideItem>
               <SlideItem className="">
                 <ClickImage
-                  src={require("../assets/img/projects/post1.jpg")}
+                  src={imgPost1}
                   alt="post1"
                 />
               </SlideItem>
               <SlideItem className="">
                 <ClickImage
-                  src={require("../assets/img/projects/post2.jpg")}
+                  src={imgPost2}
                   alt="post2"
                 />
               </SlideItem>
               <SlideItem className="">
                 <ClickImage
-                  src={require("../assets/img/projects/post3.jpg")}
+                  src={imgPost3}
                   alt="post3"
                 />
               </SlideItem>
               <SlideItem className="">
                 <ClickImage
-                  src={require("../assets/img/projects/art0.jpg")}
+                  src={imgArt0}
                   alt="art0"
                 />
               </SlideItem>
@@ -245,31 +259,31 @@ const Project: React.FC = () => {
             <SlideWindow slideInCb={slideInCb} slideOutCb={slideOutCb}>
               <SlideItem className="">
                 <ClickImage
-                  src={require("../assets/img/projects/banner0.jpg")}
+                  src={imgBanner0}
                   alt="banner0"
                 />
               </SlideItem>
               <SlideItem className="">
                 <ClickImage
-                  src={require("../assets/img/projects/banner1.jpg")}
+                  src={imgBanner1}
                   alt="banner1"
                 />
               </SlideItem>
               <SlideItem className="">
                 <ClickImage
-                  src={require("../assets/img/projects/banner2.jpg")}
+                  src={imgBanner2}
                   alt="banner2"
                 />
               </SlideItem>
               <SlideItem className="">
                 <ClickImage
-                  src={require("../assets/img/projects/banner3.jpg")}
+                  src={imgBanner3}
                   alt="banner3"
                 />
               </SlideItem>
               <SlideItem className="">
                 <ClickImage
-                  src={require("../assets/img/projects/banner4.jpg")}
+                  src={imgBanner4}
                   alt="banner4"
                 />
               </SlideItem>

@@ -2,13 +2,13 @@ import './Home.scss'
 import React, { useRef, forwardRef, useImperativeHandle } from 'react'
 import { Controller, Scene } from 'react-scrollmagic'
 import { Tween, Timeline } from 'react-gsap'
-import { ReactComponent as Sun } from "../assets/svg/Sun.svg"
-import { ReactComponent as Mountain4 } from "../assets/svg/Mountain4.svg"
-import { ReactComponent as Mountain3 } from "../assets/svg/Mountain3.svg"
-import { ReactComponent as Mountain2 } from "../assets/svg/Mountain2.svg"
-import { ReactComponent as Mountain1 } from "../assets/svg/Mountain1.svg"
-import { ReactComponent as Bird } from "../assets/svg/Bird.svg"
-import { ReactComponent as Cloud } from "../assets/svg/Cloud.svg"
+import Sun from "../assets/svg/Sun.svg?react"
+import Mountain4 from "../assets/svg/Mountain4.svg?react"
+import Mountain3 from "../assets/svg/Mountain3.svg?react"
+import Mountain2 from "../assets/svg/Mountain2.svg?react"
+import Mountain1 from "../assets/svg/Mountain1.svg?react"
+import Bird from "../assets/svg/Bird.svg?react"
+import Cloud from "../assets/svg/Cloud.svg?react"
 import { FaGithub, FaLinkedin, FaRegEnvelope, FaAngleDown } from "react-icons/fa"
 import { NavLink } from "react-router-dom"
 
