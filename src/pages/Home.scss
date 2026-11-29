@@ -89,194 +89,468 @@ body {
 
 }
 
-.home-intro {
+/* ---------------------------------------------------------------------------
+   The paper scroll below the animation. The animation ends in white mist, so
+   this part stays on paper: ink greys, one red, and the same mountains, sun,
+   clouds and birds as layers between the sections.
+--------------------------------------------------------------------------- */
+/* Mist rising over the last frame of the animation, so the paper has no hard top edge. */
+#home-page .mist {
     position: relative;
-    background-color: rgb(24 24 27);
-    color: rgb(228 228 231);
-    padding: 0 5vw;
-    box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.35);
+    height: 40vh;
+    margin-top: -40vh;
+    background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, .85) 70%, #fff);
+    pointer-events: none;
+}
 
-    > * {
+.home-scroll {
+    --ink: rgb(24 24 27);
+    --ink-soft: rgb(82 82 91);
+    --red: rgb(220 38 38);
+    --paper: #ffffff;
+
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(var(--paper), #f3f2f0 30%, #f3f2f0 70%, var(--paper));
+    color: var(--ink);
+
+    svg { display: block; }
+
+    section {
+        position: relative;
         max-width: 1200px;
         margin: 0 auto;
-        background-color: transparent;
+        padding: 0 5vw;
+        box-sizing: content-box;
     }
 
-    .about {
-        padding: 120px 0 56px;
+    /* Scene pieces */
+    .sun {
+        position: absolute;
+        filter: drop-shadow(0 0 60px var(--secondaryColor));
+    }
+    .cloud {
+        position: absolute;
+        height: auto;
+        animation: drift 26s ease-in-out infinite alternate;
+        &.c2 { animation-duration: 38s; animation-direction: alternate-reverse; }
+    }
+    .bird {
+        position: absolute;
+        height: auto;
+        animation: glide 9s ease-in-out infinite alternate;
+        &.b2 { animation-duration: 12s; animation-delay: -4s; }
+        &.b3 { animation-duration: 15s; animation-delay: -8s; }
+    }
+    .ridge {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: auto;
+        /* The mountains fade into mist at the foot; the mask takes them all the way to paper. */
+        -webkit-mask-image: linear-gradient(#000 55%, transparent 96%);
+        mask-image: linear-gradient(#000 55%, transparent 96%);
+    }
+
+    .label {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-family: 'Cairo', sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: .3em;
+        text-transform: uppercase;
+        color: var(--red);
+
+        &::after {
+            content: "";
+            flex: 0 0 64px;
+            height: 1px;
+            background-color: var(--red);
+        }
+    }
+
+    /* A red sun as the number of each item. */
+    .seal {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff5b5b, #f16f6f 45%, #ff9c9c);
+        box-shadow: 0 0 22px rgba(248, 113, 113, .65);
+        color: white;
+        font-family: 'Supermercado One', cursive;
+        font-size: 22px;
+        line-height: 1;
+    }
+
+    .more {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--red);
+        border-bottom: 1px solid currentColor;
+        padding-bottom: 2px;
+        transition: gap .2s;
+
+        &:hover { gap: 16px; }
+        > svg:hover { transform: none; }
+    }
+
+    /* 1. Statement, under the sun */
+    .statement {
+        min-height: min(86vh, 760px);
+        display: flex;
+        align-items: center;
+
+        .sky {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .sun { right: 4%; top: 12%; width: min(38vw, 420px); height: auto; }
+        .c1 { right: 20%; top: 52%; width: min(34vw, 380px); }
+        .c2 { right: -4%; top: 38%; width: min(24vw, 260px); opacity: .9; }
+        .b1 { right: 46%; top: 22%; width: 34px; }
+        .b2 { right: 41%; top: 30%; width: 20px; }
+        .b3 { right: 50%; top: 33%; width: 14px; }
+
+        .words {
+            position: relative;
+            max-width: 620px;
+        }
 
         .eyebrow {
             font-size: 15px;
-            letter-spacing: .25em;
+            font-weight: 600;
+            letter-spacing: .3em;
             text-transform: uppercase;
-            color: var(--secondaryColor);
+            color: var(--red);
         }
 
         h2 {
-            margin-top: 16px;
+            margin-top: 20px;
             font-family: 'Cairo', sans-serif;
-            font-weight: 600;
-            font-size: clamp(30px, 5vw, 60px);
-            line-height: 1.15;
-            color: white;
+            font-weight: 300;
+            font-size: clamp(40px, 6.2vw, 84px);
+            line-height: 1.08;
+            letter-spacing: -.01em;
         }
 
         p:not(.eyebrow) {
-            margin-top: 24px;
-            max-width: 36em;
-            font-size: clamp(17px, 2vw, 21px);
-            line-height: 1.6;
-            color: rgb(212 212 216);
-        }
-    }
-
-    .featured {
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
-            gap: 24px;
-        }
-
-        .more {
-            margin-top: 36px;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 10px 24px;
-            border-radius: 999px;
-            border: 1px solid var(--secondaryColor);
-            color: var(--secondaryColor);
-            font-size: 17px;
-            transition: background-color .2s, color .2s;
-
-            &:hover {
-                background-color: var(--secondaryColor);
-                color: rgb(24 24 27);
-            }
-            > svg:hover { transform: none; }
-        }
-    }
-
-    .practice, .background {
-        margin-top: 112px;
-
-        h2 {
-            font-size: 15px;
-            letter-spacing: .25em;
-            text-transform: uppercase;
-            color: var(--secondaryColor);
-        }
-    }
-
-    .practice {
-        .columns {
             margin-top: 28px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-            gap: 40px;
+            max-width: 26em;
+            font-size: clamp(18px, 2vw, 22px);
+            line-height: 1.6;
+            color: var(--ink-soft);
+        }
+    }
 
-            > div {
-                padding-top: 20px;
-                border-top: 1px solid rgba(255, 255, 255, 0.18);
+    /* 2. Selected works, hung like paintings in front of the far mountains */
+    .selected {
+        padding-top: 40px;
+        padding-bottom: 120px;
+
+        .far {
+            top: 140px;
+            left: 50%;
+            width: 100vw;
+            margin-left: -50vw;
+            opacity: .75;
+        }
+
+        .label { position: relative; }
+
+        .piece {
+            position: relative;
+            margin-top: 96px;
+            display: grid;
+            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            align-items: center;
+            gap: clamp(28px, 5vw, 72px);
+
+            &:nth-of-type(even) {
+                grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+                .frame { order: 2; }
             }
         }
 
-        .number {
-            font-family: 'Supermercado One', cursive;
-            font-size: 22px;
-            color: rgb(113 113 122);
+        .frame {
+            display: block;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            border-radius: 4px;
+            background-color: rgb(9 9 11);
+            /* A mount and a hanging shadow, like a framed print. */
+            outline: 10px solid white;
+            box-shadow: 0 0 0 11px rgba(0, 0, 0, .12), 0 40px 60px -30px rgba(0, 0, 0, .55);
+            transition: transform .4s;
+
+            &:hover { transform: translateY(-6px) rotate(-.4deg); }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        .lines {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 9%;
+            font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+            font-size: clamp(14px, 1.7vw, 22px);
+            line-height: 1.6;
+            color: rgb(161 161 170);
+            background: linear-gradient(135deg, rgb(24 24 27), rgb(9 9 11));
+
+            li::before { content: "/ "; color: var(--secondaryColor); }
+            li:nth-child(n + 5) { opacity: .6; }
+            li:nth-child(n + 7) { opacity: .3; }
         }
 
         h3 {
-            margin-top: 4px;
-            font-size: 28px;
+            margin-top: 18px;
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 300;
+            line-height: 1.1;
+        }
+
+        .text p {
+            margin-top: 16px;
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--ink-soft);
+        }
+
+        .tools {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 16px;
+            font-size: 14px;
             font-weight: 600;
-            line-height: 1.2;
-            color: white;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: rgb(113 113 122);
+        }
+
+        .links {
+            margin-top: 26px;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            font-size: 16px;
+
+            a {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: var(--ink);
+            }
+            a > svg:hover { transform: none; }
+
+            .primary {
+                padding: 8px 22px;
+                border-radius: 999px;
+                background-color: var(--red);
+                color: white;
+                font-weight: 600;
+                box-shadow: 0 8px 22px -8px rgba(220, 38, 38, .8);
+                transition: transform .2s;
+                &:hover { transform: translateY(-2px); }
+            }
+        }
+
+        > .more { margin-top: 88px; position: relative; }
+    }
+
+    /* 3. A mountain range between the works and the words */
+    .range {
+        position: relative;
+        /* Tall enough to hold the mountains down to their misty feet, so no text lands on them. */
+        height: 47vw;
+
+        .sun { left: 30%; bottom: 60%; width: clamp(110px, 15vw, 230px); height: auto; }
+        .r4 { bottom: 5vw; }
+        .r3 { bottom: 2vw; }
+        .r2 { bottom: 0; }
+        .c1 { left: 24%; bottom: 40%; width: clamp(120px, 17vw, 260px); }
+        .c2 { right: 8%; bottom: 52%; width: clamp(90px, 12vw, 190px); opacity: .9; }
+        .b1 { right: 30%; top: 22%; width: 30px; }
+        .b2 { right: 26%; top: 34%; width: 18px; }
+    }
+
+    /* 4. What I do */
+    .practice {
+        padding-top: 24px;
+
+        .columns {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 48px;
+        }
+
+        h3 {
+            margin-top: 16px;
+            font-size: 34px;
+            font-weight: 300;
+            line-height: 1.15;
         }
 
         p {
             margin-top: 12px;
             font-size: 18px;
-            line-height: 1.5;
-            color: rgb(228 228 231);
+            line-height: 1.55;
         }
 
         ul {
-            margin-top: 16px;
+            margin-top: 18px;
+            border-top: 1px solid rgba(0, 0, 0, .14);
             font-size: 16px;
             line-height: 1.5;
-            color: rgb(161 161 170);
+            color: var(--ink-soft);
 
             li {
-                position: relative;
-                padding-left: 18px;
-                margin-top: 8px;
-
-                &::before {
-                    content: "";
-                    position: absolute;
-                    left: 0;
-                    top: .62em;
-                    width: 6px;
-                    height: 6px;
-                    background-color: var(--secondaryColor);
-                }
+                padding: 12px 0;
+                border-bottom: 1px solid rgba(0, 0, 0, .14);
             }
         }
     }
 
+    /* 5. Background */
     .background {
+        padding-top: 120px;
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
         gap: 24px 40px;
 
-        p {
-            max-width: 38em;
-            font-size: clamp(17px, 2vw, 20px);
-            line-height: 1.65;
-            color: rgb(212 212 216);
+        .label { align-self: start; margin-top: 10px; }
 
-            + p { margin-top: 18px; }
+        p {
+            max-width: 34em;
+            font-size: clamp(19px, 2.2vw, 26px);
+            font-weight: 300;
+            line-height: 1.55;
+
+            + p { margin-top: 20px; }
         }
 
-        .more {
-            margin-top: 28px;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 17px;
-            color: var(--secondaryColor);
+        .more { margin-top: 32px; }
+    }
 
-            &:hover { text-decoration: underline; }
-            > svg:hover { transform: none; }
+    /* 6. Closing scene: the sun going down behind the range */
+    .closing {
+        position: relative;
+        margin-top: 80px;
+
+        .scene {
+            position: relative;
+            height: clamp(380px, 56vw, 860px);
+            pointer-events: none;
+        }
+        .sun { right: 16%; bottom: 38%; width: clamp(150px, 24vw, 380px); height: auto; }
+        .r3 { bottom: -10vw; }
+        .r2 { bottom: -16vw; }
+        .r1 {
+            bottom: -17vw;
+            -webkit-mask-image: none;
+            mask-image: none;
+        }
+        .c1 { right: 30%; bottom: 44%; width: clamp(130px, 22vw, 340px); }
+        .c2 { left: 6%; bottom: 60%; width: clamp(100px, 14vw, 220px); opacity: .85; }
+        .b1 { left: 40%; top: 20%; width: 34px; }
+        .b2 { left: 44%; top: 30%; width: 20px; }
+        .b3 { left: 37%; top: 33%; width: 14px; }
+
+        .contact {
+            position: absolute;
+            left: 5vw;
+            top: 6%;
+
+            h2 {
+                font-family: 'Supermercado One', cursive;
+                font-size: clamp(44px, 7vw, 96px);
+                line-height: 1;
+                color: var(--ink);
+                text-shadow: -4px 4px 6px rgba(0, 0, 0, .25);
+            }
+
+            .icon {
+                margin-top: 24px;
+                display: flex;
+                gap: 28px;
+                font-size: clamp(26px, 3vw, 36px);
+                a { color: var(--red); }
+            }
+        }
+
+        .credit {
+            position: relative;
+            padding: 18px 5vw;
+            text-align: center;
+            font-size: 14px;
+            background-color: rgb(24 24 27);
+            color: rgb(161 161 170);
+
+            a { color: white; text-decoration: underline; }
         }
     }
 
     @media (max-width: 767px) {
-        .background { grid-template-columns: minmax(0, 1fr); }
-    }
+        .statement {
+            align-items: flex-end;
+            padding-bottom: 48px;
+            .sun { right: -8%; top: 4%; width: 58vw; }
+            .c1 { right: 8%; top: 30%; width: 52vw; }
+            .c2 { display: none; }
+            .b1 { right: 62%; top: 12%; }
+            .b2 { right: 56%; top: 17%; }
+            .b3 { right: 68%; top: 19%; }
+        }
 
-    footer {
-        margin-top: 96px;
-        padding: 32px 0 48px;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        font-size: 15px;
-        color: rgb(161 161 170);
+        .selected {
+            .piece, .piece:nth-of-type(even) {
+                grid-template-columns: minmax(0, 1fr);
+                margin-top: 72px;
+                .frame { order: 0; }
+            }
+            .frame { outline-width: 6px; box-shadow: 0 0 0 7px rgba(0, 0, 0, .12), 0 30px 40px -24px rgba(0, 0, 0, .55); }
+        }
 
-        a { color: var(--secondaryColor); }
+        .background { grid-template-columns: minmax(0, 1fr); padding-top: 88px; }
 
-        .icon {
-            display: flex;
-            gap: 24px;
-            font-size: 24px;
+        .closing {
+            .scene { height: 110vw; }
+            .sun { right: 8%; bottom: 44%; width: 44vw; }
+            .b1 { left: 62%; top: 12%; }
+            .b2 { left: 70%; top: 17%; }
+            .b3 { left: 58%; top: 19%; }
         }
     }
+}
+
+@keyframes drift {
+    from { transform: translateX(-18px); }
+    to { transform: translateX(18px); }
+}
+
+@keyframes glide {
+    from { transform: translate(-10px, 4px); }
+    to { transform: translate(12px, -6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-scroll .cloud, .home-scroll .bird { animation: none; }
 }
 
 @keyframes jump {

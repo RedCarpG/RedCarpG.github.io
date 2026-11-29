@@ -1,5 +1,5 @@
 import './Home.scss'
-import React, { useRef, forwardRef, useImperativeHandle } from 'react'
+import React, { useRef, useEffect, forwardRef, useImperativeHandle } from 'react'
 import { Controller, Scene } from 'react-scrollmagic'
 import { Tween, Timeline } from 'react-gsap'
 import Sun from "../assets/svg/Sun.svg?react"
@@ -10,7 +10,6 @@ import Mountain1 from "../assets/svg/Mountain1.svg?react"
 import Bird from "../assets/svg/Bird.svg?react"
 import Cloud from "../assets/svg/Cloud.svg?react"
 import { FaGithub, FaLinkedin, FaRegEnvelope, FaAngleDown, FaArrowRight } from "react-icons/fa"
-import WorkCard from "../components/WorkCard"
 import { featuredWorks } from "../data/works"
 import { NavLink } from "react-router-dom"
 
@@ -374,6 +373,7 @@ const Home: React.FC = () => {
                 </Timeline>
             </Scene>
         </Controller>
+        <div className='mist' aria-hidden="true" />
         <HomeIntro />
         </div>
     )
@@ -409,31 +409,103 @@ const practice = [
     },
 ]
 
+/** The rest of the page: the ink-wash scene carried on down a long paper scroll. */
 const HomeIntro: React.FC = () => {
+    const root = useRef<HTMLDivElement>(null)
+
+    // Layers marked with data-depth drift against the scroll, far ones less than near ones.
+    useEffect(() => {
+        const el = root.current
+        if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const layers = Array.from(el.querySelectorAll<HTMLElement>('[data-depth]'))
+        let frame = 0
+        const update = () => {
+            frame = 0
+            const middle = window.innerHeight / 2
+            layers.forEach((layer) => {
+                const parent = layer.parentElement!.getBoundingClientRect()
+                if (parent.bottom < -200 || parent.top > window.innerHeight + 200) return
+                const offset = (parent.top + parent.height / 2 - middle) * Number(layer.dataset.depth)
+                layer.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`
+            })
+        }
+        const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+        update()
+        window.addEventListener('scroll', onScroll, { passive: true })
+        window.addEventListener('resize', onScroll)
+        return () => {
+            window.removeEventListener('scroll', onScroll)
+            window.removeEventListener('resize', onScroll)
+            cancelAnimationFrame(frame)
+        }
+    }, [])
+
     return (
-        <div className='home-intro'>
-            <section className='about'>
-                <p className='eyebrow'> Peng Gao </p>
-                <h2> I make AI tools, games and pixel art. </h2>
-                <p>
-                    I design and build things end to end: the idea, the interface, the code and the art.
-                    Below are three I am working on now.
-                </p>
+        <div className='home-scroll' ref={root}>
+            <section className='statement'>
+                <div className='sky' aria-hidden="true">
+                    <Sun className='sun' data-depth="-0.12" />
+                    <Cloud className='cloud c1' />
+                    <Cloud className='cloud c2' />
+                    <Bird className='bird b1' />
+                    <Bird className='bird b2' />
+                    <Bird className='bird b3' />
+                </div>
+                <div className='words'>
+                    <p className='eyebrow'> Peng Gao </p>
+                    <h2> I make AI tools, games and pixel art. </h2>
+                    <p>
+                        I design and build things end to end: the idea, the interface, the code and the art.
+                    </p>
+                </div>
             </section>
 
-            <section className='featured'>
-                <div className='grid'>
-                    {featuredWorks.map((work) => <WorkCard key={work.id} work={work} />)}
-                </div>
+            <section className='selected'>
+                <Mountain4 className='ridge far' data-depth="0.06" aria-hidden="true" />
+                <h2 className='label'> Selected works </h2>
+                {featuredWorks.map((work, index) => (
+                    <article className='piece' key={work.id}>
+                        <a className='frame' href={work.link?.href ?? work.repo} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+                            {work.image
+                                ? <img src={work.image} alt="" loading="lazy" decoding="async" />
+                                : <ul className='lines'>{work.coverLines?.map((line) => <li key={line}>{line}</li>)}</ul>}
+                        </a>
+                        <div className='text'>
+                            <span className='seal'> {index + 1} </span>
+                            <h3> {work.title} </h3>
+                            <p> {work.description} </p>
+                            <ul className='tools'>
+                                {work.tools.map((tool) => <li key={tool}>{tool}</li>)}
+                            </ul>
+                            <div className='links'>
+                                {work.link &&
+                                    <a className='primary' href={work.link.href} target="_blank" rel="noreferrer"> {work.link.label} <FaArrowRight /> </a>}
+                                {work.repo &&
+                                    <a href={work.repo} target="_blank" rel="noreferrer"> <FaGithub /> Code </a>}
+                            </div>
+                        </div>
+                    </article>
+                ))}
                 <NavLink className='more' to="/works"> See all works <FaArrowRight /> </NavLink>
             </section>
 
+            <div className='range' aria-hidden="true">
+                <Sun className='sun' data-depth="-0.2" />
+                <Mountain4 className='ridge r4' data-depth="-0.1" />
+                <Cloud className='cloud c1' />
+                <Mountain3 className='ridge r3' data-depth="-0.05" />
+                <Cloud className='cloud c2' />
+                <Mountain2 className='ridge r2' />
+                <Bird className='bird b1' />
+                <Bird className='bird b2' />
+            </div>
+
             <section className='practice'>
-                <h2> What I do </h2>
+                <h2 className='label'> What I do </h2>
                 <div className='columns'>
                     {practice.map((item, index) => (
                         <div key={item.title}>
-                            <span className='number'> 0{index + 1} </span>
+                            <span className='seal'> {index + 1} </span>
                             <h3> {item.title} </h3>
                             <p> {item.lead} </p>
                             <ul>
@@ -445,7 +517,7 @@ const HomeIntro: React.FC = () => {
             </section>
 
             <section className='background'>
-                <h2> Background </h2>
+                <h2 className='label'> Background </h2>
                 <div>
                     <p>
                         I trained as an engineer at Ocean University of China and at Polytech Nantes in
@@ -462,14 +534,28 @@ const HomeIntro: React.FC = () => {
                 </div>
             </section>
 
-            <footer>
-                <div className="icon">
-                    <a href="https://github.com/RedCarpG" target="_blank" rel="noreferrer" aria-label="GitHub"> <FaGithub /> </a>
-                    <a href="https://www.linkedin.com/in/peng-gao-fr/" target="_blank" rel="noreferrer" aria-label="LinkedIn"> <FaLinkedin /> </a>
-                    <a href="mailto:peng.gao1102@gmail.com" aria-label="Email"> <FaRegEnvelope /> </a>
+            <footer className='closing'>
+                <div className='scene' aria-hidden="true">
+                    <Sun className='sun' data-depth="-0.15" />
+                    <Cloud className='cloud c1' />
+                    <Mountain3 className='ridge r3' data-depth="-0.06" />
+                    <Cloud className='cloud c2' />
+                    <Mountain2 className='ridge r2' data-depth="-0.03" />
+                    <Bird className='bird b1' />
+                    <Bird className='bird b2' />
+                    <Bird className='bird b3' />
+                    <Mountain1 className='ridge r1' />
                 </div>
-                <p>
-                    Designed and built by me with React, GSAP and Figma.
+                <div className='contact'>
+                    <h2> Say hello </h2>
+                    <div className="icon">
+                        <a href="https://github.com/RedCarpG" target="_blank" rel="noreferrer" aria-label="GitHub"> <FaGithub /> </a>
+                        <a href="https://www.linkedin.com/in/peng-gao-fr/" target="_blank" rel="noreferrer" aria-label="LinkedIn"> <FaLinkedin /> </a>
+                        <a href="mailto:peng.gao1102@gmail.com" aria-label="Email"> <FaRegEnvelope /> </a>
+                    </div>
+                </div>
+                <p className='credit'>
+                    Drawn in Figma, built with React and GSAP.
                     {' '}<a href="https://github.com/RedCarpG/Website-Portfolio" target="_blank" rel="noreferrer">Source on GitHub</a>
                 </p>
             </footer>
