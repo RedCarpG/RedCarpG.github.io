@@ -51,7 +51,7 @@
             "endDate": "June 2020",
             "location": "Nantes, Loire-Atlantique, France",
             "skill": ["Arduino", "Embedded System", "C", "WiFi / BT"],
-            "bg_img": "Victoria.png"
+            "bg_img": "Victoria.webp"
         }
 
     ],
@@ -65,7 +65,7 @@
             "location": "Nantes, Loire-Atlantique, France",
             "skill": ["Multimedia and Deep Learning on GPU", "Database", "IoT and communication networks", "Parallel programming on multi-core CPU", 
                 "Java", "Digital Signal Processing", "......"],
-            "bg_img": "Nantes.png"
+            "bg_img": "Nantes.webp"
         }, 
         {
             "id": "OUC",
@@ -75,7 +75,7 @@
             "endDate": "Jun 2019",
             "location": "Qingdao, Shandong, China",
             "skill": [ "C", "C++", "Database", "Data Structure", "Analog Circuit", "Digital Circuit", "Digital Signal Processing", "FPGA", "VHDL", "......"],
-            "bg_img": "OUC.png"
+            "bg_img": "OUC.webp"
         }
     ]
 }

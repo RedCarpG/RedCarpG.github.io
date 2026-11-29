@@ -38,7 +38,7 @@
         .email {
             cursor: pointer;
             
-            font-size: 3rem/* 48px */;
+            font-size: min(3rem, 6.5vw);
             line-height: 1;
         
             font-family: 'Supermercado One', sans-serif;

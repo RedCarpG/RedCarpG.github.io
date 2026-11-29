@@ -2,14 +2,21 @@ import './Home.scss'
 import React, { useRef, forwardRef, useImperativeHandle } from 'react'
 import { Controller, Scene } from 'react-scrollmagic'
 import { Tween, Timeline } from 'react-gsap'
-import { ReactComponent as Sun } from "../assets/svg/Sun.svg"
-import { ReactComponent as Mountain4 } from "../assets/svg/Mountain4.svg"
-import { ReactComponent as Mountain3 } from "../assets/svg/Mountain3.svg"
-import { ReactComponent as Mountain2 } from "../assets/svg/Mountain2.svg"
-import { ReactComponent as Mountain1 } from "../assets/svg/Mountain1.svg"
-import { ReactComponent as Bird } from "../assets/svg/Bird.svg"
-import { ReactComponent as Cloud } from "../assets/svg/Cloud.svg"
-import { FaGithub, FaLinkedin, FaRegEnvelope, FaAngleDown } from "react-icons/fa"
+import Sun from "../assets/svg/Sun.svg?react"
+import Mountain4 from "../assets/svg/Mountain4.svg?react"
+import Mountain3 from "../assets/svg/Mountain3.svg?react"
+import Mountain2 from "../assets/svg/Mountain2.svg?react"
+import Mountain1 from "../assets/svg/Mountain1.svg?react"
+import Bird from "../assets/svg/Bird.svg?react"
+import Cloud from "../assets/svg/Cloud.svg?react"
+import { FaGithub, FaLinkedin, FaRegEnvelope, FaAngleDown, FaArrowRight } from "react-icons/fa"
+import { featuredWorks, posters, CHRONIQ_URL, LOST_VIKING_URL } from "../data/works"
+import { TypedLines, StarSphere, GameClip, PosterFan } from "../components/demos"
+import lostVikingClip from "../assets/video/lost-viking.mp4"
+
+const [, lostVikingWork, skillsWork] = featuredWorks
+const lostVikingImage = lostVikingWork.image
+const skillNames = skillsWork.coverLines ?? []
 import { NavLink } from "react-router-dom"
 
 const Home: React.FC = () => {
@@ -32,6 +39,11 @@ const Home: React.FC = () => {
         const mount4 = useRef(null);
         const peng = useRef(null);
         const gao = useRef(null);
+        const s1 = useRef(null);
+        const s2 = useRef(null);
+        const s3 = useRef(null);
+        const s4 = useRef(null);
+        const cta = useRef(null);
         useImperativeHandle(ref, () => ({
             bg,
             sun,
@@ -50,7 +62,12 @@ const Home: React.FC = () => {
             mount3,
             mount4,
             peng,
-            gao
+            gao,
+            s1,
+            s2,
+            s3,
+            s4,
+            cta
         }));
         return (
             <>
@@ -72,6 +89,63 @@ const Home: React.FC = () => {
                 <Bird ref={bird3} className={"svg-bird"}/>
                 <Bird ref={bird4} className={"svg-bird"}/>
                 <Mountain1 ref={mount1} className={"svg-mount1"}/>
+
+                {/* The works, shown one at a time in the sky while the scene holds still. */}
+                <div ref={s1} className='show'>
+                    <div className='art'>
+                        <NavLink className='frame' to="/works" tabIndex={-1} aria-hidden="true">
+                            <TypedLines lines={skillNames} />
+                        </NavLink>
+                    </div>
+                    <div className='words'>
+                        <p className='kind'> <span className='seal'>1</span> AI tools </p>
+                        <h2> Agent Skills </h2>
+                        <p> Ten skills that teach coding agents how to do a job properly. </p>
+                        <NavLink className='more' to="/works"> See it in Works <FaArrowRight /> </NavLink>
+                    </div>
+                </div>
+                <div ref={s2} className='show flip'>
+                    <div className='art'>
+                        <a className='frame' href={CHRONIQ_URL} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+                            <StarSphere />
+                        </a>
+                    </div>
+                    <div className='words'>
+                        <p className='kind'> <span className='seal'>2</span> Web apps </p>
+                        <h2> ChroniQ </h2>
+                        <p> A calendar, the real night sky and three chart traditions in one app. </p>
+                        <a className='more' href={CHRONIQ_URL} target="_blank" rel="noreferrer"> Open the app <FaArrowRight /> </a>
+                    </div>
+                </div>
+                <div ref={s3} className='show'>
+                    <div className='art'>
+                        <a className='frame square' href={LOST_VIKING_URL} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+                            <GameClip src={lostVikingClip} poster={lostVikingImage} />
+                        </a>
+                        <span className='viking' aria-hidden="true" />
+                    </div>
+                    <div className='words'>
+                        <p className='kind'> <span className='seal'>3</span> Games </p>
+                        <h2> Lost Viking </h2>
+                        <p> A shooter I draw, program and tune myself. It runs in the browser. </p>
+                        <a className='more' href={LOST_VIKING_URL} target="_blank" rel="noreferrer"> Play it <FaArrowRight /> </a>
+                    </div>
+                </div>
+                <div ref={s4} className='show flip'>
+                    <NavLink className='art' to="/works?section=design" tabIndex={-1} aria-hidden="true">
+                        <PosterFan images={posters} />
+                    </NavLink>
+                    <div className='words'>
+                        <p className='kind'> <span className='seal'>4</span> Graphic design </p>
+                        <h2> Posters and banners </h2>
+                        <p> Print, illustration and e-commerce work, and the mountains on this page. </p>
+                        <NavLink className='more' to="/works?section=design"> See the design work <FaArrowRight /> </NavLink>
+                    </div>
+                </div>
+
+                <div ref={cta} className='cta'>
+                    <NavLink className='primary' to="/works"> See all works <FaArrowRight /> </NavLink>
+                </div>
             </>
         );
     });
@@ -83,7 +157,7 @@ const Home: React.FC = () => {
             <Scene
                 triggerElement={"#trigger"}
                 triggerHook={"onLeave"}
-                duration={"1500%"}
+                duration={"650%"}
             >
                 <Timeline >
                     <Timeline
@@ -101,22 +175,120 @@ const Home: React.FC = () => {
                             { label: "stage2", position: 40},
                             { label: "stage3", position: 60},
                             { label: "stage4", position: 80},
-                            { label: "stage5", position: 100},
+                            { label: "show1", position: 100},
+                            { label: "show2", position: 120},
+                            { label: "show3", position: 140},
+                            { label: "show4", position: 160},
+                            { label: "name", position: 180},
                         ]}
                     >
-                        {/* Stage 5 */}
+                        {/* Tweens are listed last to first: each one sets its starting values when it is
+                            made, so the earliest stage has to be made last to give the opening frame. */}
+
+                        {/* Name */}
+                        <Tween target="cta" ease="power2.out"
+                            from={{ autoAlpha: 0, y: "6vh" }}
+                            to={{ autoAlpha: 1, y: "0vh" }}
+                            duration={8}
+                            position={"name+=12"}
+                        />
                         <Tween target="peng" ease="power3.inOut" 
                             from={{ x: "25vw", y: "100vh", opacity: 0}}
                             to={{ y: "20vh", opacity: 1}} 
                             duration={20}
-                            position={"stage5"}
+                            position={"name"}
                         />
                         <Tween target="gao" ease="power3.inOut" 
                             from={{ x: "-25vw", y: "100vh", opacity: 0}}
                             to={{ y: "0vh", opacity: 1}} 
                             duration={20}
-                            position={"stage5"}
+                            position={"name"}
                         />
+                        <Tween target="sun" ease="power2.inOut"
+                            from={{ y: "-37vh", x: "0vw", scale: .4}}
+                            to={{ y: "-30vh", x: "30vw", scale: .7}}
+                            duration={16}
+                            position={"name"}
+                        />
+                        {/* The mountains rise back to where stage 4 left them. */}
+                        <Tween target="mount4" ease="power2.inOut"
+                            from={{ y: "22vh" }}
+                            to={{ y: "-20vh" }}
+                            duration={16}
+                            position={"name"}
+                        />
+                        <Tween target="mount3" ease="power2.inOut"
+                            from={{ y: "22vh" }}
+                            to={{ y: "-10vh" }}
+                            duration={16}
+                            position={"name"}
+                        />
+                        <Tween target="mount2" ease="power2.inOut"
+                            from={{ y: "26vh" }}
+                            to={{ y: "5vh" }}
+                            duration={16}
+                            position={"name"}
+                        />
+                        <Tween target="mount1" ease="power2.inOut"
+                            from={{ y: "38vh" }}
+                            to={{ y: "30vh" }}
+                            duration={16}
+                            position={"name"}
+                        />
+
+                        {/* The works: each rises into the sky, holds, and leaves as the next arrives */}
+                        {(["s4", "s3", "s2", "s1"] as const).map((target, index) => {
+                            const label = `show${4 - index}`
+                            return (
+                                <React.Fragment key={target}>
+                                    <Tween target={target} ease="power2.in"
+                                        from={{ autoAlpha: 1, y: "0vh" }}
+                                        to={{ autoAlpha: 0, y: "-14vh" }}
+                                        duration={5}
+                                        position={`${label}+=16`}
+                                    />
+                                    <Tween target={target} ease="power3.out"
+                                        from={{ autoAlpha: 0, y: "34vh" }}
+                                        to={{ autoAlpha: 1, y: "0vh" }}
+                                        duration={8}
+                                        position={`${label}+=1`}
+                                    />
+                                </React.Fragment>
+                            )
+                        })}
+                        <Tween target="sun" ease="power2.inOut"
+                            from={{ y: "-30vh", x: "30vw", scale: .7}}
+                            to={{ y: "-37vh", x: "0vw", scale: .4}}
+                            duration={10}
+                            position={"show1-=4"}
+                        />
+                        {/* The mountains sink a little to open the sky for the works. */}
+                        <Tween target="mount4" ease="power2.inOut"
+                            from={{ y: "-20vh" }}
+                            to={{ y: "22vh" }}
+                            duration={10}
+                            position={"show1-=4"}
+                        />
+                        <Tween target="mount3" ease="power2.inOut"
+                            from={{ y: "-10vh" }}
+                            to={{ y: "22vh" }}
+                            duration={10}
+                            position={"show1-=4"}
+                        />
+                        <Tween target="mount2" ease="power2.inOut"
+                            from={{ y: "5vh" }}
+                            to={{ y: "26vh" }}
+                            duration={10}
+                            position={"show1-=4"}
+                        />
+                        <Tween target="mount1" ease="power2.inOut"
+                            from={{ y: "30vh" }}
+                            to={{ y: "38vh" }}
+                            duration={10}
+                            position={"show1-=4"}
+                        />
+
+                        {/* Stage 4 */}
                         {/* Stage 4 */}
                         <Tween target="bg" ease="power2.inOut"
                             from={{ "background-color": "rgb(225 225 225)" }}
@@ -256,7 +428,7 @@ const Home: React.FC = () => {
                         <Timeline 
                             target={ <> 
                                 <h1 className=' tw-text-zinc-800 tw-text-[4vmin] tw-pl-[64vw] tw-pr-[5vw] tw-pt-[15vh] tw-pb-[60vh] tw-flex tw-justify-center tw-items-center'> 
-                                    Feel free to contact me. 
+                                    Scroll on to see my work. 
                                 </h1>
                             </>}
                             position={"stage3"}
@@ -303,7 +475,7 @@ const Home: React.FC = () => {
                         />  
                         <Timeline 
                             target={ <> 
-                                <h1 className='tw-text-zinc-800 tw-text-[7vmin] tw-pt-[70vh] '> Welcome to my Portfolio Website </h1>
+                                <h1 className='tw-text-zinc-800 tw-text-[7vmin] tw-pt-[70vh] '> Developer and designer </h1>
                             </>}
                             position={"stage2"}
                         >
@@ -326,7 +498,7 @@ const Home: React.FC = () => {
                         <Timeline 
                             target={<> 
                                 <h1 className='tw-text-zinc-200 tw-text-[15rem] tw-pt-[50vh]'> HI </h1>
-                                <h1 className='tw-text-zinc-200 tw-text-[7rem] tw-pt-[10vh]'> I'm Peng </h1>
+                                <h1 className='tw-text-zinc-200 tw-text-[min(7rem,18vw)] tw-pt-[10vh]'> I'm Peng </h1>
                                 <div className='arrow tw-text-zinc-100'>
                                     <FaAngleDown className=' tw-translate-y-[30vh]'/> 
                                     <FaAngleDown className=' tw-translate-y-[35vh]'/> 
@@ -369,64 +541,21 @@ const Home: React.FC = () => {
                         </Timeline>
                     
                     </Timeline>
-
-                    <Timeline 
-                        target={ 
-                            <footer className="footer">
-                                <Footer/>
-                            </footer>
-                        }
-                        duration={200}
-                    >
-                        <Tween target={0} ease="power2.inOut"
-                            from={{ opacity: 0}}
-                            to={{ opacity: 1, y: '-100%'}}
-                            duration={10}
-                        />
-                    </Timeline>
                 </Timeline>
             </Scene>
         </Controller>
-        <section className='tw-h-screen' />
+        <footer className='home-foot'>
+            <div className="icon">
+                <a href="https://github.com/RedCarpG" target="_blank" rel="noreferrer" aria-label="GitHub"> <FaGithub /> </a>
+                <a href="https://www.linkedin.com/in/peng-gao-fr/" target="_blank" rel="noreferrer" aria-label="LinkedIn"> <FaLinkedin /> </a>
+                <a href="mailto:peng.gao1102@gmail.com" aria-label="Email"> <FaRegEnvelope /> </a>
+            </div>
+            <p>
+                Drawn in Figma, built with React and GSAP.
+                {' '}<a href="https://github.com/RedCarpG/Website-Portfolio" target="_blank" rel="noreferrer">Source on GitHub</a>
+            </p>
+        </footer>
         </div>
-    )
-}
-
-const Footer: React.FC = () => {
-    return (    
-        <>
-            <div> 
-                Go to the <NavLink to="/experience">Experience</NavLink> page and <NavLink to="/project"> Project </NavLink> page to know me more.
-            </div>
-            <div>
-                <h1 className='tw-mb-5'> About this project </h1>
-                <div> I will keep on updating this project before it's fully finished </div>
-                    
-                <div className='tw-flex tw-justify-center tw-gap-2 tw-items-center'> 
-                    Visit Github repository of this project: 
-                    <a className=' tw-items-center tw-content-center' href="https://github.com/RedCarpG/Website-Portfolio" target="_blank" rel="noreferrer"> <FaGithub /> </a>
-                </div>
-                <div className='tools tw-flex tw-flex-col tw-justify-center tw-mt-5'>
-                    <h2 className='tw-mb-2'> Tools used: </h2>
-                    <ul> 
-                        <li> JavaScript/ TypeScript / HTML / CSS </li>
-                        <li> React JS </li>
-                        <li> Tailwind CSS / PostCss </li>
-                        <li> Scroll Magic </li>
-                        <li> GASP </li>
-                        <li> Figma </li>
-                    </ul>
-                </div>
-            </div>
-            <div>
-                <p className='tw-mb-5'> Feel free to contact me </p>
-                <div className="icon">
-                    <a href="https://github.com/RedCarpG" target="_blank" rel="noreferrer"> <FaGithub /> </a>
-                    <a href="https://www.linkedin.com/in/peng-gao-fr/" target="_blank" rel="noreferrer"> <FaLinkedin /> </a>
-                    <a href="mailto: peng.gao1102@gmail.com"> <FaRegEnvelope /> </a>
-                </div>
-            </div>
-        </>
     )
 }
 

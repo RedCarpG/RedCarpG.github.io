@@ -17,11 +17,10 @@ body {
 
 #home-page {
 
-    section {
-        background-color: black;
-    }
     #trigger {
-        height: 1500vh;
+        background-color: black;
+        /* A little longer than the scene, so the last frame holds before the footer scrolls in. */
+        height: 775vh;
     }
 
     .animation {
@@ -38,7 +37,7 @@ body {
             }
             &.name {
                 line-height: 100vh;
-                font-size: 30vmin;
+                font-size: min(30vmin, 22vw);
                 color: rgb(25, 25, 25);
                 text-shadow: -.5rem .5rem .5rem rgba(0, 0, 0, 0.5);
                 &.gao {
@@ -90,54 +89,308 @@ body {
 
 }
 
-footer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-around;
-    text-align: center;
-    position: fixed;
-    top: 100vh;
-    left: 0;
-    right: 0;
-    padding: 2em;
-    padding-top: 5em;
-    color: rgb(244 244 245);
-    height: 100vh;
-    background-color: rgb(63 63 70);
+/* ---------------------------------------------------------------------------
+   The paper scroll below the animation. The animation ends in white mist, so
+   this part stays on paper: ink greys, one red, and the same mountains, sun,
+   clouds and birds as layers between the sections.
+--------------------------------------------------------------------------- */
+/* ---------------------------------------------------------------------------
+   The works, shown inside the animation. Each one is a framed print in the sky
+   with a few words beside it; the details are on the Works page.
+--------------------------------------------------------------------------- */
+#home-page .animation {
+    .show, .cta {
+        --ink: rgb(24 24 27);
+        --red: rgb(220 38 38);
+        visibility: hidden;
+        color: var(--ink);
 
-    font-size: .8rem;
-    h1 {
-        font-size: 3em;
-        color: var(--secondaryColor);
-    }
-    h2 {
-        font-size: 1.5em;
-    }
-    ul {
-        font-size: .8em;
-        li {
-            line-height: 1.75em;
+        /* Icons here are part of the text, not pieces of the scene. */
+        svg {
+            position: static;
+            margin: 0;
         }
     }
 
-    a {
-        color: var(--secondaryColor);
+    .show {
+        position: fixed;
+        inset: 0;
+        padding: 12vh 8vw 26vh;
+        display: grid;
+        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+        align-items: center;
+        gap: 6vw;
+
+        &.flip {
+            grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+            .art { order: 2; }
+        }
     }
 
-    .icon {
-        width: 100%;
-        height: 30%;
+    .art {
+        position: relative;
         display: flex;
+        justify-content: center;
+    }
+
+    .frame {
+        display: block;
+        width: min(100%, 86vh);
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        border-radius: 4px;
+        background-color: rgb(9 9 11);
+        outline: 10px solid white;
+        box-shadow: 0 0 0 11px rgba(0, 0, 0, .12), 0 40px 60px -30px rgba(0, 0, 0, .6);
+        transform: rotate(-1.2deg);
+        transition: transform .4s;
+
+        &:hover { transform: rotate(0) translateY(-6px); }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    .flip .frame { transform: rotate(1.2deg); &:hover { transform: rotate(0) translateY(-6px); } }
+
+    .lines {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 9%;
+        font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+        font-size: clamp(12px, 1.9vw, 24px);
+        line-height: 1.6;
+        text-align: left;
+        color: rgb(161 161 170);
+        background: linear-gradient(135deg, rgb(24 24 27), rgb(9 9 11));
+
+        li::before { content: "/ "; color: var(--secondaryColor); }
+        li:nth-child(n + 5) { opacity: .6; }
+        li:nth-child(n + 7) { opacity: .3; }
+    }
+
+    .frame.square {
+        width: min(74%, 62vh);
+        aspect-ratio: 1;
+
+        video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            image-rendering: pixelated;
+        }
+    }
+
+    .sphere {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .lines {
+        li { min-height: 1.6em; white-space: nowrap; }
+        li.waiting::before { opacity: 0; }
+
+        .cursor {
+            display: inline-block;
+            width: .55em;
+            height: 1.05em;
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            background-color: var(--secondaryColor);
+            animation: blink 1s steps(2) infinite;
+        }
+    }
+
+    /* Posters: three on show, the others waiting behind. One is dealt off the left every few seconds. */
+    .fan {
+        position: relative;
+        width: min(100%, 78vh);
+        aspect-ratio: 16 / 10;
+
+        img {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 34%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            margin: -22.6% 0 0 -17%;
+            border-radius: 3px;
+            outline: 7px solid white;
+            box-shadow: 0 0 0 8px rgba(0, 0, 0, .12), 0 30px 44px -24px rgba(0, 0, 0, .6);
+            transition: transform .9s cubic-bezier(.3, .8, .3, 1), opacity .6s;
+        }
+        .slot-0 { transform: translate(-78%, 4%) rotate(-8deg); z-index: 2; }
+        .slot-1 { transform: translate(0, -6%); z-index: 3; }
+        .slot-2 { transform: translate(78%, 4%) rotate(8deg); z-index: 2; }
+        .slot-3 { transform: translate(120%, 14%) rotate(14deg) scale(.9); opacity: 0; z-index: 1; }
+        .slot-3.leaving { transform: translate(-130%, 14%) rotate(-16deg) scale(.9); }
+    }
+
+    /* The player ship from Lost Viking: 6 frames of 48x51, shown at 3x. */
+    .viking {
+        position: absolute;
+        right: 2%;
+        bottom: -16%;
+        width: 144px;
+        height: 153px;
+        background: url("../assets/img/sprites/viking.png") 0 0 / 864px 153px no-repeat;
+        image-rendering: pixelated;
+        animation: viking-fly .6s steps(6) infinite, viking-bob 2.4s ease-in-out infinite alternate;
+        filter: drop-shadow(0 18px 14px rgba(0, 0, 0, .35));
+    }
+
+    .words {
+        text-align: left;
+        /* A soft paper halo, so the words stay clear where a ridge passes behind them. */
+        text-shadow: 0 0 6px #fff, 0 0 18px #fff, 0 0 30px #fff;
+
+        .kind {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: clamp(13px, 1.2vw, 16px);
+            font-weight: 600;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--red);
+        }
+
+        h2 {
+            margin-top: 2vh;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 300;
+            font-size: clamp(36px, 6vw, 88px);
+            line-height: 1.05;
+        }
+
+        p:not(.kind) {
+            margin-top: 2vh;
+            max-width: 22em;
+            font-size: clamp(16px, 1.7vw, 22px);
+            line-height: 1.55;
+            color: rgb(63 63 70);
+        }
+    }
+
+    /* A red sun as the number of each work. */
+    .seal {
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 2em;
-        flex-direction: row;
-        a {
-            font-size: 1.2rem;
-            height: auto;
-            width: auto;
+        width: 2.6em;
+        height: 2.6em;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #ff5b5b, #f16f6f 45%, #ff9c9c);
+        box-shadow: 0 0 22px rgba(248, 113, 113, .65);
+        color: white;
+        font-family: 'Supermercado One', cursive;
+        font-size: 1.3em;
+        letter-spacing: 0;
+        line-height: 1;
+    }
+
+    .more {
+        margin-top: 3vh;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: clamp(16px, 1.5vw, 19px);
+        font-weight: 600;
+        color: var(--red);
+        border-bottom: 1px solid currentColor;
+        padding-bottom: 2px;
+        transition: gap .2s;
+
+        &:hover { gap: 16px; }
+    }
+
+    .cta {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 9vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2vh;
+
+        .primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            border-radius: 999px;
+            background-color: var(--red);
+            color: white;
+            font-size: clamp(16px, 1.5vw, 19px);
+            font-weight: 600;
+            box-shadow: 0 10px 26px -8px rgba(220, 38, 38, .9);
+            transition: transform .2s;
+
+            &:hover { transform: translateY(-3px); }
         }
+    }
+
+    @media (max-width: 767px) {
+        .show, .show.flip {
+            grid-template-columns: minmax(0, 1fr);
+            align-content: start;
+            gap: 4vh;
+            padding: 13vh 8vw 0;
+            .art { order: 0; }
+        }
+        .frame { width: 100%; outline-width: 6px; }
+        .fan { width: 100%; }
+        .frame.square { width: 86%; }
+        .viking {
+            width: 96px;
+            height: 102px;
+            background-size: 576px 102px;
+            animation-name: viking-fly-small, viking-bob;
+        }
+        .words h2 { font-size: clamp(34px, 10vw, 56px); }
+    }
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes viking-fly { to { background-position-x: -864px; } }
+@keyframes viking-fly-small { to { background-position-x: -576px; } }
+@keyframes viking-bob {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-10px, -16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #home-page .animation .viking { animation: none; }
+}
+
+/* What follows the animation: a strip that covers the last frame. */
+.home-foot {
+    position: relative;
+    padding: 22px 5vw;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background-color: rgb(24 24 27);
+    color: rgb(161 161 170);
+    font-size: 14px;
+
+    a { color: white; }
+    p a { text-decoration: underline; }
+
+    .icon {
+        display: flex;
+        gap: 24px;
+        font-size: 22px;
     }
 }
 

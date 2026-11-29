@@ -2,6 +2,9 @@ import React, { useRef, useState } from 'react'
 import './Experience.scss'
 import ScrollWindow, { ScrollItem } from '../components/ScrollWindow'
 import experienceJson from '../assets/json/experience.json'
+import cvPdf from '../assets/file/cv.pdf'
+
+const bgImages = import.meta.glob<string>('../assets/img/experience/*', { eager: true, import: 'default' })
 import { HiOutlineChevronDoubleDown } from 'react-icons/hi'
 import SideNavBar, { SideNavLinkMain, SideNavLinkMinor } from '../components/SideNavBar'
 
@@ -28,7 +31,7 @@ const InfoCard: React.FC<InfoCardProps> = ({ info }) => {
         <section>
             {
                 info.bg_img && 
-                <img className="bg_img" src={require(`../assets/img/experience/${info.bg_img}`)} alt={info.bg_img}/>
+                <img className="bg_img" src={bgImages[`../assets/img/experience/${info.bg_img}`]} alt={info.bg_img}/>
             }
             <p className='id'> {info.id} 
                 <span className='tw-text-zinc-300'>{info.sup && ` - ${info.sup}`}</span> 
@@ -101,14 +104,14 @@ const Experience: React.FC = () => {
                 
                 <ScrollItem id='resume' ref={resume} className={'resume tw-scroll-mb-[-20vh]'}>
                     <div className=' tw-relative tw-flex tw-justify-center tw-items-center tw-flex-col tw-mt-[-15vh]'>
-                        <div className='tw-text-xl tw-px-56 tw-text-center tw-leading-relaxed'> 
+                        <div className='tw-text-xl tw-px-6 md:tw-px-56 tw-text-center tw-leading-relaxed'> 
                             Currently graduated from my <b> Master/Engineer </b> Degree, 
                             <br/>I am looking for a job opportunity as
                             <b> Front-end developer & Software developer </b>
                         </div>
                         <div className='tw-text-sm  tw-mt-10 tw-flex tw-flex-col tw-items-center'>
                             <p className='tw-mb-3 tw-text-red-500'> Download my Resume </p>
-                            <a className='tw-button' href={require("../assets/file/cv.pdf")} download> 
+                            <a className='tw-button' href={cvPdf} download> 
                                👉  Download  👈
                             </a>
                         </div>
