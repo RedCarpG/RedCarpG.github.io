@@ -373,6 +373,46 @@ body {
         > .more { margin-top: 88px; position: relative; }
     }
 
+    /* 2b. Graphic design: posters pinned up in a row, each a little off level */
+    .prints {
+        padding-bottom: 40px;
+
+        .lead {
+            margin-top: 18px;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 300;
+            line-height: 1.15;
+        }
+
+        .wall {
+            margin: 56px 0 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: clamp(10px, 2vw, 28px);
+
+            a {
+                flex: 1 1 0;
+                min-width: 0;
+                outline: 8px solid white;
+                box-shadow: 0 0 0 9px rgba(0, 0, 0, .12), 0 34px 44px -26px rgba(0, 0, 0, .6);
+                transition: transform .35s;
+
+                &:nth-child(odd) { transform: rotate(-1.6deg); }
+                &:nth-child(even) { transform: rotate(1.4deg) translateY(18px); }
+                &:hover { transform: rotate(0) translateY(-8px) scale(1.04); z-index: 1; }
+            }
+
+            img {
+                display: block;
+                width: 100%;
+                height: auto;
+                aspect-ratio: 3 / 4;
+                object-fit: cover;
+            }
+        }
+    }
+
     /* 3. A mountain range between the works and the words */
     .range {
         position: relative;
@@ -396,13 +436,13 @@ body {
         .columns {
             margin-top: 40px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-            gap: 48px;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+            gap: 48px 36px;
         }
 
         h3 {
             margin-top: 16px;
-            font-size: 34px;
+            font-size: 30px;
             font-weight: 300;
             line-height: 1.15;
         }
@@ -528,6 +568,14 @@ body {
         }
 
         .background { grid-template-columns: minmax(0, 1fr); padding-top: 88px; }
+
+        .prints .wall {
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 26px 22px;
+            a { flex: 0 0 calc(50% - 20px); outline-width: 5px; }
+            a:last-child { display: none; }
+        }
 
         .closing {
             .scene { height: 110vw; }

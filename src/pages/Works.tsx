@@ -1,12 +1,45 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
+import { useSearchParams } from "react-router-dom";
 import WorkCard from "../components/WorkCard";
-import ClickImage from "../components/ClickImage";
+import Gallery from "../components/Gallery";
 import { workGroups, posters, banners } from "../data/works";
 import "./Works.scss";
 
 const Works: React.FC = () => {
+  const page = useRef<HTMLDivElement>(null);
+  const [params] = useSearchParams();
+  const section = params.get("section");
+
+  // /works?section=design opens at that section.
+  useEffect(() => {
+    if (section) document.getElementById(section)?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [section]);
+
+  // Cards rise into place the first time they scroll into view.
+  useEffect(() => {
+    const items = Array.from(page.current?.querySelectorAll<HTMLElement>(".work-card, .gallery button") ?? []);
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    items.forEach((item) => item.classList.add("reveal"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const item = entry.target;
+          item.classList.add("shown");
+          observer.unobserve(item);
+          // Hand the element back to its own hover styles once it has arrived.
+          window.setTimeout(() => item.classList.remove("reveal", "shown"), 700);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div id="works-page">
+    <div id="works-page" ref={page}>
       <header className="intro">
         <h1> Works </h1>
         <p>
@@ -43,18 +76,12 @@ const Works: React.FC = () => {
       <section id="design" className="group design">
         <div className="group-head">
           <h2> Design </h2>
-          <p> Posters, illustration and e-commerce banners. Click an image to see it larger. </p>
+          <p> Graphic design for print and for the web. Open an image to see it larger and step through the set. </p>
         </div>
-        <div className="posters">
-          {posters.map((image) => (
-            <ClickImage key={image.src} src={image.src} alt={image.alt} />
-          ))}
-        </div>
-        <div className="banners">
-          {banners.map((image) => (
-            <ClickImage key={image.src} src={image.src} alt={image.alt} />
-          ))}
-        </div>
+        <h3> Posters and illustration </h3>
+        <Gallery className="posters" images={posters} />
+        <h3> E-commerce banners </h3>
+        <Gallery className="banners" images={banners} />
       </section>
     </div>
   );

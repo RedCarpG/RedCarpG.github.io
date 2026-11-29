@@ -137,20 +137,20 @@ export const workGroups: WorkGroup[] = [
   },
 ];
 
-export type DesignImage = { src: string; alt: string };
+export type DesignImage = { src: string; alt: string; width: number; height: number };
 
 export const posters: DesignImage[] = [
-  { src: post2, alt: "Poster 1" },
-  { src: post0, alt: "Poster 2" },
-  { src: post1, alt: "Poster 3" },
-  { src: post3, alt: "Poster 4" },
-  { src: art0, alt: "Illustration" },
+  { src: post2, alt: "Poster 1", width: 1459, height: 1920 },
+  { src: post0, alt: "Poster 2", width: 539, height: 709 },
+  { src: post1, alt: "Poster 3", width: 539, height: 709 },
+  { src: post3, alt: "Poster 4", width: 497, height: 674 },
+  { src: art0, alt: "Illustration", width: 1080, height: 1920 },
 ];
 
 export const banners: DesignImage[] = [
-  { src: banner0, alt: "E-commerce banner 1" },
-  { src: banner1, alt: "E-commerce banner 2" },
-  { src: banner2, alt: "E-commerce banner 3" },
-  { src: banner3, alt: "E-commerce banner 4" },
-  { src: banner4, alt: "E-commerce banner 5" },
+  { src: banner0, alt: "E-commerce banner 1", width: 1920, height: 700 },
+  { src: banner1, alt: "E-commerce banner 2", width: 1920, height: 700 },
+  { src: banner2, alt: "E-commerce banner 3", width: 1920, height: 700 },
+  { src: banner3, alt: "E-commerce banner 4", width: 1920, height: 700 },
+  { src: banner4, alt: "E-commerce banner 5", width: 1920, height: 700 },
 ];

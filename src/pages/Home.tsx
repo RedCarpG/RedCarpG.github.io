@@ -10,7 +10,7 @@ import Mountain1 from "../assets/svg/Mountain1.svg?react"
 import Bird from "../assets/svg/Bird.svg?react"
 import Cloud from "../assets/svg/Cloud.svg?react"
 import { FaGithub, FaLinkedin, FaRegEnvelope, FaAngleDown, FaArrowRight } from "react-icons/fa"
-import { featuredWorks } from "../data/works"
+import { featuredWorks, posters } from "../data/works"
 import { NavLink } from "react-router-dom"
 
 const Home: React.FC = () => {
@@ -399,12 +399,21 @@ const practice = [
         ],
     },
     {
-        title: "Games and pixel art",
+        title: "Games",
         lead: "Lost Viking is a shooter I draw, program and tune myself.",
         points: [
             "One Python codebase for the desktop and, through WebAssembly, the browser",
             "Explosions, beams and planets drawn in code on the same pixel grid as the sprites",
             "Tests that play the real game: the menus, every stage, both bosses",
+        ],
+    },
+    {
+        title: "Graphic design",
+        lead: "Posters, banners and illustration, and the look of everything else on this page.",
+        points: [
+            "Print and campaign work in Photoshop and Illustrator",
+            "Vector scenes and interfaces in Figma, like the mountains here",
+            "Pixel art and sprite animation in Aseprite",
         ],
     },
 ]
@@ -453,9 +462,10 @@ const HomeIntro: React.FC = () => {
                 </div>
                 <div className='words'>
                     <p className='eyebrow'> Peng Gao </p>
-                    <h2> I make AI tools, games and pixel art. </h2>
+                    <h2> I make AI tools, games and graphic art. </h2>
                     <p>
-                        I design and build things end to end: the idea, the interface, the code and the art.
+                        Developer and graphic designer. I take things from end to end: the idea, the
+                        interface, the code and the art.
                     </p>
                 </div>
             </section>
@@ -487,6 +497,19 @@ const HomeIntro: React.FC = () => {
                     </article>
                 ))}
                 <NavLink className='more' to="/works"> See all works <FaArrowRight /> </NavLink>
+            </section>
+
+            <section className='prints'>
+                <h2 className='label'> Graphic design </h2>
+                <p className='lead'> Posters, illustration and e-commerce banners. </p>
+                <div className='wall'>
+                    {posters.map((image) => (
+                        <NavLink key={image.src} to="/works?section=design" aria-label={`${image.alt}, see the design work`}>
+                            <img src={image.src} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" />
+                        </NavLink>
+                    ))}
+                </div>
+                <NavLink className='more' to="/works?section=design"> See the design work <FaArrowRight /> </NavLink>
             </section>
 
             <div className='range' aria-hidden="true">

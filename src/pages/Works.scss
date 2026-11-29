@@ -91,29 +91,27 @@
     }
 
     .design {
-        .clickImage {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 12px;
+        h3 {
+            margin: 36px 0 16px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: .25em;
+            text-transform: uppercase;
+            color: rgb(161 161 170);
         }
 
-        .posters {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(45%, 200px), 1fr));
-            gap: 16px;
+        .posters { --row: clamp(150px, 20vw, 290px); }
+        .banners { --row: clamp(100px, 14.5vw, 200px); }
+    }
 
-            .clickImage { aspect-ratio: 3 / 4; }
-        }
+    .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity .6s, transform .6s, border-color .25s, box-shadow .25s;
 
-        .banners {
-            margin-top: 16px;
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
-            gap: 16px;
-
-            .clickImage { aspect-ratio: 1920 / 700; }
-            .clickImage:first-child { grid-column: 1 / -1; }
+        &.shown {
+            opacity: 1;
+            transform: none;
         }
     }
 }
