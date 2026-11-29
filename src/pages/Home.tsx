@@ -410,10 +410,10 @@ const Footer: React.FC = () => {
                     <h2 className='tw-mb-2'> Tools used: </h2>
                     <ul> 
                         <li> JavaScript/ TypeScript / HTML / CSS </li>
-                        <li> React JS </li>
+                        <li> React JS / Vite </li>
                         <li> Tailwind CSS / PostCss </li>
                         <li> Scroll Magic </li>
-                        <li> GASP </li>
+                        <li> GSAP </li>
                         <li> Figma </li>
                     </ul>
                 </div>

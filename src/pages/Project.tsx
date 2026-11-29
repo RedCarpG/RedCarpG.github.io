@@ -5,7 +5,9 @@ import ClickImage from "../components/ClickImage";
 import { FaGithub } from "react-icons/fa";
 import imgChatroom from "../assets/img/projects/chatroom.png";
 import imgTictactoe from "../assets/img/projects/tictactoe.png";
-import imgLostviking from "../assets/img/projects/LostViking.png";
+import imgLostviking from "../assets/img/projects/lostviking.webp";
+import imgChroniq from "../assets/img/projects/chroniq.webp";
+import imgCirraDiscord from "../assets/img/projects/cirra-discord.webp";
 import imgBebarball from "../assets/img/projects/BeBarBall.png";
 import imgPost0 from "../assets/img/projects/post0.jpg";
 import imgPost1 from "../assets/img/projects/post1.jpg";
@@ -70,6 +72,42 @@ const Project: React.FC = () => {
         <ScrollItem className={"web tw-bg-opacity-80 tw-text-zinc-300"}>
           <PageContent title={"Web Demo Project"}>
             <SlideWindow slideInCb={slideInCb} slideOutCb={slideOutCb}>
+              <SlideItem className="chroniq">
+                <section className="">
+                  <h2> ChroniQ </h2>
+                  <ClickImage
+                    src={imgChroniq}
+                    alt="ChroniQ night sky view"
+                  />
+                  <div>
+                    <p className="">Tools used: </p>
+                    <ul className="">
+                      <li> ReactJS / TypeScript </li>
+                      <li> Vite </li>
+                      <li> PWA </li>
+                    </ul>
+                    <ul>
+                      <li>
+                        <a
+                          href="https://github.com/RedCarpG/ChroniQ"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <FaGithub />
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                  <a
+                    className="tw-button tw-w-auto tw-text-[.7em] tw-p-[1em]"
+                    href="https://redcarpg.github.io/ChroniQ/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Visit the webpage
+                  </a>
+                </section>
+              </SlideItem>
               <SlideItem className="chatroom">
                 <section className="">
                   <h2> Global Chat Room </h2>
@@ -149,7 +187,7 @@ const Project: React.FC = () => {
         <ScrollItem
           className={"other tw-bg-zinc-900 tw-bg-opacity-80 tw-text-zinc-300"}
         >
-          <PageContent title={"Other Mini Projects"}>
+          <PageContent title={"Game Projects"}>
             <SlideWindow slideInCb={slideInCb} slideOutCb={slideOutCb}>
               <SlideItem className="">
                 <section className="">
@@ -162,14 +200,14 @@ const Project: React.FC = () => {
                     <p className="">Tools used: </p>
                     <ul className="">
                       <li> Python </li>
-                      <li> Pygame </li>
+                      <li> Pygame / pygbag </li>
                       <li> Aseprite </li>
                       <li> PhotoShop </li>
                     </ul>
                     <ul>
                       <li>
                         <a
-                          href="https://github.com/RedCarpG/Python-Pygame-LostViking"
+                          href="https://github.com/RedCarpG/LostViking-pygame"
                           target="_blank"
                           rel="noreferrer"
                         >
@@ -178,6 +216,14 @@ const Project: React.FC = () => {
                       </li>
                     </ul>
                   </div>
+                  <a
+                    className="tw-button tw-w-auto tw-text-[.7em] tw-p-[1em]"
+                    href="https://redcarpg.github.io/LostViking-pygame/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Play it in web browser
+                  </a>
                 </section>
               </SlideItem>
               <SlideItem className="">
@@ -197,6 +243,71 @@ const Project: React.FC = () => {
                       <li>
                         <a
                           href="https://github.com/RedCarpG/Python-Pygame-Bebarball"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <FaGithub />
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </section>
+              </SlideItem>
+            </SlideWindow>
+          </PageContent>
+        </ScrollItem>
+        <ScrollItem
+          className={"other tw-bg-zinc-900 tw-bg-opacity-80 tw-text-zinc-300"}
+        >
+          <PageContent title={"AI Projects"}>
+            <SlideWindow slideInCb={slideInCb} slideOutCb={slideOutCb}>
+              <SlideItem className="">
+                <section className="">
+                  <h2> Agent Skills </h2>
+                  <p className="tw-text-[.8em]">
+                    10 field-tested skills for AI coding agents,
+                    <br />
+                    each with scripts and evals
+                  </p>
+                  <div>
+                    <p className="">Tools used: </p>
+                    <ul className="">
+                      <li> Claude Code / Cursor / Codex </li>
+                      <li> Python / Shell </li>
+                      <li> Evals </li>
+                    </ul>
+                    <ul>
+                      <li>
+                        <a
+                          href="https://github.com/RedCarpG/redcarpg-skills"
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <FaGithub />
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </section>
+              </SlideItem>
+              <SlideItem className="">
+                <section className="">
+                  <h2> Cirra Discord Bot </h2>
+                  <ClickImage
+                    src={imgCirraDiscord}
+                    alt="Cirra Discord bot avatar"
+                  />
+                  <div>
+                    <p className="">Tools used: </p>
+                    <ul className="">
+                      <li> NodeJS </li>
+                      <li> discord.js </li>
+                      <li> OpenAI API </li>
+                    </ul>
+                    <ul>
+                      <li>
+                        <a
+                          href="https://github.com/RedCarpG/cirra-discord"
                           target="_blank"
                           rel="noreferrer"
                         >

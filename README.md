@@ -19,17 +19,32 @@ Tested on:
 - **`Chrome`**
 - **`Microsoft Edge`**
 
+## 🚀 Run
+
+-----------------------------
+
+Needs Node 20 or later.
+
+```bash
+npm install
+npm run dev      # dev server
+npm run build    # type-check, then build into `build`
+npm run preview  # serve the built files
+```
+
+Every push to `master` builds the site and publishes it to GitHub Pages
+(`.github/workflows/pages.yml`).
+
 ## 🔮 Overview of the files
 
 -----------------------------
 
 |   |   |
 | --------------------------------- |   --------------------------------- |
-|                       |                                                                       |
-|  📂 `build`           | Built deployment folder                                               |
-|  📂 `config`          | Configuration files for `PostCss` and `TailwindCss`                   |
+|  📃 `index.html`      | Index html root file                                                  |
+|  📃 `vite.config.ts`  | Vite configuration                                                    |
+|  📃 `tailwind.config.cjs` / `postcss.config.cjs` | Configuration files for `TailwindCss` and `PostCss` |
 |  📂 `public`          | Public static web files                                               |
-|  -> 📃 `index.html`   | Index html root file                                                  |
 |  📂 `src`             | Folder to store source code and files                                 |
 |  -> 📂 `assets`       | Assets as images, svgs, etc.                                          |
 |  -> 📂 `components`   | Stores each React Component                                           |
@@ -37,16 +52,14 @@ Tested on:
 |  -> 📂 `style`        | Stylesheet folder stores overall styles and Tailwind imports, etc.    |
 |  -> 📃 `App.tsx`      | React Application of the project                                      |
 |  -> 📃 `index.tsx`    | Entry file of the web app                                             |
-|  -> 📃 `index.css`    | Generated .css stylesheet from `style` folder                         |
-|                       |                                                                       |
+|  📂 `build`           | Built deployment folder (not committed)                               |
 
 ### Built File size
 
 |               |           |           |                           |
 | -----         | -----     | -----     | -----                     |
 | **Total**     | JS        | CSS       | Media(Images/SVGs/etc.)   |
-| **10 MB**     | 3.13 MB   | 68.4 KB   | 7.15 M                    |
-|               |           |           |                           |
+| **7.8 MB**    | 396 KB    | 24 KB     | 7.4 MB                    |
 
 
 ## 💡 Design
@@ -75,7 +88,8 @@ Small Icons from Font Awesome from [React Icons](https://react-icons.github.io/r
 -----------------------------
 
 - `JavaScript` / `TypeScript` / `HTML` / `CSS`
-- [ReactJS](https://reactjs.org/) (JS Front-End framework)
+- [ReactJS](https://react.dev/) (JS Front-End framework)
+- [Vite](https://vite.dev/) (Build tool)
 - [TailwindCSS](https://tailwindcss.com/) / [PostCSS](https://postcss.org/) (Stylesheet framworks)
 - [Scroll Magic](https://scrollmagic.io/) (Scroll Animations)
 - [GSAP](https://greensock.com/gsap/) (Animation)
