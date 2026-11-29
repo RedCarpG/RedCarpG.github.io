@@ -211,14 +211,14 @@ const Home: React.FC = () => {
                         />
                         {/* The foreground comes home: the journey leaves to the left as Mountain1 returns from the right. */}
                         <Tween target="mount1" ease="power1.inOut"
-                            from={{ x: "100vw" }}
-                            to={{ x: "0vw" }}
+                            from={{ xPercent: 100 }}
+                            to={{ xPercent: 0 }}
                             duration={14}
                             position={"name"}
                         />
                         <Tween target="journey" ease="power1.inOut"
-                            from={{ x: "-300vw" }}
-                            to={{ x: "-400vw" }}
+                            from={{ xPercent: -75 }}
+                            to={{ xPercent: -100 }}
                             duration={14}
                             position={"name"}
                         />
@@ -245,24 +245,27 @@ const Home: React.FC = () => {
                         })}
                         {/* The landscape travels with the works. The sky, the sun and the far mountains stay;
                             in front, Mountain1 slides out to the left and the journey slides in behind it,
-                            one screen per work: a pavilion, a river, a moon bridge, a boat. */}
+                            one screen per work: a pavilion, a river, a moon bridge, a boat.
+                            The two slide by percentages of their own widths, not by vw: vw includes the
+                            scrollbar and their widths do not, so steps in vw left a gap of one scrollbar
+                            per screen between them. The journey is four screens wide, so 25% is one. */}
                         {[4, 3, 2].map((k) => (
                             <Tween key={k} target="journey" ease="power1.inOut"
-                                from={{ x: `${-(k - 2) * 100}vw` }}
-                                to={{ x: `${-(k - 1) * 100}vw` }}
+                                from={{ xPercent: -(k - 2) * 25 }}
+                                to={{ xPercent: -(k - 1) * 25 }}
                                 duration={9}
                                 position={`show${k}-=4`}
                             />
                         ))}
                         <Tween target="journey" ease="power1.inOut"
-                            from={{ x: "100vw", y: "30vh" }}
-                            to={{ x: "0vw", y: "30vh" }}
+                            from={{ xPercent: 25, y: "30vh" }}
+                            to={{ xPercent: 0, y: "30vh" }}
                             duration={10}
                             position={"show1-=6"}
                         />
                         <Tween target="mount1" ease="power1.inOut"
-                            from={{ x: "0vw" }}
-                            to={{ x: "-100vw" }}
+                            from={{ xPercent: 0 }}
+                            to={{ xPercent: -100 }}
                             duration={10}
                             position={"show1-=6"}
                         />
@@ -360,11 +363,21 @@ const Home: React.FC = () => {
                         />
                         {/* The sun and its clouds travel in one move across stages 3 and 4. When the sun
                             held still through stage 3 while the mountains rose, it seemed to drop against
-                            them (induced motion), most of all on large screens, and then set off again. */}
+                            them (induced motion), most of all on large screens, and then set off again.
+                            For this move it scales about its centre: about its bottom edge, as in stage 1,
+                            shrinking pulled it down while the clouds rose over it, so it still seemed to
+                            sink. The origin switches where the sun is at scale 1, so nothing jumps, and
+                            -24vh about the centre ends close to where -30vh about the bottom did. */}
                         <Tween target="sun" ease="power1.inOut"
                             from={{ y: "-6rem", x: "0vw", scale: 1}}
-                            to={{ y: "-30vh", x: "30vw", scale: .7}}
+                            to={{ y: "-24vh", x: "30vw", scale: .7}}
                             duration={40}
+                            position={"stage3"}
+                        />
+                        <Tween target="sun"
+                            from={{ transformOrigin: "50% 100%" }}
+                            to={{ transformOrigin: "50% 50%" }}
+                            duration={0}
                             position={"stage3"}
                         />  
 

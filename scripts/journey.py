@@ -10,7 +10,8 @@ the layer rests where the home page puts it.
 
 It follows how Mountain1.svg is drawn: filled shapes only, the same ground gradient,
 and water as white with a blurred grey reflection. The pines are Mountain1's own pines,
-cut out of its path with a clip, not redrawn.
+cut out of its path with a clip, not redrawn. Reeds and willow strands are filled,
+tapering blades, not strokes.
 
 Layers, back to front: a far shore and the water run the whole length, behind the near
 ground, and show only where the near ground dips out of the frame. So nothing starts or
@@ -99,6 +100,51 @@ far_shore = f"M0 {WATER + 2} L0 {f(far[0][1])} {smooth(far)} L{TOTAL} {WATER + 2
 far_pines = [pine('a', x, ground_far, 0.2, fill='#9A9A9A') for x, ground_far in
              [(2620, WATER - 26), (3080, WATER - 19), (6420, WATER - 27), (6760, WATER - 22)]]
 
+# --- reeds and a willow, as filled shapes ----------------------------------------------
+def blade(x, y, h, lean, w):
+    """A tapered blade or strand: a filled shape, wide at the foot, coming to a point."""
+    return (f"M{f(x - w/2)} {f(y)} C{f(x - w/2)} {f(y - h*0.45)} {f(x + lean*0.55 - w*0.25)} {f(y - h*0.8)} {f(x + lean)} {f(y - h)} "
+            f"C{f(x + lean*0.55 + w*0.2)} {f(y - h*0.76)} {f(x + w/2)} {f(y - h*0.42)} {f(x + w/2)} {f(y)} Z")
+
+def reeds(x, y, s=1.0, seed=0):
+    """A tuft of reeds at the water's edge, with two bulrush heads."""
+    parts = []
+    for i in range(9):
+        t = i / 8 - 0.5
+        h = (44 + 26 * math.sin(i * 1.9 + seed) ** 2) * s
+        parts.append(blade(x + t * 54 * s, y, h, (t * 46 + 10 * math.sin(i * 2.7 + seed)) * s, 6 * s))
+    for dx, h in ((-8, 84), (14, 72)):
+        sx, top = x + dx * s, y - h * s
+        parts.append(blade(sx, y, h * s, 3 * s, 3.4 * s))
+        parts.append(f"M{f(sx - 4.5*s)} {f(top + 26*s)} C{f(sx - 4.5*s)} {f(top + 2*s)} {f(sx + 4.5*s)} {f(top + 2*s)} {f(sx + 4.5*s)} {f(top + 26*s)} "
+                     f"C{f(sx + 4.5*s)} {f(top + 32*s)} {f(sx - 4.5*s)} {f(top + 32*s)} {f(sx - 4.5*s)} {f(top + 26*s)} Z")
+    return f'<path d="{" ".join(parts)}" fill="url(#jr-ink)"/>'
+
+def willow(x, y, s=1.0):
+    """A willow: a bent trunk like the pines', low domes, and a curtain of strands that
+    grows longer toward the outside and swings a little outward."""
+    trunk = (f"M{f(x - 13*s)} {f(y)} C{f(x - 9*s)} {f(y - 60*s)} {f(x - 22*s)} {f(y - 110*s)} {f(x - 4*s)} {f(y - 168*s)} "
+             f"L{f(x + 6*s)} {f(y - 168*s)} C{f(x - 8*s)} {f(y - 110*s)} {f(x + 7*s)} {f(y - 60*s)} {f(x + 13*s)} {f(y)} Z")
+    domes, strands = [], []
+    for cx, cy, w, h, reach in ((-58, -152, 128, 26, 118), (56, -158, 136, 28, 112), (-2, -178, 118, 34, 0)):
+        bx, by = x + cx * s, y + cy * s
+        domes.append(f"M{f(bx - w*s/2)} {f(by)} A{f(w*s/2)} {f(h*s)} 0 0 1 {f(bx + w*s/2)} {f(by)} Z")
+        if not reach:
+            continue  # the top dome has no strands: they would show between the two below
+        n = int(w / 7)
+        for k in range(n + 1):
+            u = 2 * k / n - 1                           # -1 at the dome's left end, 1 at its right
+            side = 1 if cx > 20 else -1 if cx < -20 else 0
+            outer = abs(u) if side == 0 else max(0.0, u * side)
+            length = reach * (0.55 + 0.45 * outer ** 0.8) * (0.9 + 0.12 * math.sin(k * 2.9 + cx)) * s
+            length = min(length, (y - 14*s) - by)       # the strands stop short of the ground
+            sway = (5 * u + 3 * math.sin(k * 1.3 + cx)) * s
+            sx = bx + u * (w * s / 2 - 4 * s)
+            # a negative height turns the blade over: wide under the dome, pointed at the tip
+            strands.append(blade(sx, by - 2*s, -length, sway, 3.4 * s))
+    # strands in a separate path: in one path with the domes their windings cancelled out
+    return f'<path d="{trunk} {" ".join(domes)}" fill="url(#jr-ink)"/><path d="{" ".join(strands)}" fill="url(#jr-ink)"/>'
+
 # --- the pavilion ------------------------------------------------------------------------
 def pavilion(x, y, s=1.0):
     p = [f"M{f(x - 82*s)} {f(y + 4*s)} L{f(x + 82*s)} {f(y + 4*s)} L{f(x + 74*s)} {f(y - 12*s)} L{f(x - 74*s)} {f(y - 12*s)} Z"]
@@ -183,10 +229,15 @@ svg = f'''<svg width="{TOTAL}" height="{H}" viewBox="0 0 {TOTAL} {H}" fill="none
 {pine('a', 420, ground_at(420), 0.62)}
 {pine('a', 1350, ground_at(1350), 0.82, flip=True)}
 {pavilion(1488, ground_at(1488), 1.15)}
-{pine('b', 4300, ground_at(4300), 0.92)}
+{willow(4280, ground_at(4280), 1.0)}
 {pine('a', 4560, ground_at(4560), 0.55)}
 {bridge()}
 {boat_shape}
+{reeds(2215, WATER + 6, 1.0, seed=1)}
+{reeds(3770, WATER + 6, 0.9, seed=2)}
+{reeds(4975, WATER + 6, 0.85, seed=3)}
+{reeds(5905, WATER + 6, 1.0, seed=4)}
+{reeds(7055, WATER + 6, 0.95, seed=5)}
 {pine('b', 7400, ground_at(7400), 0.95)}
 <defs>
 <path id="jr-m1" d="{m1_ground}" fill-rule="evenodd"/>
