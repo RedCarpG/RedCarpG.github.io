@@ -21,10 +21,11 @@ Where the near ground comes down to the lake, a far shore shows behind it.
 While the works are on show, the home page raises this layer and Mountain1 together
 so that the lake comes into view.
 
-  screen 1  a pavilion on a crag              (the agent skills)
-  screen 2  open water with the sun in it      (ChroniQ)
-  screen 3  a willow, then a moon bridge       (Lost Viking)
-  screen 4  a boatman, then the rise           (the design work)
+  screen 1  a hut and a pavilion on a crag      (the agent skills)
+  screen 2  open water with the sun in it,
+            a pagoda on the far shore          (ChroniQ)
+  screen 3  a willow, lanterns, a moon bridge  (Lost Viking)
+  screen 4  a boatman, a pagoda, then the rise (the design work)
 """
 import math, re, sys, pathlib
 
@@ -215,22 +216,109 @@ def boat(x, y, s=1.0):
 BOAT_X, BOAT_Y, BOAT_S = 6560, LAKE_TOP + 46, 1.2
 boat_shape, boat_reflected = boat(BOAT_X, BOAT_Y, BOAT_S)
 
+# --- more on the land: a hut, rocks, a lantern; a pagoda across the water ------------------
+def hut(x, y, s=1.0, fill='INK'):
+    """A thatched hut with a low fence, its roof in the pines' rounded style."""
+    p = [
+        # walls, with a door left open
+        f"M{f(x - 46*s)} {f(y + 4*s)} L{f(x - 46*s)} {f(y - 44*s)} L{f(x + 46*s)} {f(y - 44*s)} L{f(x + 46*s)} {f(y + 4*s)} "
+        f"L{f(x + 12*s)} {f(y + 4*s)} L{f(x + 12*s)} {f(y - 26*s)} L{f(x - 6*s)} {f(y - 26*s)} L{f(x - 6*s)} {f(y + 4*s)} Z",
+        # a thick, rounded thatch overhanging the walls
+        f"M{f(x - 72*s)} {f(y - 38*s)} C{f(x - 58*s)} {f(y - 30*s)} {f(x + 58*s)} {f(y - 30*s)} {f(x + 72*s)} {f(y - 38*s)} "
+        f"C{f(x + 52*s)} {f(y - 62*s)} {f(x + 26*s)} {f(y - 96*s)} {f(x)} {f(y - 100*s)} "
+        f"C{f(x - 26*s)} {f(y - 96*s)} {f(x - 52*s)} {f(y - 62*s)} {f(x - 72*s)} {f(y - 38*s)} Z",
+    ]
+    # a fence running off to the right
+    for k in range(6):
+        px = x + (66 + k * 20) * s
+        p.append(f"M{f(px - 2.5*s)} {f(y + 4*s)} L{f(px - 2.5*s)} {f(y - 22*s)} L{f(px)} {f(y - 26*s)} L{f(px + 2.5*s)} {f(y - 22*s)} L{f(px + 2.5*s)} {f(y + 4*s)} Z")
+    p.append(f"M{f(x + 60*s)} {f(y - 16*s)} L{f(x + 172*s)} {f(y - 16*s)} L{f(x + 172*s)} {f(y - 11*s)} L{f(x + 60*s)} {f(y - 11*s)} Z")
+    return f'<path d="{" ".join(p)}" fill="{fill}"/>'
+
+def rocks(x, y, s=1.0, fill='INK', n=3, seed=0):
+    """A few rounded stones, flat at the foot like the pines' caps."""
+    p = []
+    for k in range(n):
+        w = (52 - k * 12 + 8 * math.sin(seed + k)) * s
+        h = w * (0.55 + 0.1 * math.sin(seed * 2 + k))
+        cx = x + (k * 38 - (n - 1) * 19 + 6 * math.sin(seed + k * 3)) * s
+        p.append(f"M{f(cx - w/2)} {f(y + 3*s)} C{f(cx - w/2)} {f(y - h)} {f(cx + w/2)} {f(y - h*1.1)} {f(cx + w/2)} {f(y + 3*s)} Z")
+    return f'<path d="{" ".join(p)}" fill="{fill}"/>'
+
+def lantern(x, y, s=1.0, fill='INK'):
+    """A stone lantern: base, post, light box, a roof like the pavilion's."""
+    p = [
+        f"M{f(x - 16*s)} {f(y + 3*s)} L{f(x + 16*s)} {f(y + 3*s)} L{f(x + 12*s)} {f(y - 8*s)} L{f(x - 12*s)} {f(y - 8*s)} Z",
+        f"M{f(x - 5*s)} {f(y - 8*s)} L{f(x + 5*s)} {f(y - 8*s)} L{f(x + 5*s)} {f(y - 40*s)} L{f(x - 5*s)} {f(y - 40*s)} Z",
+        f"M{f(x - 14*s)} {f(y - 40*s)} L{f(x + 14*s)} {f(y - 40*s)} L{f(x + 14*s)} {f(y - 44*s)} L{f(x - 14*s)} {f(y - 44*s)} Z",
+        # the light box, with its window cut out
+        f"M{f(x - 10*s)} {f(y - 44*s)} L{f(x + 10*s)} {f(y - 44*s)} L{f(x + 10*s)} {f(y - 62*s)} L{f(x - 10*s)} {f(y - 62*s)} Z "
+        f"M{f(x - 5*s)} {f(y - 48*s)} L{f(x - 5*s)} {f(y - 58*s)} L{f(x + 5*s)} {f(y - 58*s)} L{f(x + 5*s)} {f(y - 48*s)} Z",
+        f"M{f(x - 22*s)} {f(y - 60*s)} C{f(x - 14*s)} {f(y - 62*s)} {f(x - 8*s)} {f(y - 72*s)} {f(x)} {f(y - 78*s)} "
+        f"C{f(x + 8*s)} {f(y - 72*s)} {f(x + 14*s)} {f(y - 62*s)} {f(x + 22*s)} {f(y - 60*s)} Z",
+    ]
+    return f'<path d="{" ".join(p)}" fill="{fill}" fill-rule="evenodd"/>'
+
+def pagoda(x, y, s=1.0, fill='#A3A3A3'):
+    """A small pagoda for the far shore: five storeys, each roof narrower than the one below."""
+    p = []
+    for k in range(5):
+        w = (40 - k * 6) * s
+        base = y - k * 26 * s
+        p.append(f"M{f(x - w*0.55)} {f(base)} L{f(x + w*0.55)} {f(base)} L{f(x + w*0.5)} {f(base - 14*s)} L{f(x - w*0.5)} {f(base - 14*s)} Z")
+        p.append(f"M{f(x - w)} {f(base - 12*s)} C{f(x - w*0.6)} {f(base - 14*s)} {f(x - w*0.3)} {f(base - 24*s)} {f(x)} {f(base - 26*s)} "
+                 f"C{f(x + w*0.3)} {f(base - 24*s)} {f(x + w*0.6)} {f(base - 14*s)} {f(x + w)} {f(base - 12*s)} Z")
+    p.append(f"M{f(x - 1.5*s)} {f(y - 130*s)} L{f(x + 1.5*s)} {f(y - 130*s)} L{f(x + 1.5*s)} {f(y - 152*s)} L{f(x - 1.5*s)} {f(y - 152*s)} Z")
+    return f'<path d="{" ".join(p)}" fill="{fill}"/>'
+
+far_pines = pagoda(3000, LAKE_TOP - 30, 0.6) + pagoda(6700, LAKE_TOP - 28, 0.5) + far_pines
+
+def islet(x, s=1.0, fill='INK'):
+    """A small island standing in the lake: a rounded mound, its foot hidden under the water."""
+    return (f'<path d="M{f(x - 150*s)} {GROUND_FOOT} C{f(x - 120*s)} {f(LAKE_TOP - 18*s)} {f(x - 60*s)} {f(LAKE_TOP - 46*s)} {f(x)} {f(LAKE_TOP - 48*s)} '
+            f'C{f(x + 70*s)} {f(LAKE_TOP - 50*s)} {f(x + 120*s)} {f(LAKE_TOP - 24*s)} {f(x + 160*s)} {GROUND_FOOT} Z" fill="{fill}"/>')
+
+def sailboat(x, y, s=1.0, fill='#A8A8A8'):
+    """A distant boat with a junk sail, grey like the far shore."""
+    hull = f"M{f(x - 40*s)} {f(y - 6*s)} C{f(x - 20*s)} {f(y)} {f(x + 24*s)} {f(y)} {f(x + 44*s)} {f(y - 8*s)} C{f(x + 30*s)} {f(y + 6*s)} {f(x - 28*s)} {f(y + 6*s)} {f(x - 40*s)} {f(y - 6*s)} Z"
+    sail = f"M{f(x - 4*s)} {f(y - 8*s)} L{f(x - 2*s)} {f(y - 70*s)} C{f(x + 14*s)} {f(y - 60*s)} {f(x + 26*s)} {f(y - 40*s)} {f(x + 30*s)} {f(y - 14*s)} Z"
+    return f'<path d="{hull} {sail}" fill="{fill}"/>'
+
 # --- the land and its reflection ---------------------------------------------------------
 def land(fill):
     """Everything standing on the near ground, in one fill: drawn once in ink, and once
     flipped into the lake as its reflection."""
     return '\n'.join([
         f'<path d="{silhouette(near)}" fill="{fill}"/>',
+        pine('a', 260, ground_at(260), 0.5, fill=fill),
         pine('a', 420, ground_at(420), 0.62, fill=fill),
+        hut(760, ground_at(760), 1.0, fill=fill),
+        rocks(1080, ground_at(1080), 0.9, fill=fill, seed=1),
+        pine('b', 1210, ground_at(1210), 0.6, fill=fill),
         pine('a', 1350, ground_at(1350), 0.82, fill=fill, flip=True),
         pavilion(1488, ground_at(1488), 1.0, fill=fill),
+        pine('a', 1700, ground_at(1700), 0.55, fill=fill),
+        rocks(1840, ground_at(1840), 0.7, fill=fill, n=2, seed=3),
+        pine('b', 2150, ground_at(2150), 0.7, fill=fill),
+        islet(2930, 1.0, fill=fill),
+        pine('a', 2920, LAKE_TOP - 47, 0.62, fill=fill),
+        rocks(3010, LAKE_TOP - 34, 0.55, fill=fill, n=2, seed=13),
+        rocks(2380, ground_at(2380), 0.8, fill=fill, seed=5),
+        rocks(3660, ground_at(3660), 0.8, fill=fill, seed=7),
+        pine('a', 3900, ground_at(3900), 0.68, fill=fill, flip=True),
         reeds(2470, ground_at(2470) + 4, 1.0, seed=1, fill=fill),
         reeds(3590, ground_at(3590) + 4, 0.9, seed=2, fill=fill),
         willow(4260, ground_at(4260), 1.0, fill=fill),
         pine('a', 4560, ground_at(4560), 0.55, fill=fill),
+        rocks(4700, ground_at(4700), 0.75, fill=fill, seed=9),
+        lantern(4870, ground_at(4870), 1.1, fill=fill),
         reeds(5040, ground_at(5040) + 4, 0.85, seed=3, fill=fill),
         bridge(fill=fill),
+        lantern(5640, ground_at(5640), 1.1, fill=fill),
         pine('b', 5860, ground_at(5860), 0.8, fill=fill),
+        pine('a', 6020, ground_at(6020), 0.5, fill=fill),
+        rocks(7120, ground_at(7120), 0.85, fill=fill, seed=11),
+        pine('a', 7230, ground_at(7230), 0.6, fill=fill),
         reeds(6190, ground_at(6190) + 4, 1.0, seed=4, fill=fill),
         reeds(7070, ground_at(7070) + 4, 0.95, seed=5, fill=fill),
         pine('b', 7400, ground_at(7400), 0.95, fill=fill),
@@ -263,6 +351,8 @@ svg = f'''<svg width="{TOTAL}" height="{H}" viewBox="0 0 {TOTAL} {H}" fill="none
 <g transform="translate(0 {f(2 * (BOAT_Y + 6))}) scale(1 -1)">{boat_reflected}</g>
 </g>
 {sun_glint}
+{sailboat(3240, LAKE_TOP + 16, 0.9)}
+{sailboat(6900, LAKE_TOP + 14, 0.7)}
 {boat_shape}
 <defs>
 <path id="jr-m1" d="{m1_ground}" fill-rule="evenodd"/>

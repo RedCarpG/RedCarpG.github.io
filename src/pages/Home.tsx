@@ -250,7 +250,10 @@ const Home: React.FC = () => {
                             scrollbar and their widths do not, so steps in vw left a gap of one scrollbar
                             per screen between them. The journey is four screens wide, so 25% is one.
                             Both also rise from 30vh to 16vh while the works are on show, so the lake
-                            along their bottom edge, at Mountain1's height, comes into view. */}
+                            along their bottom edge, at Mountain1's height, comes into view.
+                            The entry starts at show1, when stage 4's tween on mount1 has ended: while
+                            the two overlapped, both set mount1's y and it fell out of step with the
+                            journey. */}
                         {[4, 3, 2].map((k) => (
                             <Tween key={k} target="journey" ease="power1.inOut"
                                 from={{ xPercent: -(k - 2) * 25 }}
@@ -263,13 +266,13 @@ const Home: React.FC = () => {
                             from={{ xPercent: 25, y: "30vh" }}
                             to={{ xPercent: 0, y: "16vh" }}
                             duration={10}
-                            position={"show1-=6"}
+                            position={"show1"}
                         />
                         <Tween target="mount1" ease="power1.inOut"
                             from={{ xPercent: 0, y: "30vh" }}
                             to={{ xPercent: -100, y: "16vh" }}
                             duration={10}
-                            position={"show1-=6"}
+                            position={"show1"}
                         />
 
                         {/* Stage 4 */}
